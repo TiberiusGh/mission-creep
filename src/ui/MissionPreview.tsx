@@ -66,6 +66,20 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 					{mapNote}
 				</p>
 			)}
+			<details className="disclosure">
+				<summary>Privacy and credits</summary>
+				<p>Your photo stays on this device. It's never uploaded.</p>
+				<p>
+					While you type in the place search, your text goes to{' '}
+					<a href="https://photon.komoot.io" target="_blank" rel="noreferrer">
+						komoot's Photon search
+					</a>{' '}
+					(OpenStreetMap data), so a nearby landmark or street works better than your home address.
+				</p>
+				<p>
+					A real map loads its pieces from OpenFreeMap: <RealMapCredit />.
+				</p>
+			</details>
 		</section>
 	);
 }

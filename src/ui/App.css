@@ -402,6 +402,55 @@ button:focus-visible,
 	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
+.disclosure {
+	width: 100%;
+	max-width: 560px;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.disclosure summary {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	color: var(--text);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.disclosure summary::-webkit-details-marker {
+	display: none;
+}
+
+.disclosure summary::after {
+	content: '';
+	width: 7px;
+	height: 7px;
+	margin: -4px 0 0 10px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+}
+
+.disclosure[open] summary::after {
+	margin-top: 4px;
+	transform: rotate(-135deg);
+}
+
+.disclosure p {
+	margin: 0 0 8px;
+}
+
+.disclosure a {
+	color: var(--text);
+}
+
+.disclosure a:hover {
+	color: #ffffff;
+}
+
 .site-footer {
 	padding: 0 32px 32px;
 	color: var(--muted);

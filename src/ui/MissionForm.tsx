@@ -215,18 +215,6 @@ export function MissionForm({
 					</div>
 					<AddressSearch near={mission.place} onFound={(place) => onChange({ place })} />
 					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
-					<p className="note">
-						While you type, the search box sends your text to{' '}
-						<a href="https://photon.komoot.io" target="_blank" rel="noreferrer">
-							komoot's Photon search
-						</a>{' '}
-						(OpenStreetMap data), so a nearby landmark or street works better than your home
-						address. A real map loads its pieces from{' '}
-						<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
-							OpenFreeMap
-						</a>
-						.
-					</p>
 				</div>
 			</fieldset>
 
