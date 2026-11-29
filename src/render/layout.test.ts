@@ -43,10 +43,10 @@ describe('layoutMission', () => {
 		expect(layout.map.y + layout.map.height).toBeGreaterThanOrEqual(layout.height);
 	});
 
-	it('writes the title and the pin label in uppercase', () => {
+	it('writes the title in uppercase and the pin label as typed', () => {
 		const layout = layoutMission(missionIn('story'), halfEmPerCharacter);
 		expect(layout.infoBox.title.lines.map((line) => line.text).join(' ')).toBe('MEET TIBERIUS');
-		expect(layout.pin.label.lines[0].text).toBe('SAT 19:00');
+		expect(layout.pin.label.lines[0].text).toBe('Sat 19:00');
 	});
 
 	it('leaves out the tag line row when the tag line is blank', () => {
@@ -54,9 +54,9 @@ describe('layoutMission', () => {
 		expect(layout.infoBox.tagLine).toBeNull();
 	});
 
-	it('uses dark text on the default accent', () => {
+	it('uses dark text on the default accent for the portrait initials', () => {
 		const layout = layoutMission(missionIn('story'), halfEmPerCharacter);
-		expect(layout.pin.initials.style.color).toBe('#14110F');
+		expect(layout.infoBox.portraitInitials.style.color).toBe('#14110F');
 	});
 
 	it.each(formats)('keeps the longest %s mission inside the image', (format) => {
