@@ -14,6 +14,25 @@ export type MeasureText = (text: string, style: TextStyle) => number;
 
 export type IsLand = (mapX: number, mapY: number) => boolean;
 
+export interface MapPlaceName {
+	text: string;
+	x: number;
+	y: number;
+}
+
+export interface MapFacts {
+	isLand: IsLand;
+	placeNames: MapPlaceName[];
+	credit: string | null;
+}
+
+export interface MapPlacement {
+	map: Rectangle;
+	pinX: number;
+	pinY: number;
+	scale: number;
+}
+
 export interface Rectangle {
 	x: number;
 	y: number;
@@ -107,10 +126,6 @@ const maxCardWidth = 300;
 const watermarkClearance = 12 + 23 + 8;
 
 export const mapSourceSize = 800;
-const mapPlaceNames = [
-	{ text: 'OLD TOWN', x: 230, y: 335 },
-	{ text: 'THE MARINA', x: 455, y: 560 }
-];
 
 const mapIconSize = 24;
 const mapIconColors = {
@@ -191,17 +206,29 @@ export function previewWidth(format: MissionFormat): number {
 	return formatFrames[format].width;
 }
 
+export function mapPlacement(format: MissionFormat): MapPlacement {
+	const frame = formatFrames[format];
+	return {
+		map: mapArea(frame),
+		pinX: frame.pinX,
+		pinY: frame.pinY,
+		scale: formatSizes[format].width / frame.width
+	};
+}
+
 export function layoutMission(
 	mission: Mission,
 	measure: MeasureText,
-	isLand: IsLand
+	mapFacts: MapFacts
 ): MissionLayout {
 	const frame = formatFrames[mission.format];
-	const onLand = landCheck(mapArea(frame), isLand);
+	const onLand = landCheck(mapArea(frame), mapFacts.isLand);
 	const pin = pinLayout(mission, frame);
 	const infoBox = infoBoxLayout(mission, frame, measure);
-	const watermark = watermarkLayout(frame, measure);
-	const mapIcons = mapIconsFor(mission.format, onLand);
+	const watermark = watermarkLayout(frame, measure, mapFacts.credit);
+	const mapIcons = mapIconsFor(mission.format, onLand).filter(
+		(icon) => !overlaps(icon.badge, padded(watermark.box, occupiedPadding))
+	);
 	const occupied = [
 		pinArea(pin),
 		infoBox.box,
@@ -213,7 +240,7 @@ export function layoutMission(
 		height: frame.height,
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
-		mapLabels: mapLabels(mapArea(frame)),
+		mapLabels: mapLabels(mapArea(frame), mapFacts.placeNames),
 		mapDots: scatteredMapDots(mission.format, frame, occupied, onLand),
 		mapIcons,
 		pin,
@@ -248,14 +275,14 @@ function mapArea(frame: FormatFrame): Rectangle {
 	return { x: (frame.width - side) / 2, y: (frame.height - side) / 2, width: side, height: side };
 }
 
-function mapLabels(map: Rectangle): TextBlock {
+function mapLabels(map: Rectangle, placeNames: MapPlaceName[]): TextBlock {
 	const mapScale = map.width / mapSourceSize;
 	const style = {
 		font: barlowCondensed(600, 22 * mapScale),
 		letterSpacing: 3 * mapScale,
 		color: '#5B6475'
 	};
-	const lines = mapPlaceNames.map((place) => ({
+	const lines = placeNames.map((place) => ({
 		text: place.text,
 		x: map.x + place.x * mapScale,
 		y: map.y + place.y * mapScale
@@ -576,12 +603,17 @@ function briefingRow(
 	};
 }
 
-function watermarkLayout(frame: FormatFrame, measure: MeasureText): MissionLayout['watermark'] {
+function watermarkLayout(
+	frame: FormatFrame,
+	measure: MeasureText,
+	credit: string | null
+): MissionLayout['watermark'] {
 	const style = { font: inter(500, 11), letterSpacing: 0, color: 'rgba(255, 255, 255, 0.8)' };
+	const text = credit === null ? watermarkText : `${watermarkText} · ${credit}`;
 	const margin = 12;
 	const paddingX = 9;
 	const height = 23;
-	const width = measure(watermarkText, style) + paddingX * 2;
+	const width = measure(text, style) + paddingX * 2;
 	const box = {
 		x: frame.width - margin - width,
 		y: frame.height - margin - height,
@@ -591,8 +623,6 @@ function watermarkLayout(frame: FormatFrame, measure: MeasureText): MissionLayou
 	return {
 		box,
 		radius: 6,
-		text: textBlock(style, 'left', [
-			{ text: watermarkText, x: box.x + paddingX, y: box.y + height / 2 }
-		])
+		text: textBlock(style, 'left', [{ text, x: box.x + paddingX, y: box.y + height / 2 }])
 	};
 }

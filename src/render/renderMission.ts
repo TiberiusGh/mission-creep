@@ -1,10 +1,14 @@
 import { watermarkText } from '../config';
-import { formatSizes, type Mission } from '../mission/mission';
+import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
+import type { Place } from '../mission/places';
 import { drawMission } from './draw';
 import {
 	layoutMission,
+	mapPlacement,
 	mapSourceSize,
 	type IsLand,
+	type MapFacts,
+	type MapPlaceName,
 	type MeasureText,
 	type MissionLayout
 } from './layout';
@@ -17,19 +21,30 @@ const fontsUsed = [
 	'400 16px Inter'
 ];
 
-interface LoadedMap {
-	image: HTMLImageElement;
-	isLand: IsLand;
+export interface LoadedMap {
+	image: CanvasImageSource;
+	facts: MapFacts;
+}
+
+export interface MapAndFonts {
+	map: LoadedMap;
+	realMapFailed: boolean;
 }
 
 const waterBlueOverRed = 50;
+const realMapCredit = '© OpenStreetMap contributors';
+const drawnMapPlaceNames: MapPlaceName[] = [
+	{ text: 'OLD TOWN', x: 230, y: 335 },
+	{ text: 'THE MARINA', x: 455, y: 560 }
+];
 
-let dayMap: Promise<LoadedMap> | null = null;
+let drawnMap: Promise<LoadedMap> | null = null;
+const realMaps = new Map<string, Promise<LoadedMap>>();
 
-export async function loadMapAndFonts(mission: Mission): Promise<LoadedMap> {
-	const [map] = await Promise.all([loadDayMap(), loadFontsFor(mission)]);
+export async function loadMapAndFonts(mission: Mission): Promise<MapAndFonts> {
+	const [mapAndFonts] = await Promise.all([loadMap(mission), loadFontsFor(mission)]);
 	await document.fonts.ready;
-	return map;
+	return mapAndFonts;
 }
 
 export function paintMission(
@@ -40,19 +55,46 @@ export function paintMission(
 ): MissionLayout {
 	const context = canvas.getContext('2d');
 	if (context === null) throw new Error('This browser cannot draw on a canvas.');
-	const layout = layoutMission(mission, measureWith(context), map.isLand);
+	const layout = layoutMission(mission, measureWith(context), map.facts);
 	canvas.width = formatSizes[mission.format].width;
 	canvas.height = formatSizes[mission.format].height;
 	drawMission(context, layout, mission.accent, { map: map.image, portrait });
 	return layout;
 }
 
-function loadDayMap(): Promise<LoadedMap> {
-	dayMap ??= loadImage(dayMapUrl).then((image) => ({ image, isLand: landOf(image) }));
-	return dayMap;
+async function loadMap(mission: Mission): Promise<MapAndFonts> {
+	if (mission.place === null) return { map: await loadDrawnMap(), realMapFailed: false };
+	try {
+		return { map: await loadRealMap(mission.place, mission.format), realMapFailed: false };
+	} catch {
+		return { map: await loadDrawnMap(), realMapFailed: true };
+	}
 }
 
-function landOf(image: HTMLImageElement): IsLand {
+function loadDrawnMap(): Promise<LoadedMap> {
+	drawnMap ??= loadImage(dayMapUrl).then((image) => ({
+		image,
+		facts: { isLand: landOf(image), placeNames: drawnMapPlaceNames, credit: null }
+	}));
+	return drawnMap;
+}
+
+function loadRealMap(place: Place, format: MissionFormat): Promise<LoadedMap> {
+	const key = `${place.latitude},${place.longitude},${format}`;
+	const cached = realMaps.get(key);
+	if (cached !== undefined) return cached;
+	const loading = import('./realMap')
+		.then(({ renderRealMap }) => renderRealMap(place, mapPlacement(format)))
+		.then((image) => ({
+			image,
+			facts: { isLand: landOf(image), placeNames: [], credit: realMapCredit }
+		}));
+	loading.catch(() => realMaps.delete(key));
+	realMaps.set(key, loading);
+	return loading;
+}
+
+function landOf(image: CanvasImageSource): IsLand {
 	const canvas = document.createElement('canvas');
 	canvas.width = mapSourceSize;
 	canvas.height = mapSourceSize;
@@ -84,7 +126,8 @@ function loadFontsFor(mission: Mission) {
 		mission.briefing,
 		mission.pinInitials,
 		mission.pinLabel,
-		watermarkText
+		watermarkText,
+		realMapCredit
 	].join(' ');
 	return Promise.all(fontsUsed.map((font) => document.fonts.load(font, textOnImage)));
 }
