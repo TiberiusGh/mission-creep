@@ -147,6 +147,10 @@ button:focus-visible,
 	gap: 8px;
 }
 
+.search-row .text-input {
+	appearance: none;
+}
+
 .search-row {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;

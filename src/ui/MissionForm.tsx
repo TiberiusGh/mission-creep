@@ -216,7 +216,7 @@ export function MissionForm({
 					<AddressSearch near={mission.place} onFound={(place) => onChange({ place })} />
 					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
 					<p className="note">
-						While you type, the address box sends your text to{' '}
+						While you type, the search box sends your text to{' '}
 						<a href="https://photon.komoot.io" target="_blank" rel="noreferrer">
 							komoot's Photon search
 						</a>{' '}
@@ -456,11 +456,13 @@ function AddressSearch({ near, onFound }: { near: Place | null; onFound: (place:
 		<div className="field-group">
 			<div className="search-row">
 				<input
+					id="place-search"
+					name="place-search"
 					className="text-input"
-					type="text"
+					type="search"
 					autoComplete="off"
-					aria-label="Address or place"
-					placeholder="Address or place"
+					aria-label="Search for a place"
+					placeholder="Search for a place"
 					value={query}
 					maxLength={120}
 					onChange={(event) => setQuery(event.target.value)}
