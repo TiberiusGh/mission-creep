@@ -125,7 +125,7 @@ export function MissionForm({
 						<button
 							key={option.style}
 							type="button"
-							className="format-button"
+							className="option-button"
 							aria-pressed={option.style === mission.pinStyle}
 							onClick={() => onChange({ pinStyle: option.style })}
 						>
