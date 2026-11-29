@@ -90,12 +90,14 @@ export function MissionForm({
 				maxLength={missionLimits.tagLine}
 				onChange={(tagLine) => onChange({ tagLine })}
 			/>
-			<IconChoices
-				legend="Tag line icon"
-				options={tagIconOptions}
-				selected={mission.tagIcon}
-				onSelect={(tagIcon) => onChange({ tagIcon })}
-			/>
+			{mission.tagLine.trim() !== '' && (
+				<IconChoices
+					legend="Tag line icon"
+					options={tagIconOptions}
+					selected={mission.tagIcon}
+					onSelect={(tagIcon) => onChange({ tagIcon })}
+				/>
+			)}
 
 			<div className="field">
 				<label className="field-label" htmlFor="mission-briefing">
