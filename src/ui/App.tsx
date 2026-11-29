@@ -7,12 +7,14 @@ import { MissionPreview } from './MissionPreview';
 
 export function App() {
 	const [mission, setMission] = useState<Mission>(defaultMission);
+	const [hasEdited, setHasEdited] = useState(false);
 	const [portrait, setPortrait] = useState<ImageBitmap | null>(null);
 	const [canShareFiles] = useState(browserCanShareFiles);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
 	function updateMission(changes: Partial<Mission>) {
 		setMission((current) => ({ ...current, ...changes }));
+		setHasEdited(true);
 	}
 
 	async function choosePortrait(file: File) {
@@ -59,6 +61,7 @@ export function App() {
 
 			<main className="workspace">
 				<MissionForm
+					animateReveals={hasEdited}
 					mission={mission}
 					hasPortrait={portrait !== null}
 					onChange={updateMission}

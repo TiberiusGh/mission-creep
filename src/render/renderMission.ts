@@ -28,6 +28,7 @@ let dayMap: Promise<LoadedMap> | null = null;
 
 export async function loadMapAndFonts(mission: Mission): Promise<LoadedMap> {
 	const [map] = await Promise.all([loadDayMap(), loadFontsFor(mission)]);
+	await document.fonts.ready;
 	return map;
 }
 
