@@ -188,6 +188,7 @@ button:focus-visible,
 .colour-swatches {
 	display: flex;
 	gap: 12px;
+	padding-block: 4px;
 }
 
 .colour-swatch {
@@ -200,8 +201,8 @@ button:focus-visible,
 
 .colour-swatch[aria-pressed='true'] {
 	box-shadow:
-		0 0 0 3px var(--panel),
-		0 0 0 5px var(--text);
+		0 0 0 2px var(--panel),
+		0 0 0 4px var(--text);
 }
 
 .reveal {
