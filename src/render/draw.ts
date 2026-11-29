@@ -11,7 +11,7 @@ interface Shadow {
 	offsetY: number;
 }
 
-const panelColor = 'rgba(20, 23, 33, 0.95)';
+const panelColor = 'rgba(26, 29, 38, 0.8)';
 const badgeColor = 'rgba(20, 23, 33, 0.9)';
 const watermarkColor = 'rgba(20, 23, 33, 0.3)';
 const tagIconColor = '#DCE0EA';
