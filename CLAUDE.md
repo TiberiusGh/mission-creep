@@ -19,3 +19,5 @@ Read `README.md` first. It is the spec.
 - No Rockstar or GTA assets, fonts, logos or names in the product.
 - Ask before adding a dependency that isn't listed under tech stack in the README.
 - Every change goes on a feature branch and reaches `main` through a pull request. Never commit or push to `main` directly: a push to `main` deploys to production.
+- Each milestone has a GitHub issue. The pull request that finishes it says `Closes #N`.
+- Record each significant decision as a numbered file in `docs/adr/` (see its README), in the same pull request as the change it explains.
