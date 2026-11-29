@@ -50,7 +50,7 @@ Only phase 1 is being built now.
 - [ ] **Live preview** that is pixel-identical to the export
 - [ ] **Formats:** Story 1080×1920, Post 1080×1080, Wide 1920×1080
 - [ ] **Map themes:** Day and Night (original illustrations)
-- [ ] **Real map:** a real place in our own GTA VI-like style, picked with Random place now and by address next; "© OpenStreetMap contributors" on every image that uses it
+- [ ] **Real map:** a real place in our own GTA VI-like style, found by address (OpenStreetMap Nominatim, only when Find is pressed, at most one search a second, results cached) or picked with Random place; "© OpenStreetMap contributors" on every image that uses it
 - [ ] **Accent colour:** 3 presets, the game's mission colours
 - [ ] **Example missions:** one tap fills the form (see the list below)
 - [ ] **Download PNG.** File name is the title as a slug, e.g. `meet-tiberius.png`
