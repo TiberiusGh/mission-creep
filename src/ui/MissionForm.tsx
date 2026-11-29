@@ -85,23 +85,25 @@ export function MissionForm({
 				maxLength={missionLimits.title}
 				onChange={(title) => onChange({ title })}
 			/>
-			<TextField
-				id="mission-tag-line"
-				label="Tag line"
-				value={mission.tagLine}
-				maxLength={missionLimits.tagLine}
-				onChange={(tagLine) => onChange({ tagLine })}
-			/>
-			{mission.tagLine.trim() !== '' && (
-				<div className={revealClass(animateReveals)}>
-					<IconChoices
-						legend="Tag line icon"
-						options={tagIconOptions}
-						selected={mission.tagIcon}
-						onSelect={(tagIcon) => onChange({ tagIcon })}
-					/>
-				</div>
-			)}
+			<div className="field-group">
+				<TextField
+					id="mission-tag-line"
+					label="Tag line"
+					value={mission.tagLine}
+					maxLength={missionLimits.tagLine}
+					onChange={(tagLine) => onChange({ tagLine })}
+				/>
+				{mission.tagLine.trim() !== '' && (
+					<div className={revealClass(animateReveals)}>
+						<IconChoices
+							legend="Tag line icon"
+							options={tagIconOptions}
+							selected={mission.tagIcon}
+							onSelect={(tagIcon) => onChange({ tagIcon })}
+						/>
+					</div>
+				)}
+			</div>
 
 			<div className="field">
 				<label className="field-label" htmlFor="mission-briefing">
@@ -122,38 +124,43 @@ export function MissionForm({
 
 			<fieldset className="field">
 				<legend className="field-label">Pin</legend>
-				<div className="two-columns">
-					{pinStyleOptions.map((option) => (
-						<button
-							key={option.style}
-							type="button"
-							className="option-button"
-							aria-pressed={option.style === mission.pinStyle}
-							onClick={() => onChange({ pinStyle: option.style })}
-						>
-							{option.label}
-						</button>
-					))}
+				<div className="field-group">
+					<div className="two-columns">
+						{pinStyleOptions.map((option) => (
+							<button
+								key={option.style}
+								type="button"
+								className="option-button"
+								aria-pressed={option.style === mission.pinStyle}
+								onClick={() => onChange({ pinStyle: option.style })}
+							>
+								{option.label}
+							</button>
+						))}
+					</div>
+					<div className={revealClass(animateReveals)} key={mission.pinStyle}>
+						{mission.pinStyle === 'initials' ? (
+							<input
+								id="mission-pin-initials"
+								className="text-input"
+								type="text"
+								autoComplete="off"
+								aria-label="Pin initials (one or two characters)"
+								value={mission.pinInitials}
+								maxLength={missionLimits.pinInitials}
+								onChange={(event) => onChange({ pinInitials: event.target.value.toUpperCase() })}
+							/>
+						) : (
+							<IconChoices
+								legend="Pin icon"
+								options={pinIconOptions}
+								selected={mission.pinIcon}
+								onSelect={(pinIcon) => onChange({ pinIcon })}
+							/>
+						)}
+					</div>
 				</div>
 			</fieldset>
-			<div className={revealClass(animateReveals)} key={mission.pinStyle}>
-				{mission.pinStyle === 'initials' ? (
-					<TextField
-						id="mission-pin-initials"
-						label="Pin initials (one or two characters)"
-						value={mission.pinInitials}
-						maxLength={missionLimits.pinInitials}
-						onChange={(pinInitials) => onChange({ pinInitials: pinInitials.toUpperCase() })}
-					/>
-				) : (
-					<IconChoices
-						legend="Pin icon"
-						options={pinIconOptions}
-						selected={mission.pinIcon}
-						onSelect={(pinIcon) => onChange({ pinIcon })}
-					/>
-				)}
-			</div>
 			<TextField
 				id="mission-pin-label"
 				label="Under the pin"
@@ -290,7 +297,7 @@ function IconChoices<Name extends IconName>({
 }: IconChoicesProps<Name>) {
 	return (
 		<fieldset className="field">
-			<legend className="field-label">{legend}</legend>
+			<legend className="visually-hidden">{legend}</legend>
 			<div className="icon-choices">
 				{options.map((option) => (
 					<button
