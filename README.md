@@ -8,7 +8,7 @@ People already edit game screenshots by hand to make joke missions ("BUY AN ESP3
 
 - **Working name:** Mission Creep
 - **Domain:** not decided. `missioncreep.com` is taken by an unrelated artists' showcase site. Candidates: `missioncreep.lol`, `missioncreep.app`.
-- **Status:** idea plus clickable design mockups. No code yet.
+- **Status:** in development. Milestone 1 (scaffold and deploy) is done.
 
 ---
 
@@ -152,19 +152,31 @@ Inspired by open-world game map UIs, but with our own map art, icons and colours
 ## Tech stack
 
 - Vite + TypeScript (strict)
-- UI: React **or** plain Web Components. Decide before scaffolding (see open decisions).
+- UI: React
 - Canvas 2D for rendering and export
 - Vitest for unit tests (layout, text wrapping, slug, contrast)
 - Playwright smoke test later (the export produces a PNG of the right size)
 - ESLint + Prettier
-- GitHub Actions: lint, test, build on every push
-- Static hosting (e.g. Cloudflare Pages or GitHub Pages)
+- GitHub Actions: lint, test, build and deploy on every push
+- Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). `main` goes to production; every other branch gets a preview URL. A push only deploys if lint, test and build pass.
 
 ### Conventions
 
 - Never use `innerHTML`, except when defining a `<template>`. Use `textContent`, `createElement` or the framework's rendering.
 - Keep layout and text logic pure and tested. Canvas and DOM side effects stay at the edges.
 - No runtime network calls except the app's own static assets (and analytics, if added).
+
+### Development
+
+```sh
+pnpm install            # install dependencies
+pnpm dev                # dev server with hot reload
+pnpm test               # unit tests
+pnpm lint               # ESLint
+pnpm format             # Prettier
+pnpm build              # type-check and build into dist/
+pnpm exec wrangler dev  # serve dist/ the way Cloudflare will
+```
 
 ### Suggested structure
 
@@ -182,14 +194,14 @@ design/      mockups (reference only)
 
 ## Milestones
 
-1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts.
+1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts. Deploy to Cloudflare on every push.
 2. Mission model, defaults and example missions, with tests.
 3. `layout.ts` and `wrapText.ts` for all three formats, with tests.
 4. Canvas renderer: day map → pin → info box → watermark. Preview scaled with CSS.
 5. Form wired to state, with a live preview.
 6. Export PNG and Web Share.
 7. Night theme, icon pins, tag-line icons, accent presets, example missions.
-8. Mobile polish, an accessibility pass, the footer disclaimer, then deploy.
+8. Mobile polish, an accessibility pass and the footer disclaimer.
 
 ---
 
@@ -205,9 +217,9 @@ design/      mockups (reference only)
 
 ## Open decisions
 
-- [ ] React or Web Components
+- [x] React or Web Components: **React**
 - [ ] Domain: `.lol`, `.app` or something else. Check the renewal price, not just the first year.
-- [ ] Licence: MIT, or none (all rights reserved)
+- [x] Licence: MIT, or none (all rights reserved): **none**
 - [ ] Support link: Buy Me a Coffee or Ko-fi, or none
 
 ---
