@@ -1,0 +1,36 @@
+export type MissionFormat = 'story' | 'post' | 'wide';
+
+export interface Mission {
+	title: string;
+	tagLine: string;
+	briefing: string;
+	pinInitials: string;
+	pinLabel: string;
+	format: MissionFormat;
+	accent: string;
+}
+
+export const missionLimits = {
+	title: 28,
+	tagLine: 40,
+	briefing: 160,
+	pinInitials: 2,
+	pinLabel: 18
+} as const;
+
+export const formatSizes: Record<MissionFormat, { width: number; height: number }> = {
+	story: { width: 1080, height: 1920 },
+	post: { width: 1080, height: 1080 },
+	wide: { width: 1920, height: 1080 }
+};
+
+export const defaultMission: Mission = {
+	title: 'Meet Tiberius',
+	tagLine: 'Bring snacks',
+	briefing:
+		'Having secured a grill and two bags of charcoal, meet Tiberius in the backyard before the burgers burn.',
+	pinInitials: 'T',
+	pinLabel: 'Sat 19:00',
+	format: 'story',
+	accent: '#EA580C'
+};
