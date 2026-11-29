@@ -16,7 +16,17 @@ const badgeColor = 'rgba(20, 23, 33, 0.9)';
 const watermarkColor = 'rgba(20, 23, 33, 0.3)';
 const tagIconColor = '#DCE0EA';
 const pinShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 6, offsetY: 2 };
-const pinLabelShadow: Shadow = { color: 'rgba(0, 0, 0, 0.8)', blur: 3, offsetY: 1 };
+const pinCoreColor = 'rgba(20, 23, 33, 0.92)';
+const pinAccentRingWidth = 2.5;
+const pinOuterRing = {
+	color: 'rgba(255, 255, 255, 0.95)',
+	edgeColor: 'rgba(14, 16, 22, 0.35)',
+	width: 1.5,
+	edgeWidth: 3.5,
+	segments: 4,
+	gapAngle: 0.45
+};
+const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
 
 export function drawMission(
@@ -53,14 +63,45 @@ function drawBadge(
 function drawPin(context: CanvasRenderingContext2D, pin: PinLayout, accent: string, scale: number) {
 	context.save();
 	applyShadow(context, pinShadow, scale);
-	fillCircle(context, pin.x, pin.y, pin.radius, '#FFFFFF');
+	fillCircle(context, pin.x, pin.y, pin.radius, pinCoreColor);
 	context.restore();
-	fillCircle(context, pin.x, pin.y, pin.radius - pin.borderWidth, accent);
+	strokeCircle(
+		context,
+		pin.x,
+		pin.y,
+		pin.radius - pinAccentRingWidth / 2,
+		accent,
+		pinAccentRingWidth
+	);
+	drawBrokenRing(context, pin.x, pin.y, pin.ringRadius);
 	drawTextBlock(context, pin.initials);
+	drawTextBlockWithOutline(context, pin.label, pinLabelOutline);
+}
 
+function drawBrokenRing(context: CanvasRenderingContext2D, x: number, y: number, radius: number) {
+	strokeRingSegments(context, x, y, radius, pinOuterRing.edgeColor, pinOuterRing.edgeWidth);
+	strokeRingSegments(context, x, y, radius, pinOuterRing.color, pinOuterRing.width);
+}
+
+function strokeRingSegments(
+	context: CanvasRenderingContext2D,
+	x: number,
+	y: number,
+	radius: number,
+	color: string,
+	width: number
+) {
+	const segmentAngle = (Math.PI * 2) / pinOuterRing.segments;
 	context.save();
-	applyShadow(context, pinLabelShadow, scale);
-	drawTextBlock(context, pin.label);
+	context.strokeStyle = color;
+	context.lineWidth = width;
+	context.lineCap = 'round';
+	for (let segment = 0; segment < pinOuterRing.segments; segment++) {
+		const start = segment * segmentAngle - Math.PI / 4 + pinOuterRing.gapAngle / 2;
+		context.beginPath();
+		context.arc(x, y, radius, start, start + segmentAngle - pinOuterRing.gapAngle);
+		context.stroke();
+	}
 	context.restore();
 }
 
@@ -153,14 +194,35 @@ function drawWatermark(context: CanvasRenderingContext2D, watermark: MissionLayo
 }
 
 function drawTextBlock(context: CanvasRenderingContext2D, block: TextBlock) {
-	context.font = block.style.font;
-	context.letterSpacing = `${block.style.letterSpacing}px`;
+	applyTextStyle(context, block);
 	context.fillStyle = block.style.color;
-	context.textAlign = block.align;
-	context.textBaseline = block.baseline;
 	for (const line of block.lines) {
 		context.fillText(line.text, line.x, line.y);
 	}
+}
+
+function drawTextBlockWithOutline(
+	context: CanvasRenderingContext2D,
+	block: TextBlock,
+	outline: { color: string; width: number }
+) {
+	context.save();
+	applyTextStyle(context, block);
+	context.strokeStyle = outline.color;
+	context.lineWidth = outline.width;
+	context.lineJoin = 'round';
+	for (const line of block.lines) {
+		context.strokeText(line.text, line.x, line.y);
+	}
+	context.restore();
+	drawTextBlock(context, block);
+}
+
+function applyTextStyle(context: CanvasRenderingContext2D, block: TextBlock) {
+	context.font = block.style.font;
+	context.letterSpacing = `${block.style.letterSpacing}px`;
+	context.textAlign = block.align;
+	context.textBaseline = block.baseline;
 }
 
 function fillRoundedRectangle(
@@ -192,4 +254,19 @@ function applyShadow(context: CanvasRenderingContext2D, shadow: Shadow, scale: n
 	context.shadowColor = shadow.color;
 	context.shadowBlur = shadow.blur * scale;
 	context.shadowOffsetY = shadow.offsetY * scale;
+}
+
+function strokeCircle(
+	context: CanvasRenderingContext2D,
+	x: number,
+	y: number,
+	radius: number,
+	color: string,
+	width: number
+) {
+	context.strokeStyle = color;
+	context.lineWidth = width;
+	context.beginPath();
+	context.arc(x, y, radius, 0, Math.PI * 2);
+	context.stroke();
 }

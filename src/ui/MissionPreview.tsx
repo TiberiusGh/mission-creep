@@ -65,8 +65,7 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 }
 
 function pulseRingAround(layout: MissionLayout): PulseRing {
-	const ringOutset = 12;
-	const diameter = (layout.pin.radius + ringOutset) * 2;
+	const diameter = (layout.pin.ringRadius + 4) * 2;
 	return {
 		leftPercent: (layout.pin.x / layout.width) * 100,
 		topPercent: (layout.pin.y / layout.height) * 100,

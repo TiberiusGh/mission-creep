@@ -35,7 +35,7 @@ export interface PinLayout {
 	x: number;
 	y: number;
 	radius: number;
-	borderWidth: number;
+	ringRadius: number;
 	initials: TextBlock;
 	label: TextBlock;
 }
@@ -192,22 +192,21 @@ function badgeLayout(measure: MeasureText): MissionLayout['badge'] {
 }
 
 function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
-	const radius = 20;
-	const labelTop = frame.pinY + 30;
-	const labelLineHeight = 20;
-	const font = barlowCondensed(700, 17);
+	const radius = 14;
+	const ringRadius = radius + 5;
+	const labelTop = frame.pinY + ringRadius + 4;
+	const labelLineHeight = 16;
+	const style = { font: barlowCondensed(700, 14), letterSpacing: 0.3, color: '#FFFFFF' };
 	return {
 		x: frame.pinX,
 		y: frame.pinY,
 		radius,
-		borderWidth: 2,
-		initials: textBlock(
-			{ font, letterSpacing: 0, color: textColorOnAccent(mission.accent) },
-			'center',
-			[{ text: mission.pinInitials, x: frame.pinX, y: frame.pinY }]
-		),
-		label: textBlock({ font, letterSpacing: 0, color: '#FFFFFF' }, 'center', [
-			{ text: mission.pinLabel.toUpperCase(), x: frame.pinX, y: labelTop + labelLineHeight / 2 }
+		ringRadius,
+		initials: textBlock(style, 'center', [
+			{ text: mission.pinInitials, x: frame.pinX, y: frame.pinY }
+		]),
+		label: textBlock(style, 'center', [
+			{ text: mission.pinLabel, x: frame.pinX, y: labelTop + labelLineHeight / 2 }
 		])
 	};
 }
