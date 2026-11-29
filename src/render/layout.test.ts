@@ -9,7 +9,12 @@ function halfEmPerCharacter(text: string, style: TextStyle): number {
 	return text.length * fontSize * 0.5;
 }
 
-const everywhereLand: MapFacts = { isLand: () => true, placeNames: [], credit: null };
+const everywhereLand: MapFacts = {
+	isLand: () => true,
+	placeNames: [],
+	placeNameColor: '#5B6475',
+	credit: null
+};
 
 function missionIn(format: MissionFormat, changes: Partial<Mission> = {}): Mission {
 	return { ...defaultMission, format, ...changes };
@@ -212,6 +217,16 @@ describe('layoutMission', () => {
 			}
 		}
 	);
+
+	it('writes the place names in the colour the map provides', () => {
+		const nightNames = {
+			...everywhereLand,
+			placeNames: [{ text: 'OLD TOWN', x: 230, y: 335 }],
+			placeNameColor: '#9AA3C7'
+		};
+		const layout = layoutMission(missionIn('story'), halfEmPerCharacter, nightNames);
+		expect(layout.mapLabels.style.color).toBe('#9AA3C7');
+	});
 
 	it('draws only the place names the map provides', () => {
 		const withNames = { ...everywhereLand, placeNames: [{ text: 'OLD TOWN', x: 230, y: 335 }] };

@@ -1,9 +1,10 @@
 import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import type { MapTheme } from '../mission/mission';
 import type { Place } from '../mission/places';
 import type { MapPlacement } from './layout';
-import { gtaMapStyle } from './mapStyle';
+import { mapStyleFor } from './mapStyle';
 
 setWorkerUrl(workerUrl);
 
@@ -12,12 +13,13 @@ const loadingTimeout = 20000;
 
 export async function renderRealMap(
 	place: Place,
-	placement: MapPlacement
+	placement: MapPlacement,
+	theme: MapTheme
 ): Promise<HTMLCanvasElement> {
 	const container = offscreenContainer(placement.map.width);
 	const map = new MapLibreMap({
 		container,
-		style: gtaMapStyle,
+		style: mapStyleFor(theme),
 		center: [place.longitude, place.latitude],
 		zoom: realMapZoom,
 		interactive: false,
