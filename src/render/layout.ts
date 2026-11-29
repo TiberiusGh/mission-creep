@@ -2,6 +2,7 @@ import { watermarkText } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { wrapText } from '../lib/wrapText';
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
+import type { IconName } from './icons';
 
 export interface TextStyle {
 	font: string;
@@ -52,12 +53,21 @@ export interface InfoBoxLayout {
 	briefing: TextBlock;
 }
 
+export interface MapIcon {
+	name: IconName;
+	badge: Rectangle;
+	glyph: Rectangle;
+	badgeColor: string;
+	glyphColor: string;
+}
+
 export interface MissionLayout {
 	width: number;
 	height: number;
 	scale: number;
 	map: Rectangle;
 	mapLabels: TextBlock;
+	mapIcons: MapIcon[];
 	pin: PinLayout;
 	infoBox: InfoBoxLayout;
 	watermark: { box: Rectangle; radius: number; text: TextBlock };
@@ -89,6 +99,27 @@ const mapPlaceNames = [
 	{ text: 'THE MARINA', x: 455, y: 560 }
 ];
 
+const mapIconSize = 16;
+const mapIconColors = {
+	yellow: '#F6D278',
+	teal: '#5CC8B8',
+	lavender: '#C6A2F0',
+	green: '#B8E0B8',
+	pink: '#F078A8'
+};
+const wideMapIconSpots: { name: IconName; x: number; y: number; color: string }[] = [
+	{ name: 'food', x: 40, y: 40, color: mapIconColors.yellow },
+	{ name: 'car', x: 125, y: 58, color: mapIconColors.lavender },
+	{ name: 'gym', x: 290, y: 40, color: mapIconColors.green },
+	{ name: 'shop', x: 590, y: 40, color: mapIconColors.yellow },
+	{ name: 'gym', x: 60, y: 135, color: mapIconColors.teal },
+	{ name: 'food', x: 600, y: 160, color: mapIconColors.pink },
+	{ name: 'cash', x: 130, y: 250, color: mapIconColors.green },
+	{ name: 'clothes', x: 45, y: 315, color: mapIconColors.teal },
+	{ name: 'coffee', x: 250, y: 322, color: mapIconColors.yellow },
+	{ name: 'wrench', x: 430, y: 334, color: mapIconColors.lavender }
+];
+
 const infoBoxPadding = { top: 10, side: 12, bottom: 12 };
 const infoBoxRowGap = 7;
 const portraitSize = 38;
@@ -115,6 +146,7 @@ export function layoutMission(mission: Mission, measure: MeasureText): MissionLa
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
 		mapLabels: mapLabels(mapArea(frame)),
+		mapIcons: mapIconsFor(mission.format),
 		pin: pinLayout(mission, frame),
 		infoBox: infoBoxLayout(mission, frame, measure),
 		watermark: watermarkLayout(frame, measure)
@@ -160,6 +192,32 @@ function mapLabels(map: Rectangle): TextBlock {
 		y: map.y + place.y * mapScale
 	}));
 	return textBlock(style, 'left', lines, 'alphabetic');
+}
+
+function mapIconsFor(format: MissionFormat): MapIcon[] {
+	if (format !== 'wide') return [];
+	return wideMapIconSpots.map(placedMapIcon);
+}
+
+function placedMapIcon(spot: { name: IconName; x: number; y: number; color: string }): MapIcon {
+	const glyphSize = mapIconSize * 0.56;
+	return {
+		name: spot.name,
+		badge: {
+			x: spot.x - mapIconSize / 2,
+			y: spot.y - mapIconSize / 2,
+			width: mapIconSize,
+			height: mapIconSize
+		},
+		glyph: {
+			x: spot.x - glyphSize / 2,
+			y: spot.y - glyphSize / 2 - mapIconSize * 0.04,
+			width: glyphSize,
+			height: glyphSize
+		},
+		badgeColor: spot.color,
+		glyphColor: textColorOnAccent(spot.color)
+	};
 }
 
 function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {

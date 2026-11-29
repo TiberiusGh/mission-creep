@@ -1,4 +1,12 @@
-import type { InfoBoxLayout, MissionLayout, PinLayout, Rectangle, TextBlock } from './layout';
+import { badgeShieldPath, iconGridSize, iconPaths, type IconName } from './icons';
+import type {
+	InfoBoxLayout,
+	MapIcon,
+	MissionLayout,
+	PinLayout,
+	Rectangle,
+	TextBlock
+} from './layout';
 
 export interface MissionImages {
 	map: CanvasImageSource;
@@ -27,6 +35,8 @@ const pinOuterRing = {
 };
 const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
+const mapIconShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 3, offsetY: 1 };
+const mapIconEdge = { color: 'rgba(14, 16, 22, 0.45)', width: 1.4 };
 
 export function drawMission(
 	context: CanvasRenderingContext2D,
@@ -46,6 +56,47 @@ export function drawMission(
 function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: CanvasImageSource) {
 	context.drawImage(map, layout.map.x, layout.map.y, layout.map.width, layout.map.height);
 	drawTextBlock(context, layout.mapLabels);
+	for (const icon of layout.mapIcons) {
+		drawMapIcon(context, icon, layout.scale);
+	}
+}
+
+function drawMapIcon(context: CanvasRenderingContext2D, icon: MapIcon, scale: number) {
+	const shield = new Path2D(badgeShieldPath);
+	context.save();
+	moveToIconGrid(context, icon.badge);
+	context.save();
+	applyShadow(context, mapIconShadow, scale);
+	context.fillStyle = icon.badgeColor;
+	context.fill(shield);
+	context.restore();
+	context.strokeStyle = mapIconEdge.color;
+	context.lineWidth = mapIconEdge.width;
+	context.stroke(shield);
+	context.restore();
+	drawIcon(context, icon.name, icon.glyph, icon.glyphColor);
+}
+
+function drawIcon(
+	context: CanvasRenderingContext2D,
+	name: IconName,
+	area: Rectangle,
+	color: string
+) {
+	context.save();
+	moveToIconGrid(context, area);
+	context.strokeStyle = color;
+	context.lineWidth = 2;
+	context.lineCap = 'round';
+	context.lineJoin = 'round';
+	context.stroke(new Path2D(iconPaths[name]));
+	context.restore();
+}
+
+function moveToIconGrid(context: CanvasRenderingContext2D, area: Rectangle) {
+	const unit = area.width / iconGridSize;
+	context.translate(area.x, area.y);
+	context.scale(unit, unit);
 }
 
 function drawPin(context: CanvasRenderingContext2D, pin: PinLayout, accent: string, scale: number) {
@@ -117,7 +168,7 @@ function drawInfoBox(
 	drawPortrait(context, infoBox, accent, portrait);
 	drawTextBlock(context, infoBox.title);
 	if (infoBox.tagLine !== null) {
-		drawInfoIcon(context, infoBox.tagLine.icon);
+		drawIcon(context, 'info', infoBox.tagLine.icon, tagIconColor);
 		drawTextBlock(context, infoBox.tagLine.text);
 	}
 	drawTextBlock(context, infoBox.briefing);
@@ -157,23 +208,6 @@ function drawPortrait(
 function centeredSquareCrop(width: number, height: number) {
 	const size = Math.min(width, height);
 	return { x: (width - size) / 2, y: (height - size) / 2, size };
-}
-
-function drawInfoIcon(context: CanvasRenderingContext2D, icon: Rectangle) {
-	const unit = icon.width / 24;
-	const centerX = icon.x + 12 * unit;
-	context.save();
-	context.strokeStyle = tagIconColor;
-	context.lineWidth = 2 * unit;
-	context.lineCap = 'round';
-	context.beginPath();
-	context.arc(centerX, icon.y + 12 * unit, 9 * unit, 0, Math.PI * 2);
-	context.moveTo(centerX, icon.y + 11 * unit);
-	context.lineTo(centerX, icon.y + 16 * unit);
-	context.moveTo(centerX, icon.y + 8 * unit);
-	context.lineTo(centerX, icon.y + 8.5 * unit);
-	context.stroke();
-	context.restore();
 }
 
 function drawWatermark(context: CanvasRenderingContext2D, watermark: MissionLayout['watermark']) {

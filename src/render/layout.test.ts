@@ -13,6 +13,15 @@ function missionIn(format: MissionFormat, changes: Partial<Mission> = {}): Missi
 	return { ...defaultMission, format, ...changes };
 }
 
+function overlaps(first: Rectangle, second: Rectangle): boolean {
+	return (
+		first.x < second.x + second.width &&
+		second.x < first.x + first.width &&
+		first.y < second.y + second.height &&
+		second.y < first.y + first.height
+	);
+}
+
 function isInside(inner: Rectangle, width: number, height: number): boolean {
 	return (
 		inner.x >= 0 &&
@@ -78,6 +87,29 @@ describe('layoutMission', () => {
 		const layout = layoutMission(missionIn(format, longestMission), halfEmPerCharacter);
 		const cardBottom = layout.infoBox.box.y + layout.infoBox.box.height;
 		expect(cardBottom).toBeLessThanOrEqual(layout.watermark.box.y);
+	});
+
+	it('shows map icons only on the Wide image', () => {
+		expect(layoutMission(missionIn('story'), halfEmPerCharacter).mapIcons).toEqual([]);
+		expect(layoutMission(missionIn('post'), halfEmPerCharacter).mapIcons).toEqual([]);
+		expect(layoutMission(missionIn('wide'), halfEmPerCharacter).mapIcons.length).toBeGreaterThan(0);
+	});
+
+	it('keeps the Wide map icons clear of the pin, the longest card and the watermark', () => {
+		const layout = layoutMission(missionIn('wide', longestMission), halfEmPerCharacter);
+		const { pin } = layout;
+		const pinAndLabel = {
+			x: pin.x - 30,
+			y: pin.y - pin.ringRadius,
+			width: 60,
+			height: pin.ringRadius + 45
+		};
+		for (const icon of layout.mapIcons) {
+			expect(isInside(icon.badge, layout.width, layout.height)).toBe(true);
+			expect(overlaps(icon.badge, pinAndLabel)).toBe(false);
+			expect(overlaps(icon.badge, layout.infoBox.box)).toBe(false);
+			expect(overlaps(icon.badge, layout.watermark.box)).toBe(false);
+		}
 	});
 
 	it.each(formats)('puts the %s watermark 12 units from the bottom-right corner', (format) => {
