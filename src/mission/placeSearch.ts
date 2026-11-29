@@ -1,47 +1,90 @@
 import type { Place } from './places';
 
-const searchUrl = 'https://nominatim.openstreetmap.org/search';
-const minimumGapBetweenSearches = 1100;
+const photonUrl = 'https://photon.komoot.io/api/';
+const suggestionCount = 5;
 
-const searchedPlaces = new Map<string, Place | null>();
-let nextSearchAllowedAt = 0;
+const rememberedSuggestions = new Map<string, Place[]>();
 
-export async function findPlace(query: string): Promise<Place | null> {
-	const key = normalisedQuery(query);
-	if (searchedPlaces.has(key)) return searchedPlaces.get(key) ?? null;
-	await waitForSearchSlot();
-	const parameters = new URLSearchParams({ q: query.trim(), format: 'jsonv2', limit: '1' });
-	const response = await fetch(`${searchUrl}?${parameters}`, {
+export async function suggestPlaces(
+	query: string,
+	near: Place | null,
+	signal: AbortSignal
+): Promise<Place[]> {
+	const key = `${normalisedQuery(query)}|${near?.name ?? ''}`;
+	const remembered = rememberedSuggestions.get(key);
+	if (remembered !== undefined) return remembered;
+	const parameters = new URLSearchParams({
+		q: query.trim(),
+		limit: String(suggestionCount),
+		lang: 'en'
+	});
+	if (near !== null) {
+		parameters.set('lat', String(near.latitude));
+		parameters.set('lon', String(near.longitude));
+	}
+	const response = await fetch(`${photonUrl}?${parameters}`, {
+		signal,
 		headers: { Accept: 'application/json' }
 	});
-	if (!response.ok) throw new Error(`The map search answered ${response.status}.`);
-	const place = placeFromSearchResults(await response.json());
-	searchedPlaces.set(key, place);
-	return place;
+	if (!response.ok) throw new Error(`The place search answered ${response.status}.`);
+	const places = placesFromPhotonResults(await response.json());
+	rememberedSuggestions.set(key, places);
+	return places;
 }
 
 export function normalisedQuery(query: string): string {
 	return query.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-export function placeFromSearchResults(results: unknown): Place | null {
-	if (!Array.isArray(results) || results.length === 0) return null;
-	const first: unknown = results[0];
-	if (typeof first !== 'object' || first === null) return null;
-	const { lat, lon, display_name: displayName } = first as Record<string, unknown>;
-	const latitude = Number(lat);
-	const longitude = Number(lon);
-	if (typeof displayName !== 'string') return null;
-	if (!isLatitude(latitude) || !isLongitude(longitude)) return null;
-	return { name: shortPlaceName(displayName), latitude, longitude };
+export function placesFromPhotonResults(results: unknown): Place[] {
+	if (!isRecord(results) || !Array.isArray(results.features)) return [];
+	const places = results.features.flatMap((feature: unknown) => {
+		const place = placeFromFeature(feature);
+		return place === null ? [] : [place];
+	});
+	return places.filter(
+		(place, index) => places.findIndex((other) => other.name === place.name) === index
+	);
 }
 
-export function shortPlaceName(displayName: string): string {
-	const parts = displayName.split(',').map((part) => part.trim());
-	if (/^\d+[a-z]?$/i.test(parts[0]) && parts.length >= 3) {
-		return `${parts[1]} ${parts[0]}, ${parts[2]}`;
+export function placeName(properties: Record<string, unknown>): string {
+	const main = mainName(properties);
+	const city = textOf(properties.city);
+	const context = city !== '' && city !== main ? city : textOf(properties.country);
+	if (context === '' || context === main) return main;
+	return `${main}, ${context}`;
+}
+
+function mainName(properties: Record<string, unknown>): string {
+	const name = textOf(properties.name);
+	if (name !== '') return name;
+	const street = textOf(properties.street);
+	const houseNumber = textOf(properties.housenumber);
+	if (street !== '' && houseNumber !== '') return `${street} ${houseNumber}`;
+	if (street !== '') return street;
+	return textOf(properties.city) || textOf(properties.country);
+}
+
+function placeFromFeature(feature: unknown): Place | null {
+	if (!isRecord(feature) || !isRecord(feature.geometry) || !isRecord(feature.properties)) {
+		return null;
 	}
-	return parts.slice(0, 2).join(', ');
+	const coordinates = feature.geometry.coordinates;
+	if (!Array.isArray(coordinates)) return null;
+	const longitude = Number(coordinates[0]);
+	const latitude = Number(coordinates[1]);
+	if (!isLatitude(latitude) || !isLongitude(longitude)) return null;
+	const name = placeName(feature.properties);
+	if (name === '') return null;
+	return { name, latitude, longitude };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null;
+}
+
+function textOf(value: unknown): string {
+	return typeof value === 'string' ? value.trim() : '';
 }
 
 function isLatitude(value: number): boolean {
@@ -50,11 +93,4 @@ function isLatitude(value: number): boolean {
 
 function isLongitude(value: number): boolean {
 	return Number.isFinite(value) && Math.abs(value) <= 180;
-}
-
-async function waitForSearchSlot(): Promise<void> {
-	const startAt = Math.max(Date.now(), nextSearchAllowedAt);
-	nextSearchAllowedAt = startAt + minimumGapBetweenSearches;
-	const wait = startAt - Date.now();
-	if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
 }
