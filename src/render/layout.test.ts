@@ -68,7 +68,7 @@ describe('layoutMission', () => {
 			missionIn('story', { pinStyle: 'icon', pinIcon: 'question' }),
 			halfEmPerCharacter
 		);
-		expect(layout.pin.mark).toMatchObject({ kind: 'icon', name: 'question', color: '#FFFFFF' });
+		expect(layout.pin.mark).toMatchObject({ kind: 'icon', name: 'question', color: '#14110F' });
 		expect(layout.infoBox.portraitMark).toMatchObject({
 			kind: 'icon',
 			name: 'question',
@@ -108,28 +108,29 @@ describe('layoutMission', () => {
 		expect(cardBottom).toBeLessThanOrEqual(layout.watermark.box.y);
 	});
 
-	it('shows map icons only on the Wide image', () => {
-		expect(layoutMission(missionIn('story'), halfEmPerCharacter).mapIcons).toEqual([]);
-		expect(layoutMission(missionIn('post'), halfEmPerCharacter).mapIcons).toEqual([]);
-		expect(layoutMission(missionIn('wide'), halfEmPerCharacter).mapIcons.length).toBeGreaterThan(0);
+	it.each(formats)('shows map icons on the %s image', (format) => {
+		expect(layoutMission(missionIn(format), halfEmPerCharacter).mapIcons.length).toBeGreaterThan(0);
 	});
 
-	it('keeps the Wide map icons clear of the pin, the longest card and the watermark', () => {
-		const layout = layoutMission(missionIn('wide', longestMission), halfEmPerCharacter);
-		const { pin } = layout;
-		const pinAndLabel = {
-			x: pin.x - 30,
-			y: pin.y - pin.ringRadius,
-			width: 60,
-			height: pin.ringRadius + 45
-		};
-		for (const icon of layout.mapIcons) {
-			expect(isInside(icon.badge, layout.width, layout.height)).toBe(true);
-			expect(overlaps(icon.badge, pinAndLabel)).toBe(false);
-			expect(overlaps(icon.badge, layout.infoBox.box)).toBe(false);
-			expect(overlaps(icon.badge, layout.watermark.box)).toBe(false);
+	it.each(formats)(
+		'keeps the %s map icons clear of the pin, the longest card and the watermark',
+		(format) => {
+			const layout = layoutMission(missionIn(format, longestMission), halfEmPerCharacter);
+			const { pin } = layout;
+			const pinAndLabel = {
+				x: pin.x - 30,
+				y: pin.y - pin.ringRadius,
+				width: 60,
+				height: pin.ringRadius + 45
+			};
+			for (const icon of layout.mapIcons) {
+				expect(isInside(icon.badge, layout.width, layout.height)).toBe(true);
+				expect(overlaps(icon.badge, pinAndLabel)).toBe(false);
+				expect(overlaps(icon.badge, layout.infoBox.box)).toBe(false);
+				expect(overlaps(icon.badge, layout.watermark.box)).toBe(false);
+			}
 		}
-	});
+	);
 
 	it.each(formats)('puts the %s watermark 12 units from the bottom-right corner', (format) => {
 		const layout = layoutMission(missionIn(format), halfEmPerCharacter);

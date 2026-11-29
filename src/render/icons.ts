@@ -38,4 +38,7 @@ export const iconPaths: Record<IconName, string> = {
 		'M14.7 6.3a4 4 0 0 0-5.3 5.3l-5.2 5.2a1.6 1.6 0 0 0 2.3 2.3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.3-.3-.3-2.3z'
 };
 
-export const badgeShieldPath = 'M12 1.5l9 3.2v7c0 5.6-3.9 9.3-9 11.3-5.1-2-9-5.7-9-11.3v-7z';
+export const markerBadgePath =
+	'M7 2h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2.5L12 22l-2.5-4H7a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z';
+
+export const markerBadgeBodyCentreY = 10;

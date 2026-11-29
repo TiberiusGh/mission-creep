@@ -1,4 +1,4 @@
-import { badgeShieldPath, iconGridSize, iconPaths, type IconName } from './icons';
+import { iconGridSize, iconPaths, markerBadgePath, type IconName } from './icons';
 import type {
 	InfoBoxLayout,
 	MapIcon,
@@ -24,8 +24,8 @@ const panelColor = 'rgba(26, 29, 38, 0.8)';
 const watermarkColor = 'rgba(20, 23, 33, 0.3)';
 const tagIconColor = '#DCE0EA';
 const pinShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 6, offsetY: 2 };
-const pinCoreColor = 'rgba(20, 23, 33, 0.92)';
-const pinAccentRingWidth = 2.5;
+const pinOutline = { color: 'rgba(14, 16, 22, 0.55)', width: 1.2 };
+const pinPointSpread = 0.42;
 const pinOuterRing = {
 	color: 'rgba(255, 255, 255, 0.95)',
 	edgeColor: 'rgba(14, 16, 22, 0.35)',
@@ -63,17 +63,17 @@ function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: 
 }
 
 function drawMapIcon(context: CanvasRenderingContext2D, icon: MapIcon, scale: number) {
-	const shield = new Path2D(badgeShieldPath);
+	const marker = new Path2D(markerBadgePath);
 	context.save();
 	moveToIconGrid(context, icon.badge);
 	context.save();
 	applyShadow(context, mapIconShadow, scale);
 	context.fillStyle = icon.badgeColor;
-	context.fill(shield);
+	context.fill(marker);
 	context.restore();
 	context.strokeStyle = mapIconEdge.color;
 	context.lineWidth = mapIconEdge.width;
-	context.stroke(shield);
+	context.stroke(marker);
 	context.restore();
 	drawIcon(context, icon.name, icon.glyph, icon.glyphColor);
 }
@@ -109,21 +109,26 @@ function moveToIconGrid(context: CanvasRenderingContext2D, area: Rectangle) {
 }
 
 function drawPin(context: CanvasRenderingContext2D, pin: PinLayout, accent: string, scale: number) {
+	const marker = pinMarkerPath(pin);
 	context.save();
 	applyShadow(context, pinShadow, scale);
-	fillCircle(context, pin.x, pin.y, pin.radius, pinCoreColor);
+	context.fillStyle = accent;
+	context.fill(marker);
 	context.restore();
-	strokeCircle(
-		context,
-		pin.x,
-		pin.y,
-		pin.radius - pinAccentRingWidth / 2,
-		accent,
-		pinAccentRingWidth
-	);
+	context.strokeStyle = pinOutline.color;
+	context.lineWidth = pinOutline.width;
+	context.stroke(marker);
 	drawBrokenRing(context, pin.x, pin.y, pin.ringRadius);
 	drawMark(context, pin.mark);
 	drawTextBlockWithOutline(context, pin.label, pinLabelOutline);
+}
+
+function pinMarkerPath(pin: PinLayout): Path2D {
+	const marker = new Path2D();
+	marker.arc(pin.x, pin.y, pin.radius, Math.PI / 2 + pinPointSpread, Math.PI / 2 - pinPointSpread);
+	marker.lineTo(pin.x, pin.tipY);
+	marker.closePath();
+	return marker;
 }
 
 function drawBrokenRing(context: CanvasRenderingContext2D, x: number, y: number, radius: number) {
@@ -268,36 +273,8 @@ function fillRoundedRectangle(
 	context.fill();
 }
 
-function fillCircle(
-	context: CanvasRenderingContext2D,
-	x: number,
-	y: number,
-	radius: number,
-	color: string
-) {
-	context.fillStyle = color;
-	context.beginPath();
-	context.arc(x, y, radius, 0, Math.PI * 2);
-	context.fill();
-}
-
 function applyShadow(context: CanvasRenderingContext2D, shadow: Shadow, scale: number) {
 	context.shadowColor = shadow.color;
 	context.shadowBlur = shadow.blur * scale;
 	context.shadowOffsetY = shadow.offsetY * scale;
-}
-
-function strokeCircle(
-	context: CanvasRenderingContext2D,
-	x: number,
-	y: number,
-	radius: number,
-	color: string,
-	width: number
-) {
-	context.strokeStyle = color;
-	context.lineWidth = width;
-	context.beginPath();
-	context.arc(x, y, radius, 0, Math.PI * 2);
-	context.stroke();
 }
