@@ -58,7 +58,7 @@ Only phase 1 is being built now.
 - [ ] **Watermark** in the bottom-right corner of every image: `made at <domain>` (one config constant)
 - [ ] **Footer:** "Not affiliated with Rockstar Games or Take-Two Interactive."
 - [ ] **Mobile first.** Works in iOS Safari and Android Chrome. Touch targets ≥ 44 px.
-- [ ] **Private by design.** No backend, no accounts, no uploads. Photos never leave the device. Say this on the page.
+- [ ] **Private by design.** No backend, no accounts, no uploads. Photos never leave the device. Map search sends the typed text to OpenStreetMap's Nominatim (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this on the page, and credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever a real map shows.
 
 ### Nice to have (only after the must-haves ship)
 
