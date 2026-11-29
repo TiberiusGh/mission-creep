@@ -32,8 +32,7 @@ export const formatSizes: Record<MissionFormat, { width: number; height: number 
 export const accentPresets = [
 	{ name: 'Pink', hex: '#F078A8' },
 	{ name: 'Lavender', hex: '#C6A2F0' },
-	{ name: 'Green', hex: '#B8E0B8' },
-	{ name: 'Yellow', hex: '#F6D278' }
+	{ name: 'Green', hex: '#B8E0B8' }
 ] as const;
 
 export const defaultMission: Mission = {
