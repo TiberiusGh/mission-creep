@@ -51,9 +51,8 @@ function loadFontsFor(mission: Mission) {
 		mission.tagLine,
 		mission.briefing,
 		mission.pinInitials,
-		mission.pinLabel.toUpperCase(),
-		watermarkText,
-		'NEW MISSION OLD TOWN THE MARINA'
+		mission.pinLabel,
+		watermarkText
 	].join(' ');
 	return Promise.all(fontsUsed.map((font) => document.fonts.load(font, textOnImage)));
 }

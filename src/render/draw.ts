@@ -12,7 +12,6 @@ interface Shadow {
 }
 
 const panelColor = 'rgba(26, 29, 38, 0.8)';
-const badgeColor = 'rgba(20, 23, 33, 0.9)';
 const watermarkColor = 'rgba(20, 23, 33, 0.3)';
 const tagIconColor = '#DCE0EA';
 const pinShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 6, offsetY: 2 };
@@ -38,7 +37,6 @@ export function drawMission(
 	context.save();
 	context.scale(layout.scale, layout.scale);
 	drawMap(context, layout, images.map);
-	drawBadge(context, layout.badge, accent);
 	drawPin(context, layout.pin, accent, layout.scale);
 	drawInfoBox(context, layout.infoBox, accent, images.portrait, layout.scale);
 	drawWatermark(context, layout.watermark);
@@ -48,16 +46,6 @@ export function drawMission(
 function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: CanvasImageSource) {
 	context.drawImage(map, layout.map.x, layout.map.y, layout.map.width, layout.map.height);
 	drawTextBlock(context, layout.mapLabels);
-}
-
-function drawBadge(
-	context: CanvasRenderingContext2D,
-	badge: MissionLayout['badge'],
-	accent: string
-) {
-	fillRoundedRectangle(context, badge.box, badge.radius, badgeColor);
-	fillCircle(context, badge.dot.x, badge.dot.y, badge.dot.radius, accent);
-	drawTextBlock(context, badge.text);
 }
 
 function drawPin(context: CanvasRenderingContext2D, pin: PinLayout, accent: string, scale: number) {
