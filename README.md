@@ -1,0 +1,217 @@
+# Mission Creep
+
+> Turn anything into a mission.
+
+Mission Creep is a small web app that turns everyday plans, chores, gift hints and inside jokes into a shareable "mission" image, in the style of an open-world game map: a pin on a stylised map and a mission info box with a portrait, a title, a tag line and a short briefing.
+
+People already edit game screenshots by hand to make joke missions ("BUY AN ESP32 BOARD — ♥ Lucia will appreciate this"). Mission Creep makes one in ten seconds and lets you share it straight to Instagram, TikTok, Snapchat or Discord.
+
+- **Working name:** Mission Creep
+- **Domain:** not decided. `missioncreep.com` is taken by an unrelated artists' showcase site. Candidates: `missioncreep.lol`, `missioncreep.app`.
+- **Status:** idea plus clickable design mockups. No code yet.
+
+---
+
+## Design reference
+
+| File | What it shows |
+|---|---|
+| [`design/image-maker.html`](design/image-maker.html) | Phase 1: the image maker. Open it in a browser. It's interactive: type in the form, add a photo, switch formats. |
+| [`design/invite-page.html`](design/invite-page.html) | Phase 2: the invite page a friend opens on their phone. |
+
+The live design canvas (private to the owner) is at https://claude.ai/artifact/1pc3M7TsAeufbUyfyqrLRh
+
+The files in `design/` are visual references for layout, spacing, colours and tone. They are not production code. Match their look; don't copy their structure.
+
+Not in the mockups yet, but in scope for phase 1: icon pins, tag-line icons, the night map theme and example missions (see the scope below).
+
+---
+
+## Phases
+
+1. **Phase 1, image maker (MVP).** Everything runs in the browser. Make a mission, download or share a PNG. No backend.
+2. **Phase 2, invite links (later).** The same mission plus a real place. The link opens a page with a real map, a **Set destination** button (Google Maps directions) and RSVP buttons. Needs a backend.
+
+Only phase 1 is being built now.
+
+---
+
+## Phase 1: MVP scope
+
+### Must have
+
+- [ ] **Form**
+  - title (max 28 characters, rendered uppercase)
+  - tag line (max 40, optional) with an icon: heart, info, cash, clock
+  - briefing (max 160, with a character counter)
+  - pin: initials (max 2) **or** an icon: bolt, heart, cart, wrench, coffee, star
+  - label under the pin (max 18, free text, e.g. `0.63 mi` or `Sat 19:00`)
+  - portrait photo (optional; falls back to the initials or the icon on an accent square)
+- [ ] **Live preview** that is pixel-identical to the export
+- [ ] **Formats:** Story 1080×1920, Post 1080×1080, Wide 1920×1080
+- [ ] **Map themes:** Day and Night (original illustrations)
+- [ ] **Accent colour:** 4 presets
+- [ ] **Example missions:** one tap fills the form (see the list below)
+- [ ] **Download PNG.** File name is the title as a slug, e.g. `meet-tiberius.png`
+- [ ] **Share** via the Web Share API with the image file when `navigator.canShare({ files })` is true; otherwise download
+- [ ] **Watermark** in the bottom-right corner of every image: `made at <domain>` (one config constant)
+- [ ] **Footer:** "Not affiliated with Rockstar Games or Take-Two Interactive."
+- [ ] **Mobile first.** Works in iOS Safari and Android Chrome. Touch targets ≥ 44 px.
+- [ ] **Private by design.** No backend, no accounts, no uploads. Photos never leave the device. Say this on the page.
+
+### Nice to have (only after the must-haves ship)
+
+- Remember the last mission in `localStorage` (text only, not the photo)
+- A small "support" link after a download (Buy Me a Coffee or Ko-fi). A link, not a banner.
+- Privacy-friendly analytics (Umami or Plausible): count exports and shares per format. No personal data.
+
+### Out of scope for phase 1
+
+Accounts, saving missions on a server, real maps, invite links, public galleries or feeds.
+
+---
+
+## Example missions
+
+These ship as one-tap examples.
+
+| Title | Tag line | Briefing | Pin |
+|---|---|---|---|
+| BUY AN ESP32 BOARD | ♥ Future you will appreciate this | Order a development board before the weekend project loses momentum. | bolt |
+| GET GROCERIES | 🕑 Before 18:00 | The fridge is empty and the crew is hungry. Get in, get the milk, get out. | cart |
+| MEET TIBERIUS | ⓘ Bring snacks | Having secured a grill and two bags of charcoal, meet Tiberius in the backyard before the burgers burn. | T |
+| TAKE OUT THE TRASH | ♥ The household will appreciate this | The bin is full and the neighbours are starting to notice. Handle it quietly. | heart |
+| THE FIKA HEIST | $ Six cinnamon buns | Infiltrate the bakery before closing and secure the goods. No witnesses. | coffee |
+| RETURN THE DRILL | ⓘ Overdue since spring | The neighbour has asked twice. Return the drill before it becomes a diplomatic incident. | wrench |
+
+(The symbols stand for the app's own tag-line icons; don't render emoji.)
+
+---
+
+## Mission model
+
+```ts
+type PinIcon = 'bolt' | 'heart' | 'cart' | 'wrench' | 'coffee' | 'star';
+type TagIcon = 'heart' | 'info' | 'cash' | 'clock';
+
+type PinStyle =
+  | { kind: 'initials'; text: string } // max 2 chars
+  | { kind: 'icon'; icon: PinIcon };
+
+interface Mission {
+  title: string;       // max 28, rendered uppercase
+  tagIcon: TagIcon;
+  tagLine: string;     // max 40, may be empty
+  briefing: string;    // max 160
+  pin: PinStyle;
+  pinLabel: string;    // max 18
+  portrait?: Blob;     // optional, in memory only
+  format: 'story' | 'post' | 'wide';
+  mapTheme: 'day' | 'night';
+  accent: string;      // one of the presets
+}
+```
+
+---
+
+## Rendering and export
+
+- **One renderer.** Draw the image with the Canvas 2D API at full export size (e.g. 1080×1920). The preview is the same canvas scaled down with CSS, so the preview always matches the export.
+- **Pure layout.** `layout(mission, format)` returns positions and sizes for the map, pin, info box and wrapped text lines. It has no DOM access and is unit-tested.
+- **Text wrapping** with `ctx.measureText`, clamped to a max number of lines per format.
+- **Fonts:** `await document.fonts.load(...)` before the first draw, so the first render uses the right fonts.
+- **Portrait:** cover-cropped into a square with rounded corners.
+- **Map:** original SVG illustrations (day and night) drawn with `drawImage`. Start from the SVG map in `design/image-maker.html`.
+- **Export:** `canvas.toBlob(..., 'image/png')`. Then share with `navigator.share({ files: [file] })` or download.
+- **Pulse animation** on the pin ring only in the live UI, never in the export.
+
+---
+
+## Look and feel
+
+Inspired by open-world game map UIs, but with our own map art, icons and colours.
+
+- **Fonts** (both under the SIL Open Font License; self-host them):
+  - Barlow Condensed 600/700 for titles, pin initials and pin labels
+  - Inter 400–600 for body text and UI
+- **Accent presets:** `#EA580C` (default), `#7C3AED`, `#0F766E`, `#DB2777`. Pick the text colour on the accent by luminance: dark `#14110F` if relative luminance > 0.18, otherwise white. The logic is in the design file.
+- **Info box:** dark panel `rgba(20,23,33,0.95)`, 3 px accent bar on top, 10 px radius, 44 px portrait, uppercase title.
+- **Pin:** 40 px circle in the accent colour, 2 px white border, pulsing ring in the live UI, label below in uppercase with a dark text shadow.
+- **Day map:** land `#E6E9EC`, blocks `#D5DAE0`, parks `#B3D9A6`, water `#6CC3D1`, roads white, highway `#F2E2A4`, labels `#5B6475`.
+- **Night map:** a dark navy and purple variant of the same scene. Design it to match the day map's structure.
+- **App UI:** dark. Background `#0E1016`, panels `#171A23`, borders `#232838` / `#2A2F3D`, text `#E8EAF0`, muted `#A3A9B8`.
+- **Accessibility:** text contrast ≥ 4.5:1, real `<button>`, `<label>` and `<input>` elements, visible focus rings, and respect for `prefers-reduced-motion`.
+
+### Don't
+
+- No Rockstar or GTA assets: no screenshots, map images, logos, icons or their fonts.
+- No "GTA", "Grand Theft Auto", "Rockstar", "Vice City" or "Leonida" in the name, logo, domain or product UI.
+
+---
+
+## Tech stack
+
+- Vite + TypeScript (strict)
+- UI: React **or** plain Web Components. Decide before scaffolding (see open decisions).
+- Canvas 2D for rendering and export
+- Vitest for unit tests (layout, text wrapping, slug, contrast)
+- Playwright smoke test later (the export produces a PNG of the right size)
+- ESLint + Prettier
+- GitHub Actions: lint, test, build on every push
+- Static hosting (e.g. Cloudflare Pages or GitHub Pages)
+
+### Conventions
+
+- Never use `innerHTML`, except when defining a `<template>`. Use `textContent`, `createElement` or the framework's rendering.
+- Keep layout and text logic pure and tested. Canvas and DOM side effects stay at the edges.
+- No runtime network calls except the app's own static assets (and analytics, if added).
+
+### Suggested structure
+
+```
+src/
+  mission/   model, defaults, example missions, validation
+  render/    layout.ts (pure), draw.ts (canvas), maps/ (day.svg, night.svg), icons/
+  ui/        form, preview, format picker, export and share
+  lib/       slug.ts, contrast.ts, wrapText.ts
+public/fonts/
+design/      mockups (reference only)
+```
+
+---
+
+## Milestones
+
+1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts.
+2. Mission model, defaults and example missions, with tests.
+3. `layout.ts` and `wrapText.ts` for all three formats, with tests.
+4. Canvas renderer: day map → pin → info box → watermark. Preview scaled with CSS.
+5. Form wired to state, with a live preview.
+6. Export PNG and Web Share.
+7. Night theme, icon pins, tag-line icons, accent presets, example missions.
+8. Mobile polish, an accessibility pass, the footer disclaimer, then deploy.
+
+---
+
+## Phase 2: invite links (later, not now)
+
+- A mission plus a real place (lat/lng and an address), stored server-side and opened through an unguessable link.
+- Page: a real map (MapLibre GL + OpenStreetMap vector tiles with a custom style), the pin, the info box, **Set destination** and RSVP.
+- Set destination opens Google Maps directions:
+  `https://www.google.com/maps/dir/?api=1&destination=LAT,LNG&travelmode=driving`
+- Needs: a backend and database, link-only missions by default, a delete link for the creator, abuse reporting, GDPR handling (addresses and photos are personal data), and the OpenStreetMap attribution.
+
+---
+
+## Open decisions
+
+- [ ] React or Web Components
+- [ ] Domain: `.lol`, `.app` or something else. Check the renewal price, not just the first year.
+- [ ] Licence: MIT, or none (all rights reserved)
+- [ ] Support link: Buy Me a Coffee or Ko-fi, or none
+
+---
+
+## Legal
+
+This is not legal advice. Mission Creep is an independent, fan-inspired project. It is not affiliated with, endorsed by or connected to Rockstar Games or Take-Two Interactive.

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Creep – image maker (design reference)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #EA580C; --on-accent: #14110F;
+    --bg: #0E1016; --panel: #171A23; --line: #232838; --field: #2A2F3D;
+    --text: #E8EAF0; --muted: #A3A9B8; --display: 'Barlow Condensed', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+  a { color: #C9CEDA; } a:hover { color: #fff; }
+  [hidden] { display: none !important; }
+
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 32px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-name { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: .5px; }
+  .top-right { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); }
+
+  main { display: flex; flex-wrap: wrap; gap: 32px; padding: 32px; align-items: flex-start; }
+  form { flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; gap: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .5px; }
+  .sub { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  input[type=text], textarea { background: var(--bg); border: 1px solid var(--field); border-radius: 8px; padding: 11px 12px; color: var(--text); font: 500 15px Inter, sans-serif; min-width: 0; }
+  textarea { font: 400 14px/1.45 Inter, sans-serif; resize: vertical; }
+  input:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .count { font-size: 12px; color: var(--muted); align-self: flex-end; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .photo-row { display: flex; align-items: center; gap: 12px; }
+  .file-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--field); border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .file-btn:focus-within { outline: 2px solid var(--accent); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
+  .fmt { min-height: 48px; border-radius: 8px; border: 1px solid var(--field); background: transparent; color: var(--text); font: 600 14px Inter, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+  .fmt small { font-size: 11px; font-weight: 500; opacity: .85; }
+  .fmt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .primary { min-height: 50px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: 700 16px Inter, sans-serif; cursor: pointer; }
+
+  .preview-pane { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; overflow-x: auto; }
+  .preview { position: relative; flex-shrink: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .badge { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 7px; background: rgba(20,23,33,.9); color: #fff; border-radius: 6px; padding: 6px 10px; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 1px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .pin { position: absolute; width: 40px; height: 40px; }
+  .ring { position: absolute; inset: -12px; border: 2px solid rgba(255,255,255,.9); border-radius: 50%; animation: pulse 1.8s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
+  .pin-core { position: absolute; inset: 0; border-radius: 50%; background: var(--accent); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--on-accent); box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .pin-label { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 17px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); text-transform: uppercase; }
+  .box { position: absolute; background: rgba(20,23,33,.95); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .box-bar { height: 3px; background: var(--accent); }
+  .box-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .box-head { display: flex; align-items: center; gap: 10px; }
+  .portrait { width: 44px; height: 44px; border-radius: 6px; flex-shrink: 0; object-fit: cover; }
+  .portrait-ph { background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .box-title { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; color: #fff; text-transform: uppercase; letter-spacing: .4px; }
+  .box-tag { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: #DCE0EA; }
+  .box-brief { font-size: 13px; line-height: 1.45; color: #E6E9F0; }
+  .watermark { position: absolute; right: 12px; bottom: 12px; background: rgba(20,23,33,.85); color: #fff; border-radius: 6px; padding: 5px 9px; font-size: 11px; font-weight: 500; }
+  footer { padding: 0 32px 32px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="var(--accent)"/></svg>
+    <span class="brand-name">Mission Creep</span>
+  </div>
+  <div class="top-right">
+    <span>Phase 1 · image maker</span>
+    <a href="invite-page.html">See phase 2: invite page →</a>
+  </div>
+</header>
+
+<main>
+  <form id="mission-form">
+    <div>
+      <h1>Create a mission</h1>
+      <p class="sub">Turn anything into a mission and share it.</p>
+    </div>
+
+    <div class="field">
+      <label class="label" for="f-title">Mission title</label>
+      <input id="f-title" type="text" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="label" for="f-tag">Tag line</label>
+      <input id="f-tag" type="text" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="label" for="f-brief">Briefing</label>
+      <textarea id="f-brief" rows="4"></textarea>
+      <div class="count"><span id="brief-count">0</span> / 160</div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label class="label" for="f-ini">Pin initials</label>
+        <input id="f-ini" type="text" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="label" for="f-when">Under the pin</label>
+        <input id="f-when" type="text" autocomplete="off">
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Portrait</span>
+      <div class="photo-row">
+        <label class="file-btn" for="f-photo">Choose photo</label>
+        <input id="f-photo" class="visually-hidden" type="file" accept="image/*">
+        <span id="photo-note" class="note"></span>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Format</span>
+      <div class="grid3">
+        <button type="button" class="fmt" data-fmt="story" aria-pressed="false">Story<small>9:16</small></button>
+        <button type="button" class="fmt" data-fmt="square" aria-pressed="false">Post<small>1:1</small></button>
+        <button type="button" class="fmt" data-fmt="wide" aria-pressed="false">Wide<small>16:9</small></button>
+      </div>
+    </div>
+    <button type="button" id="export" class="primary">Download PNG</button>
+    <p id="export-note" class="note" hidden>The real app saves <span id="file-name"></span> at <span id="file-size"></span> px. (Mockup: nothing is saved.)</p>
+  </form>
+
+  <section class="preview-pane" aria-label="Live preview">
+    <div class="label">Live preview</div>
+    <div id="preview" class="preview">
+      <svg class="map" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><pattern id="blk" width="26" height="26" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="20" height="20" rx="2" fill="#d5dae0"/></pattern></defs>
+        <rect width="800" height="800" fill="#e6e9ec"/>
+        <rect width="800" height="800" fill="url(#blk)"/>
+        <rect x="40" y="60" width="170" height="120" rx="16" fill="#b3d9a6"/>
+        <rect x="60" y="520" width="150" height="110" rx="14" fill="#b3d9a6"/>
+        <rect x="320" y="90" width="120" height="90" rx="12" fill="#b3d9a6"/>
+        <path d="M0 430 C120 400 220 470 330 440 S520 380 620 410" stroke="#6cc3d1" stroke-width="34" fill="none"/>
+        <path d="M600 0 C570 120 640 220 600 330 C570 420 640 520 610 640 C590 720 620 780 610 800 L800 800 L800 0Z" fill="#6cc3d1"/>
+        <path d="M672 40 C700 180 690 320 705 460 C715 580 700 680 712 800 L744 800 C732 680 747 580 737 460 C724 320 734 180 704 40Z" fill="#e6e9ec"/>
+        <path d="M706 40 C736 180 726 320 739 460 C749 580 734 680 746 800" stroke="#efdba6" stroke-width="9" fill="none"/>
+        <g stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"><path d="M0 250 H600"/><path d="M0 610 H600"/><path d="M180 0 V800"/><path d="M430 0 V800"/><path d="M600 300 L700 290"/><path d="M600 610 L712 600"/></g>
+        <path d="M0 760 C200 700 300 560 330 440 C360 300 470 160 560 0" stroke="#f2e2a4" stroke-width="12" fill="none"/>
+        <text x="230" y="335" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="22" letter-spacing="3" fill="#5b6475">OLD TOWN</text>
+        <text x="455" y="560" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="22" letter-spacing="3" fill="#5b6475">THE MARINA</text>
+      </svg>
+
+      <div class="badge"><span class="dot"></span>NEW MISSION</div>
+
+      <div id="pin" class="pin">
+        <div class="ring"></div>
+        <div id="pin-ini" class="pin-core"></div>
+        <div id="pin-label" class="pin-label"></div>
+      </div>
+
+      <div id="box" class="box">
+        <div class="box-bar"></div>
+        <div class="box-body">
+          <div class="box-head">
+            <img id="out-photo" class="portrait" alt="Mission portrait" hidden>
+            <div id="out-ph" class="portrait portrait-ph"></div>
+            <div id="out-title" class="box-title"></div>
+          </div>
+          <div id="out-tag-row" class="box-tag">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE0EA" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg>
+            <span id="out-tag"></span>
+          </div>
+          <div id="out-brief" class="box-brief"></div>
+        </div>
+      </div>
+
+      <div class="watermark">made with Mission Creep</div>
+    </div>
+    <div class="note">Exports at <span id="out-size"></span> px · map is an original illustration</div>
+  </section>
+</main>
+
+<footer>Not affiliated with Rockstar Games or Take-Two Interactive.</footer>
+
+<script>
+  // Design reference only. The real app renders to <canvas> (see README).
+  const state = {
+    title: 'Meet Tiberius',
+    tag: 'Bring snacks',
+    brief: 'Having secured a grill and two bags of charcoal, meet Tiberius in the backyard before the burgers burn.',
+    initials: 'T',
+    when: 'Sat 19:00',
+    fmt: 'story',
+    photo: null,
+    exported: false
+  };
+
+  // Preview positions per format, in CSS px. The real app lays out at full export size.
+  const layouts = {
+    story:  { pw: 360, ph: 640, px: 150, py: 250, bx: 20,  by: 330, bw: 320, out: '1080 × 1920' },
+    square: { pw: 560, ph: 560, px: 180, py: 210, bx: 236, by: 150, bw: 300, out: '1080 × 1080' },
+    wide:   { pw: 640, ph: 360, px: 190, py: 175, bx: 256, by: 64,  bw: 356, out: '1920 × 1080' }
+  };
+
+  const byId = (id) => document.getElementById(id);
+
+  // Text colour on the accent: dark if the accent is light enough, else white.
+  function textOn(hex) {
+    const h = hex.replace('#', '');
+    const ch = (i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    const lum = 0.2126 * ch(0) + 0.7152 * ch(2) + 0.0722 * ch(4);
+    return lum > 0.18 ? '#14110F' : '#FFFFFF';
+  }
+
+  function slug(s) {
+    return (s || 'mission').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mission';
+  }
+
+  function render() {
+    const L = layouts[state.fmt];
+    const preview = byId('preview');
+    preview.style.width = L.pw + 'px';
+    preview.style.height = L.ph + 'px';
+
+    const pin = byId('pin');
+    pin.style.left = (L.px - 20) + 'px';
+    pin.style.top = (L.py - 20) + 'px';
+
+    const box = byId('box');
+    box.style.left = L.bx + 'px';
+    box.style.top = L.by + 'px';
+    box.style.width = L.bw + 'px';
+
+    byId('pin-ini').textContent = state.initials;
+    byId('pin-label').textContent = state.when;
+    byId('out-title').textContent = state.title;
+    byId('out-tag').textContent = state.tag;
+    byId('out-tag-row').hidden = state.tag.trim() === '';
+    byId('out-brief').textContent = state.brief;
+    byId('brief-count').textContent = String(state.brief.length);
+
+    const photo = byId('out-photo');
+    photo.hidden = !state.photo;
+    if (state.photo) photo.src = state.photo;
+    const placeholder = byId('out-ph');
+    placeholder.hidden = !!state.photo;
+    placeholder.textContent = state.initials;
+    byId('photo-note').textContent = state.photo ? 'Photo added' : 'No photo: initials are used';
+
+    document.querySelectorAll('.fmt').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.fmt === state.fmt));
+    });
+
+    byId('out-size').textContent = L.out;
+    byId('export-note').hidden = !state.exported;
+    byId('file-name').textContent = slug(state.title) + '.png';
+    byId('file-size').textContent = L.out;
+  }
+
+  // Wire up the form.
+  const textFields = [
+    ['f-title', 'title', 28],
+    ['f-tag', 'tag', 40],
+    ['f-brief', 'brief', 160],
+    ['f-when', 'when', 18]
+  ];
+  for (const [id, key, max] of textFields) {
+    const el = byId(id);
+    el.value = state[key];
+    el.maxLength = max;
+    el.addEventListener('input', () => {
+      state[key] = el.value;
+      state.exported = false;
+      render();
+    });
+  }
+
+  const ini = byId('f-ini');
+  ini.value = state.initials;
+  ini.maxLength = 2;
+  ini.addEventListener('input', () => {
+    ini.value = ini.value.toUpperCase();
+    state.initials = ini.value;
+    state.exported = false;
+    render();
+  });
+
+  byId('f-photo').addEventListener('change', (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (state.photo) URL.revokeObjectURL(state.photo);
+    state.photo = URL.createObjectURL(file);
+    state.exported = false;
+    render();
+  });
+
+  document.querySelectorAll('.fmt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.fmt = btn.dataset.fmt;
+      state.exported = false;
+      render();
+    });
+  });
+
+  byId('export').addEventListener('click', () => {
+    state.exported = true;
+    render();
+  });
+
+  document.documentElement.style.setProperty('--on-accent', textOn(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()));
+  render();
+</script>
+</body>
+</html>
