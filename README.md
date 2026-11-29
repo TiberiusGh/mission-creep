@@ -8,7 +8,7 @@ People already edit game screenshots by hand to make joke missions ("BUY AN ESP3
 
 - **Working name:** Mission Creep
 - **Domain:** not decided. `missioncreep.com` is taken by an unrelated artists' showcase site. Candidates: `missioncreep.lol`, `missioncreep.app`.
-- **Status:** in development. Milestone 1 (scaffold and deploy) is done.
+- **Status:** in development. The scaffold and the Cloudflare deploy are done.
 
 ---
 
@@ -193,9 +193,11 @@ docs/adr/    decision records (see docs/adr/README.md)
 
 ---
 
-## Milestones
+## Roadmap
 
-1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts. Deploy to Cloudflare on every push.
+A suggested order, not a contract. Work happens one GitHub issue at a time, written when the owner asks for it. The must-have checklist above says when phase 1 is done.
+
+1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts. Deploy to Cloudflare on every push. (Done.)
 2. Mission model, defaults and example missions, with tests.
 3. `layout.ts` and `wrapText.ts` for all three formats, with tests.
 4. Canvas renderer: day map → pin → info box → watermark. Preview scaled with CSS.

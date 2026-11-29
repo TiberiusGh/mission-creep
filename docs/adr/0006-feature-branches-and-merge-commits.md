@@ -13,12 +13,13 @@ A push to `main` deploys to production (see [0002](0002-host-on-cloudflare-worke
 - Each pull request is checked by CI and gets a preview URL before it's merged.
 - Pull requests are merged with a merge commit that keeps every branch commit. Squash and rebase merging are turned off in the repo settings, so there's only one way to merge.
 - Merged branches are deleted automatically.
-- Each milestone in the README gets a GitHub issue, and the pull request that finishes it closes the issue.
+- Work starts from a GitHub issue, written from the owner's request at the time it's asked for, and filed under the "Phase 1 MVP" milestone. The pull request that finishes it closes the issue.
 
 ## Alternatives
 
 - **Squash merging.** Gives a tidier `main`, with one commit per pull request, but hides the individual steps. The original commits stay visible only on the pull request page.
-- **Committing straight to `main`.** Faster for a solo project, but every commit would go live untested on a branch first, and the history would show no review step.
+- **Planning every issue up front from the README's milestone list.** Tried and dropped the same day. Issues written in one batch don't reflect real requests, and the bottom-up order left nothing to look at until the renderer existed. The list stays in the README as a roadmap.
+- **Committing straight to `main`.** Faster for a solo project, but every commit would go live without being tested on a branch first, and the history would show no review step.
 
 ## Consequences
 
