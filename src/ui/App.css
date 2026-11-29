@@ -203,6 +203,41 @@ button:focus-visible,
 		0 0 0 5px var(--text);
 }
 
+.reveal {
+	display: grid;
+	animation: reveal 220ms ease-out;
+}
+
+.reveal > * {
+	min-height: 0;
+	animation: clip-while-revealing 220ms;
+}
+
+@keyframes reveal {
+	from {
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+	to {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+}
+
+@keyframes clip-while-revealing {
+	from,
+	to {
+		overflow: hidden;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.reveal > * {
+		animation: none;
+	}
+}
+
 .icon-choices {
 	display: flex;
 	flex-wrap: wrap;

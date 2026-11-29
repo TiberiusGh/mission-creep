@@ -91,12 +91,14 @@ export function MissionForm({
 				onChange={(tagLine) => onChange({ tagLine })}
 			/>
 			{mission.tagLine.trim() !== '' && (
-				<IconChoices
-					legend="Tag line icon"
-					options={tagIconOptions}
-					selected={mission.tagIcon}
-					onSelect={(tagIcon) => onChange({ tagIcon })}
-				/>
+				<div className="reveal">
+					<IconChoices
+						legend="Tag line icon"
+						options={tagIconOptions}
+						selected={mission.tagIcon}
+						onSelect={(tagIcon) => onChange({ tagIcon })}
+					/>
+				</div>
 			)}
 
 			<div className="field">
@@ -132,22 +134,24 @@ export function MissionForm({
 					))}
 				</div>
 			</fieldset>
-			{mission.pinStyle === 'initials' ? (
-				<TextField
-					id="mission-pin-initials"
-					label="Pin initials (one or two characters)"
-					value={mission.pinInitials}
-					maxLength={missionLimits.pinInitials}
-					onChange={(pinInitials) => onChange({ pinInitials: pinInitials.toUpperCase() })}
-				/>
-			) : (
-				<IconChoices
-					legend="Pin icon"
-					options={pinIconOptions}
-					selected={mission.pinIcon}
-					onSelect={(pinIcon) => onChange({ pinIcon })}
-				/>
-			)}
+			<div className="reveal" key={mission.pinStyle}>
+				{mission.pinStyle === 'initials' ? (
+					<TextField
+						id="mission-pin-initials"
+						label="Pin initials (one or two characters)"
+						value={mission.pinInitials}
+						maxLength={missionLimits.pinInitials}
+						onChange={(pinInitials) => onChange({ pinInitials: pinInitials.toUpperCase() })}
+					/>
+				) : (
+					<IconChoices
+						legend="Pin icon"
+						options={pinIconOptions}
+						selected={mission.pinIcon}
+						onSelect={(pinIcon) => onChange({ pinIcon })}
+					/>
+				)}
+			</div>
 			<TextField
 				id="mission-pin-label"
 				label="Under the pin"
