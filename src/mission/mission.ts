@@ -1,3 +1,5 @@
+import type { Place } from './places';
+
 export type MissionFormat = 'story' | 'post' | 'wide';
 export type TagIcon = 'info' | 'heart' | 'cash' | 'clock';
 export type PinIcon = 'question' | 'bolt' | 'heart' | 'cart' | 'wrench' | 'coffee' | 'star';
@@ -13,6 +15,7 @@ export interface Mission {
 	pinLabel: string;
 	format: MissionFormat;
 	accent: string;
+	place: Place | null;
 }
 
 export const missionLimits = {
@@ -46,5 +49,6 @@ export const defaultMission: Mission = {
 	pinIcon: 'question',
 	pinLabel: 'Sat 19:00',
 	format: 'story',
-	accent: accentPresets[0].hex
+	accent: accentPresets[0].hex,
+	place: null
 };

@@ -1,7 +1,14 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { formatSizes, type Mission } from '../mission/mission';
+import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
+import type { Place } from '../mission/places';
 import { previewWidth } from '../render/layout';
 import { loadMapAndFonts, paintMission } from '../render/renderMission';
+
+interface PaintedImage {
+	format: MissionFormat;
+	placeName: string | null;
+	realMapFailed: boolean;
+}
 
 interface MissionPreviewProps {
 	mission: Mission;
@@ -11,13 +18,23 @@ interface MissionPreviewProps {
 
 export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewProps) {
 	const fontLoads = useFontLoadCount();
+	const [paintedImage, setPaintedImage] = useState<PaintedImage>(() => ({
+		format: mission.format,
+		placeName: null,
+		realMapFailed: false
+	}));
 
 	useEffect(() => {
 		let isLatestRender = true;
-		loadMapAndFonts(mission).then((map) => {
+		loadMapAndFonts(mission).then(({ map, realMapFailed }) => {
 			const canvas = canvasRef.current;
 			if (!isLatestRender || canvas === null) return;
 			paintMission(canvas, mission, map, portrait);
+			setPaintedImage({
+				format: mission.format,
+				placeName: mission.place?.name ?? null,
+				realMapFailed
+			});
 		});
 		return () => {
 			isLatestRender = false;
@@ -25,23 +42,32 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 	}, [mission, portrait, canvasRef, fontLoads]);
 
 	const exportSize = formatSizes[mission.format];
+	const shownSize = formatSizes[paintedImage.format];
+	const mapNote = mapNoteFor(mission, paintedImage);
 
 	return (
 		<section className="preview-pane" aria-label="Live preview">
 			<div className="field-label">Live preview</div>
-			<div className="preview-frame" style={{ width: previewWidth(mission.format) }}>
+			<div className="preview-frame" style={{ width: previewWidth(paintedImage.format) }}>
 				<canvas
 					ref={canvasRef}
 					className="preview-canvas"
-					width={exportSize.width}
-					height={exportSize.height}
+					style={{ aspectRatio: `${shownSize.width} / ${shownSize.height}` }}
 					role="img"
 					aria-label={`Mission image: ${mission.title}`}
 				/>
 			</div>
 			<p className="note">
-				Exports at {exportSize.width} × {exportSize.height} px · map is an original illustration
+				Exports at {exportSize.width} × {exportSize.height} px ·{' '}
+				{mission.place === null
+					? 'map is an original illustration'
+					: 'map data © OpenStreetMap contributors'}
 			</p>
+			{mapNote !== null && (
+				<p className="note" role="status">
+					{mapNote}
+				</p>
+			)}
 		</section>
 	);
 }
@@ -54,4 +80,17 @@ function useFontLoadCount(): number {
 		return () => document.fonts.removeEventListener('loadingdone', countFontLoad);
 	}, []);
 	return fontLoads;
+}
+
+function mapNoteFor(
+	mission: { place: Place | null; format: MissionFormat },
+	paintedImage: PaintedImage
+): string | null {
+	const { place } = mission;
+	const placeName = place?.name ?? null;
+	const isStillPainting =
+		paintedImage.placeName !== placeName || paintedImage.format !== mission.format;
+	if (place !== null && isStillPainting) return `Loading the map of ${place.name}…`;
+	if (paintedImage.realMapFailed) return "The real map couldn't load, so the drawn map is shown.";
+	return null;
 }

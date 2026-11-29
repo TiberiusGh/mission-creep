@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultMission, formatSizes, type Mission, type MissionFormat } from '../mission/mission';
-import { layoutMission, type Rectangle, type TextStyle } from './layout';
+import { layoutMission, type MapFacts, type Rectangle, type TextStyle } from './layout';
 
 const formats: MissionFormat[] = ['story', 'post', 'wide'];
 
@@ -9,7 +9,7 @@ function halfEmPerCharacter(text: string, style: TextStyle): number {
 	return text.length * fontSize * 0.5;
 }
 
-const everywhereLand = () => true;
+const everywhereLand: MapFacts = { isLand: () => true, placeNames: [], credit: null };
 
 function missionIn(format: MissionFormat, changes: Partial<Mission> = {}): Mission {
 	return { ...defaultMission, format, ...changes };
@@ -187,7 +187,10 @@ describe('layoutMission', () => {
 
 	it.each(formats)('puts the %s map squares and icons only on land', (format) => {
 		const westHalfIsLand = (mapX: number) => mapX < 400;
-		const layout = layoutMission(missionIn(format), halfEmPerCharacter, westHalfIsLand);
+		const layout = layoutMission(missionIn(format), halfEmPerCharacter, {
+			...everywhereLand,
+			isLand: westHalfIsLand
+		});
 		const toMapX = (x: number) => ((x - layout.map.x) * 800) / layout.map.width;
 		for (const dot of layout.mapDots) {
 			expect(toMapX(dot.area.x + dot.area.width)).toBeLessThan(400);
@@ -195,6 +198,29 @@ describe('layoutMission', () => {
 		for (const icon of layout.mapIcons) {
 			expect(toMapX(icon.badge.x + icon.badge.width)).toBeLessThan(400);
 		}
+	});
+
+	it.each(formats)(
+		'credits the real map in the %s watermark and keeps icons clear of it',
+		(format) => {
+			const realMap = { ...everywhereLand, credit: '© OpenStreetMap contributors' };
+			const layout = layoutMission(missionIn(format), halfEmPerCharacter, realMap);
+			expect(layout.watermark.text.lines[0].text).toContain('© OpenStreetMap contributors');
+			expect(isInside(layout.watermark.box, layout.width, layout.height)).toBe(true);
+			for (const icon of layout.mapIcons) {
+				expect(overlaps(icon.badge, layout.watermark.box)).toBe(false);
+			}
+		}
+	);
+
+	it('draws only the place names the map provides', () => {
+		const withNames = { ...everywhereLand, placeNames: [{ text: 'OLD TOWN', x: 230, y: 335 }] };
+		expect(
+			layoutMission(missionIn('story'), halfEmPerCharacter, withNames).mapLabels.lines
+		).toHaveLength(1);
+		expect(
+			layoutMission(missionIn('story'), halfEmPerCharacter, everywhereLand).mapLabels.lines
+		).toEqual([]);
 	});
 
 	it.each(formats)('puts the %s watermark 12 units from the bottom-right corner', (format) => {
