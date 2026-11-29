@@ -158,7 +158,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 - Playwright smoke test later (the export produces a PNG of the right size)
 - ESLint + Prettier
 - GitHub Actions: lint, test, build and deploy on every push
-- Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). `main` goes to production; every other branch gets a preview URL. A push only deploys if lint, test and build pass.
+- Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). A push to `main` goes to production, but only if lint, test and build pass. Pushes to other branches run the same checks without deploying.
 
 ### Conventions
 

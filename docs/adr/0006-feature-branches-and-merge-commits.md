@@ -10,7 +10,7 @@ A push to `main` deploys to production (see [0002](0002-host-on-cloudflare-worke
 ## Decision
 
 - Every change goes on a feature branch and reaches `main` through a pull request. Nothing is committed or pushed to `main` directly.
-- Each pull request is checked by CI and gets a preview URL before it's merged.
+- Each pull request is checked by CI before it's merged.
 - Pull requests are merged with a merge commit that keeps every branch commit. Squash and rebase merging are turned off in the repo settings, so there's only one way to merge.
 - Merged branches are deleted automatically.
 - Work starts from a GitHub issue, written from the owner's request at the time it's asked for, and filed under the "Phase 1 MVP" milestone. The pull request that finishes it closes the issue.
