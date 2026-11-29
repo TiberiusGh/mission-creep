@@ -1,0 +1,32 @@
+# 0010. Invite links without a server
+
+- **Date:** 2026-11-30
+- **Status:** Accepted. Moves invite links from phase 2 into phase 1, without RSVP. Builds on [0003](0003-no-backend-in-phase-1.md): still no backend.
+
+## Context
+
+The owner wants a shareable link: a friend opens it on their phone and sees the mission on a real map, with a **Set destination** button that opens Google Maps. The README planned this for phase 2, stored on a server and opened through an unguessable link, together with RSVP buttons. That needs a backend, a database, abuse handling and GDPR work. Most of the invite page already exists in phase 1: the real map, the place search and the exact spot.
+
+## Decision
+
+**The link carries the mission itself.** The mission text, pin, colour, map theme and place go into the link after `#invite=`, as JSON encoded with URL-safe base64. Browsers never send the part after `#` to a server, so nothing is stored anywhere and our hosting never sees it.
+
+- **What's left out:** the photo (too big for a link) and the format (the invite page has its own layout).
+- **Untrusted input:** anyone can edit a link, so every value is checked when the page opens. Text is cut to the form's limits, unknown icons, colours and themes fall back to the defaults, and a bad place or a damaged link shows a "This invite link is broken" page. Nothing from the link is ever written into the page as HTML.
+- **Versioned:** the link holds `version: 1`, so a later format can still read or reject old links.
+- **Distance on the friend's device:** "How far is it?" asks for their location only when tapped, and works out the distance in the browser. The location goes nowhere.
+- **Directions:** Set destination opens `https://www.google.com/maps/dir/?api=1&destination=LAT,LNG&travelmode=driving`.
+
+## Alternatives
+
+- **Phase 2 as written** (stored links on a server, with RSVP). It's the only way to collect RSVPs, but it's a much bigger job with personal data to look after, before we know people use invite links at all.
+- **A link shortener.** Shorter links, but the mission would then be stored by a third party.
+
+## Consequences
+
+- No server, no database and no personal data stored by us. The site stays static.
+- Anyone who has the link can read the mission and the place. The editor says so.
+- Links are long (about 550 characters for a full mission). Chat apps handle that fine, but they're ugly if seen.
+- A link can't be changed or deleted after it's sent. Editing the mission makes a new link.
+- Link previews in chat apps show the site's general title, because the mission is after the `#` and preview robots don't see it.
+- RSVP stays in phase 2 and will need its own decision record and a backend.
