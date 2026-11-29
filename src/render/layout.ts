@@ -58,12 +58,6 @@ export interface MissionLayout {
 	scale: number;
 	map: Rectangle;
 	mapLabels: TextBlock;
-	badge: {
-		box: Rectangle;
-		radius: number;
-		dot: { x: number; y: number; radius: number };
-		text: TextBlock;
-	};
 	pin: PinLayout;
 	infoBox: InfoBoxLayout;
 	watermark: { box: Rectangle; radius: number; text: TextBlock };
@@ -91,8 +85,6 @@ const mapPlaceNames = [
 	{ text: 'THE MARINA', x: 455, y: 560 }
 ];
 
-const badgeText = 'NEW MISSION';
-
 const infoBoxPadding = { top: 12, side: 14, bottom: 14 };
 const infoBoxRowGap = 8;
 const portraitSize = 44;
@@ -119,7 +111,6 @@ export function layoutMission(mission: Mission, measure: MeasureText): MissionLa
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
 		mapLabels: mapLabels(mapArea(frame)),
-		badge: badgeLayout(measure),
 		pin: pinLayout(mission, frame),
 		infoBox: infoBoxLayout(mission, frame, measure),
 		watermark: watermarkLayout(frame, measure)
@@ -165,30 +156,6 @@ function mapLabels(map: Rectangle): TextBlock {
 		y: map.y + place.y * mapScale
 	}));
 	return textBlock(style, 'left', lines, 'alphabetic');
-}
-
-function badgeLayout(measure: MeasureText): MissionLayout['badge'] {
-	const style = { font: barlowCondensed(700, 15), letterSpacing: 1, color: '#FFFFFF' };
-	const paddingX = 10;
-	const paddingY = 6;
-	const dotSize = 8;
-	const dotGap = 7;
-	const lineHeight = 18;
-	const box = {
-		x: 14,
-		y: 14,
-		width: paddingX * 2 + dotSize + dotGap + measure(badgeText, style),
-		height: paddingY * 2 + lineHeight
-	};
-	const middleY = box.y + box.height / 2;
-	return {
-		box,
-		radius: 6,
-		dot: { x: box.x + paddingX + dotSize / 2, y: middleY, radius: dotSize / 2 },
-		text: textBlock(style, 'left', [
-			{ text: badgeText, x: box.x + paddingX + dotSize + dotGap, y: middleY }
-		])
-	};
 }
 
 function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
