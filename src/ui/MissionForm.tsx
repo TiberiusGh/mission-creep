@@ -180,7 +180,7 @@ export function MissionForm({
 			</div>
 
 			<fieldset className="field">
-				<legend className="field-label">Colour</legend>
+				<legend className="field-label">Mission colour</legend>
 				<div className="colour-swatches">
 					{accentPresets.map((preset) => (
 						<button

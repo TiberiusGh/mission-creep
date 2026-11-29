@@ -131,12 +131,12 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 - **Fonts** (both under the SIL Open Font License; self-host them):
   - Barlow Condensed 600/700 for titles, pin initials and pin labels
   - Inter 400–600 for body text and UI
-- **Accent presets**, like the game's mission types: pink `#F078A8` (default, story missions), lavender `#C6A2F0`, green `#B8E0B8`. No yellow: the screenshots never use it for missions, only for map icons. Measured from screenshots of the game's map screen; Rockstar publishes no official values. Picked with a row of colour buttons in the form. Pick the text colour on the accent by luminance: dark `#14110F` if relative luminance > 0.18, otherwise white. The logic is in the design file.
+- **Accent presets**, like the game's mission types: pink `#F078A8` (default, story missions), lavender `#C6A2F0`, green `#B8E0B8`. No yellow: the screenshots never use it for missions, only for map icons. Measured from screenshots of the game's map screen; Rockstar publishes no official values. Picked with a row of colour buttons in the form. The mission colour only colours the image (pin, card bar, portrait square); the app itself stays orange. Pick the text colour on the accent by luminance: dark `#14110F` if relative luminance > 0.18, otherwise white. The logic is in the design file.
 - **Info box:** sits right of the pin, vertically centred on it (sliding just enough to stay inside the image and clear of the watermark); see-through slate panel `rgba(26,29,38,0.8)` so the map shows faintly behind it, like the game's card, 3 px accent bar running straight across the top, 2 px radius (nearly square, like the game's card), 38 px square portrait, uppercase title.
 - **Pin:** like the game's pin: a round marker (28 px) with a small point at the bottom, filled with the mission colour, thin dark outline, initials or icon in the text colour that suits the mission colour, a thin broken white ring around it, and the label below as typed, white with a dark outline.
 - **Day map:** land `#E6E9EC`, blocks `#D5DAE0`, parks `#B3D9A6`, water `#6CC3D1`, roads white, highway `#F2E2A4`, labels `#5B6475`.
 - **Night map:** a dark navy and purple variant of the same scene. Design it to match the day map's structure.
-- **App UI:** dark. Background `#0E1016`, panels `#171A23`, borders `#232838` / `#2A2F3D`, text `#E8EAF0`, muted `#A3A9B8`.
+- **App UI:** dark, with one fixed orange accent `#EA580C` for buttons, focus rings and the logo. Background `#0E1016`, panels `#171A23`, borders `#232838` / `#2A2F3D`, text `#E8EAF0`, muted `#A3A9B8`.
 - **Accessibility:** text contrast ≥ 4.5:1, real `<button>`, `<label>` and `<input>` elements, visible focus rings, and respect for `prefers-reduced-motion`.
 
 ### Don't
