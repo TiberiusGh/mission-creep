@@ -32,5 +32,5 @@ export const defaultMission: Mission = {
 	pinInitials: 'T',
 	pinLabel: 'Sat 19:00',
 	format: 'story',
-	accent: '#EA580C'
+	accent: '#DB2777'
 };
