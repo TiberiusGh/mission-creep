@@ -10,6 +10,8 @@ interface MissionFormProps {
 	hasPortrait: boolean;
 	onChange: (changes: Partial<EditableMission>) => void;
 	onPortraitChosen: (file: File) => void;
+	canShare: boolean;
+	onShare: () => void;
 	onDownload: () => void;
 }
 
@@ -24,6 +26,8 @@ export function MissionForm({
 	hasPortrait,
 	onChange,
 	onPortraitChosen,
+	canShare,
+	onShare,
 	onDownload
 }: MissionFormProps) {
 	return (
@@ -121,9 +125,7 @@ export function MissionForm({
 				</div>
 			</fieldset>
 
-			<button type="button" className="primary-button" onClick={onDownload}>
-				Download PNG
-			</button>
+			<ExportButtons canShare={canShare} onShare={onShare} onDownload={onDownload} />
 		</form>
 	);
 }
@@ -151,6 +153,32 @@ function TextField({ id, label, value, maxLength, onChange }: TextFieldProps) {
 				maxLength={maxLength}
 				onChange={(event) => onChange(event.target.value)}
 			/>
+		</div>
+	);
+}
+
+interface ExportButtonsProps {
+	canShare: boolean;
+	onShare: () => void;
+	onDownload: () => void;
+}
+
+function ExportButtons({ canShare, onShare, onDownload }: ExportButtonsProps) {
+	if (!canShare) {
+		return (
+			<button type="button" className="primary-button" onClick={onDownload}>
+				Download PNG
+			</button>
+		);
+	}
+	return (
+		<div className="two-columns">
+			<button type="button" className="primary-button" onClick={onShare}>
+				Share
+			</button>
+			<button type="button" className="secondary-button" onClick={onDownload}>
+				Download PNG
+			</button>
 		</div>
 	);
 }
