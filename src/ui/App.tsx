@@ -9,6 +9,7 @@ import { MissionPreview } from './MissionPreview';
 export function App() {
 	const [mission, setMission] = useState<Mission>(defaultMission);
 	const [portrait, setPortrait] = useState<ImageBitmap | null>(null);
+	const [canShareFiles] = useState(browserCanShareFiles);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
 	function updateMission(changes: Partial<Mission>) {
@@ -19,10 +20,22 @@ export function App() {
 		setPortrait(await createImageBitmap(file));
 	}
 
-	function download() {
+	async function currentImage(): Promise<File | null> {
 		const canvas = canvasRef.current;
-		if (canvas === null) return;
-		downloadCanvasAsPng(canvas, `${slug(mission.title)}.png`);
+		if (canvas === null) return null;
+		return pngFile(canvas, `${slug(mission.title)}.png`);
+	}
+
+	async function download() {
+		const image = await currentImage();
+		if (image === null) return;
+		downloadFile(image);
+	}
+
+	async function share() {
+		const image = await currentImage();
+		if (image === null) return;
+		await shareOrDownload(image, mission.title);
 	}
 
 	return (
@@ -51,6 +64,8 @@ export function App() {
 					hasPortrait={portrait !== null}
 					onChange={updateMission}
 					onPortraitChosen={choosePortrait}
+					canShare={canShareFiles}
+					onShare={share}
 					onDownload={download}
 				/>
 				<MissionPreview mission={mission} portrait={portrait} canvasRef={canvasRef} />
@@ -67,14 +82,42 @@ function accentVariables(accent: string): CSSProperties {
 	return { '--accent': accent, '--on-accent': textColorOnAccent(accent) } as CSSProperties;
 }
 
-function downloadCanvasAsPng(canvas: HTMLCanvasElement, fileName: string) {
-	canvas.toBlob((blob) => {
-		if (blob === null) return;
-		const url = URL.createObjectURL(blob);
-		const link = document.createElement('a');
-		link.href = url;
-		link.download = fileName;
-		link.click();
-		setTimeout(() => URL.revokeObjectURL(url), 1000);
-	}, 'image/png');
+function browserCanShareFiles(): boolean {
+	if (typeof navigator.canShare !== 'function') return false;
+	const sampleImage = new File([''], 'mission.png', { type: 'image/png' });
+	return navigator.canShare({ files: [sampleImage] });
+}
+
+function pngFile(canvas: HTMLCanvasElement, fileName: string): Promise<File> {
+	return new Promise((resolve, reject) => {
+		canvas.toBlob((blob) => {
+			if (blob === null) {
+				reject(new Error('The canvas could not be saved as a PNG.'));
+				return;
+			}
+			resolve(new File([blob], fileName, { type: 'image/png' }));
+		}, 'image/png');
+	});
+}
+
+function downloadFile(file: File) {
+	const url = URL.createObjectURL(file);
+	const link = document.createElement('a');
+	link.href = url;
+	link.download = file.name;
+	link.click();
+	setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function shareOrDownload(image: File, title: string) {
+	try {
+		await navigator.share({ files: [image], title });
+	} catch (error) {
+		if (isCancelledShare(error)) return;
+		downloadFile(image);
+	}
+}
+
+function isCancelledShare(error: unknown): boolean {
+	return error instanceof DOMException && error.name === 'AbortError';
 }

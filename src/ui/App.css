@@ -221,6 +221,16 @@ button:focus-visible,
 	cursor: pointer;
 }
 
+.secondary-button {
+	min-height: 50px;
+	background: transparent;
+	border: 1px solid var(--field-border);
+	border-radius: 10px;
+	color: var(--text);
+	font: 700 16px var(--body-font);
+	cursor: pointer;
+}
+
 .preview-pane {
 	flex: 999 1 560px;
 	min-width: 0;
