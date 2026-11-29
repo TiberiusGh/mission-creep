@@ -12,6 +12,8 @@ export interface TextStyle {
 
 export type MeasureText = (text: string, style: TextStyle) => number;
 
+export type IsLand = (mapX: number, mapY: number) => boolean;
+
 export interface Rectangle {
 	x: number;
 	y: number;
@@ -104,7 +106,7 @@ const cardEdgeMargin = 12;
 const maxCardWidth = 300;
 const watermarkClearance = 12 + 23 + 8;
 
-const mapSourceSize = 800;
+export const mapSourceSize = 800;
 const mapPlaceNames = [
 	{ text: 'OLD TOWN', x: 230, y: 335 },
 	{ text: 'THE MARINA', x: 455, y: 560 }
@@ -149,21 +151,21 @@ const mapIconSpots: Record<MissionFormat, MapIconSpot[]> = {
 		{ name: 'food', x: 40, y: 40, color: mapIconColors.yellow },
 		{ name: 'car', x: 200, y: 60, color: mapIconColors.lavender },
 		{ name: 'shop', x: 400, y: 50, color: mapIconColors.yellow },
-		{ name: 'gym', x: 520, y: 140, color: mapIconColors.green },
+		{ name: 'gym', x: 360, y: 140, color: mapIconColors.green },
 		{ name: 'gym', x: 50, y: 170, color: mapIconColors.teal },
-		{ name: 'food', x: 520, y: 300, color: mapIconColors.pink },
+		{ name: 'food', x: 130, y: 200, color: mapIconColors.pink },
 		{ name: 'cash', x: 60, y: 400, color: mapIconColors.green },
 		{ name: 'clothes', x: 200, y: 470, color: mapIconColors.teal },
-		{ name: 'coffee', x: 420, y: 450, color: mapIconColors.yellow },
+		{ name: 'coffee', x: 330, y: 480, color: mapIconColors.yellow },
 		{ name: 'wrench', x: 40, y: 520, color: mapIconColors.lavender }
 	],
 	wide: [
 		{ name: 'food', x: 40, y: 40, color: mapIconColors.yellow },
 		{ name: 'car', x: 125, y: 58, color: mapIconColors.lavender },
 		{ name: 'gym', x: 290, y: 40, color: mapIconColors.green },
-		{ name: 'shop', x: 590, y: 40, color: mapIconColors.yellow },
+		{ name: 'shop', x: 450, y: 40, color: mapIconColors.yellow },
 		{ name: 'gym', x: 60, y: 135, color: mapIconColors.teal },
-		{ name: 'food', x: 600, y: 160, color: mapIconColors.pink },
+		{ name: 'food', x: 100, y: 95, color: mapIconColors.pink },
 		{ name: 'cash', x: 130, y: 250, color: mapIconColors.green },
 		{ name: 'clothes', x: 45, y: 315, color: mapIconColors.teal },
 		{ name: 'coffee', x: 250, y: 322, color: mapIconColors.yellow },
@@ -189,12 +191,17 @@ export function previewWidth(format: MissionFormat): number {
 	return formatFrames[format].width;
 }
 
-export function layoutMission(mission: Mission, measure: MeasureText): MissionLayout {
+export function layoutMission(
+	mission: Mission,
+	measure: MeasureText,
+	isLand: IsLand
+): MissionLayout {
 	const frame = formatFrames[mission.format];
+	const onLand = landCheck(mapArea(frame), isLand);
 	const pin = pinLayout(mission, frame);
 	const infoBox = infoBoxLayout(mission, frame, measure);
 	const watermark = watermarkLayout(frame, measure);
-	const mapIcons = mapIconsFor(mission.format);
+	const mapIcons = mapIconsFor(mission.format, onLand);
 	const occupied = [
 		pinArea(pin),
 		infoBox.box,
@@ -207,7 +214,7 @@ export function layoutMission(mission: Mission, measure: MeasureText): MissionLa
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
 		mapLabels: mapLabels(mapArea(frame)),
-		mapDots: scatteredMapDots(mission.format, frame, occupied),
+		mapDots: scatteredMapDots(mission.format, frame, occupied, onLand),
 		mapIcons,
 		pin,
 		infoBox,
@@ -256,10 +263,23 @@ function mapLabels(map: Rectangle): TextBlock {
 	return textBlock(style, 'left', lines, 'alphabetic');
 }
 
+function landCheck(map: Rectangle, isLand: IsLand): (area: Rectangle) => boolean {
+	const toMapUnits = mapSourceSize / map.width;
+	const pointOnLand = (x: number, y: number) =>
+		isLand((x - map.x) * toMapUnits, (y - map.y) * toMapUnits);
+	return (area) =>
+		pointOnLand(area.x, area.y) &&
+		pointOnLand(area.x + area.width, area.y) &&
+		pointOnLand(area.x, area.y + area.height) &&
+		pointOnLand(area.x + area.width, area.y + area.height) &&
+		pointOnLand(area.x + area.width / 2, area.y + area.height / 2);
+}
+
 function scatteredMapDots(
 	format: MissionFormat,
 	frame: FormatFrame,
-	occupied: Rectangle[]
+	occupied: Rectangle[],
+	onLand: (area: Rectangle) => boolean
 ): MapDot[] {
 	const random = seededRandom(scatterSeeds[format]);
 	const dots: MapDot[] = [];
@@ -272,6 +292,7 @@ function scatteredMapDots(
 	return dots.filter(
 		(dot) =>
 			isInsideFrame(dot.area, frame) &&
+			onLand(dot.area) &&
 			!occupied.some((area) => overlaps(dot.area, padded(area, occupiedPadding)))
 	);
 }
@@ -330,8 +351,8 @@ function pinArea(pin: PinLayout): Rectangle {
 	return { x: pin.x - 30, y: pin.y - pin.ringRadius, width: 60, height: pin.ringRadius + 45 };
 }
 
-function mapIconsFor(format: MissionFormat): MapIcon[] {
-	return mapIconSpots[format].map(placedMapIcon);
+function mapIconsFor(format: MissionFormat, onLand: (area: Rectangle) => boolean): MapIcon[] {
+	return mapIconSpots[format].map(placedMapIcon).filter((icon) => onLand(icon.badge));
 }
 
 function placedMapIcon(spot: MapIconSpot): MapIcon {
