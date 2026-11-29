@@ -67,6 +67,19 @@ describe('layoutMission', () => {
 		expect(isInside(layout.watermark.box, layout.width, layout.height)).toBe(true);
 	});
 
+	it.each(formats)('puts the %s card right of the pin, centred on it', (format) => {
+		const layout = layoutMission(missionIn(format), halfEmPerCharacter);
+		const { box } = layout.infoBox;
+		expect(box.x).toBeGreaterThan(layout.pin.x + layout.pin.ringRadius);
+		expect(box.y + box.height / 2).toBeCloseTo(layout.pin.y);
+	});
+
+	it.each(formats)('keeps the longest %s card clear of the watermark', (format) => {
+		const layout = layoutMission(missionIn(format, longestMission), halfEmPerCharacter);
+		const cardBottom = layout.infoBox.box.y + layout.infoBox.box.height;
+		expect(cardBottom).toBeLessThanOrEqual(layout.watermark.box.y);
+	});
+
 	it.each(formats)('puts the %s watermark 12 units from the bottom-right corner', (format) => {
 		const layout = layoutMission(missionIn(format), halfEmPerCharacter);
 		const { box } = layout.watermark;
