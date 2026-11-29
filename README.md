@@ -50,7 +50,7 @@ Only phase 1 is being built now.
 - [ ] **Live preview** that is pixel-identical to the export
 - [ ] **Formats:** Story 1080×1920, Post 1080×1080, Wide 1920×1080
 - [ ] **Map themes:** Day and Night (original illustrations)
-- [ ] **Real map:** a real place in our own GTA VI-like style, found by address (OpenStreetMap Nominatim, only when Find is pressed, at most one search a second, results cached) or picked with Random place; "© OpenStreetMap contributors" on every image that uses it
+- [ ] **Real map:** a real place in our own GTA VI-like style, found by address with suggestions while typing (komoot's Photon: after 3 letters and a short pause, stale requests cancelled, results remembered) or picked with Random place; "© OpenStreetMap contributors" on every image that uses it
 - [ ] **Accent colour:** 3 presets, the game's mission colours
 - [ ] **Example missions:** one tap fills the form (see the list below)
 - [ ] **Download PNG.** File name is the title as a slug, e.g. `meet-tiberius.png`
@@ -58,7 +58,7 @@ Only phase 1 is being built now.
 - [ ] **Watermark** in the bottom-right corner of every image: `made at <domain>` (one config constant)
 - [ ] **Footer:** "Not affiliated with Rockstar Games or Take-Two Interactive."
 - [ ] **Mobile first.** Works in iOS Safari and Android Chrome. Touch targets ≥ 44 px.
-- [ ] **Private by design.** No backend, no accounts, no uploads. Photos never leave the device. Map search sends the typed text to OpenStreetMap's Nominatim (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this on the page, and credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever a real map shows.
+- [ ] **Private by design.** No backend, no accounts, no uploads. Photos never leave the device. The address box sends the typed text to komoot's Photon search while typing (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this on the page, and credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever a real map shows.
 
 ### Nice to have (only after the must-haves ship)
 
@@ -163,7 +163,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 
 - Never use `innerHTML`, except when defining a `<template>`. Use `textContent`, `createElement` or the framework's rendering.
 - Keep layout and text logic pure and tested. Canvas and DOM side effects stay at the edges.
-- No runtime network calls except the app's own static assets, map data for a real place (OpenFreeMap map pieces and label fonts), address search once it lands (OpenStreetMap Nominatim) and analytics, if added. See [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).
+- No runtime network calls except the app's own static assets, map data for a real place (OpenFreeMap map pieces and label fonts), address suggestions while typing (komoot's Photon, OpenStreetMap data; see [ADR 0009](docs/adr/0009-address-suggestions-with-photon.md)) and analytics, if added. See [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).
 
 ### Development
 

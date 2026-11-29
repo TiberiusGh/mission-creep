@@ -1,7 +1,7 @@
 # 0008. Real maps in phase 1, from OpenStreetMap
 
 - **Date:** 2026-11-29
-- **Status:** Accepted. Supersedes the network part of [0003](0003-no-backend-in-phase-1.md): "The only network requests are for the app's own static files."
+- **Status:** Accepted. Supersedes the network part of [0003](0003-no-backend-in-phase-1.md): "The only network requests are for the app's own static files." The address-search part is superseded by [0009](0009-address-suggestions-with-photon.md).
 
 ## Context
 
