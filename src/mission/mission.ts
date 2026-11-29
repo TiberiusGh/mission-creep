@@ -1,6 +1,7 @@
 import type { Place } from './places';
 
 export type MissionFormat = 'story' | 'post' | 'wide';
+export type MapTheme = 'day' | 'night';
 export type TagIcon = 'info' | 'heart' | 'cash' | 'clock';
 export type PinIcon = 'question' | 'bolt' | 'heart' | 'cart' | 'wrench' | 'coffee' | 'star';
 
@@ -15,6 +16,7 @@ export interface Mission {
 	pinLabel: string;
 	format: MissionFormat;
 	accent: string;
+	mapTheme: MapTheme;
 	place: Place | null;
 }
 
@@ -50,5 +52,6 @@ export const defaultMission: Mission = {
 	pinLabel: 'Sat 19:00',
 	format: 'story',
 	accent: accentPresets[0].hex,
+	mapTheme: 'day',
 	place: null
 };

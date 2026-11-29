@@ -23,6 +23,7 @@ export interface MapPlaceName {
 export interface MapFacts {
 	isLand: IsLand;
 	placeNames: MapPlaceName[];
+	placeNameColor: string;
 	credit: string | null;
 }
 
@@ -240,7 +241,7 @@ export function layoutMission(
 		height: frame.height,
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
-		mapLabels: mapLabels(mapArea(frame), mapFacts.placeNames),
+		mapLabels: mapLabels(mapArea(frame), mapFacts.placeNames, mapFacts.placeNameColor),
 		mapDots: scatteredMapDots(mission.format, frame, occupied, onLand),
 		mapIcons,
 		pin,
@@ -275,12 +276,12 @@ function mapArea(frame: FormatFrame): Rectangle {
 	return { x: (frame.width - side) / 2, y: (frame.height - side) / 2, width: side, height: side };
 }
 
-function mapLabels(map: Rectangle, placeNames: MapPlaceName[]): TextBlock {
+function mapLabels(map: Rectangle, placeNames: MapPlaceName[], color: string): TextBlock {
 	const mapScale = map.width / mapSourceSize;
 	const style = {
 		font: barlowCondensed(600, 22 * mapScale),
 		letterSpacing: 3 * mapScale,
-		color: '#5B6475'
+		color
 	};
 	const lines = placeNames.map((place) => ({
 		text: place.text,

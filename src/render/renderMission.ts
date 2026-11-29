@@ -1,5 +1,5 @@
 import { watermarkText } from '../config';
-import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
+import { formatSizes, type MapTheme, type Mission, type MissionFormat } from '../mission/mission';
 import type { Place } from '../mission/places';
 import { drawMission } from './draw';
 import {
@@ -13,6 +13,8 @@ import {
 	type MissionLayout
 } from './layout';
 import dayMapUrl from './maps/day.svg?no-inline';
+import nightMapUrl from './maps/night.svg?no-inline';
+import { isWaterColour } from './water';
 
 const fontsUsed = [
 	'700 16px "Barlow Condensed"',
@@ -31,14 +33,16 @@ export interface MapAndFonts {
 	realMapFailed: boolean;
 }
 
-const waterBlueOverRed = 50;
 const realMapCredit = '© OpenStreetMap contributors';
 const drawnMapPlaceNames: MapPlaceName[] = [
 	{ text: 'OLD TOWN', x: 230, y: 335 },
 	{ text: 'THE MARINA', x: 455, y: 560 }
 ];
 
-let drawnMap: Promise<LoadedMap> | null = null;
+const drawnMapUrls: Record<MapTheme, string> = { day: dayMapUrl, night: nightMapUrl };
+const drawnMapPlaceNameColors: Record<MapTheme, string> = { day: '#5B6475', night: '#9AA3C7' };
+
+const drawnMaps = new Map<MapTheme, Promise<LoadedMap>>();
 const realMaps = new Map<string, Promise<LoadedMap>>();
 
 export async function loadMapAndFonts(mission: Mission): Promise<MapAndFonts> {
@@ -63,31 +67,45 @@ export function paintMission(
 }
 
 async function loadMap(mission: Mission): Promise<MapAndFonts> {
-	if (mission.place === null) return { map: await loadDrawnMap(), realMapFailed: false };
+	const theme = mission.mapTheme;
+	if (mission.place === null) return { map: await loadDrawnMap(theme), realMapFailed: false };
 	try {
-		return { map: await loadRealMap(mission.place, mission.format), realMapFailed: false };
+		return { map: await loadRealMap(mission.place, mission.format, theme), realMapFailed: false };
 	} catch {
-		return { map: await loadDrawnMap(), realMapFailed: true };
+		return { map: await loadDrawnMap(theme), realMapFailed: true };
 	}
 }
 
-function loadDrawnMap(): Promise<LoadedMap> {
-	drawnMap ??= loadImage(dayMapUrl).then((image) => ({
+function loadDrawnMap(theme: MapTheme): Promise<LoadedMap> {
+	const cached = drawnMaps.get(theme);
+	if (cached !== undefined) return cached;
+	const loading = loadImage(drawnMapUrls[theme]).then((image) => ({
 		image,
-		facts: { isLand: landOf(image), placeNames: drawnMapPlaceNames, credit: null }
+		facts: {
+			isLand: landOf(image),
+			placeNames: drawnMapPlaceNames,
+			placeNameColor: drawnMapPlaceNameColors[theme],
+			credit: null
+		}
 	}));
-	return drawnMap;
+	drawnMaps.set(theme, loading);
+	return loading;
 }
 
-function loadRealMap(place: Place, format: MissionFormat): Promise<LoadedMap> {
-	const key = `${place.latitude},${place.longitude},${format}`;
+function loadRealMap(place: Place, format: MissionFormat, theme: MapTheme): Promise<LoadedMap> {
+	const key = `${place.latitude},${place.longitude},${format},${theme}`;
 	const cached = realMaps.get(key);
 	if (cached !== undefined) return cached;
 	const loading = import('./realMap')
-		.then(({ renderRealMap }) => renderRealMap(place, mapPlacement(format)))
+		.then(({ renderRealMap }) => renderRealMap(place, mapPlacement(format), theme))
 		.then((image) => ({
 			image,
-			facts: { isLand: landOf(image), placeNames: [], credit: realMapCredit }
+			facts: {
+				isLand: landOf(image),
+				placeNames: [],
+				placeNameColor: drawnMapPlaceNameColors[theme],
+				credit: realMapCredit
+			}
 		}));
 	loading.catch(() => realMaps.delete(key));
 	realMaps.set(key, loading);
@@ -106,9 +124,7 @@ function landOf(image: CanvasImageSource): IsLand {
 		const x = Math.min(mapSourceSize - 1, Math.max(0, Math.round(mapX)));
 		const y = Math.min(mapSourceSize - 1, Math.max(0, Math.round(mapY)));
 		const index = (y * mapSourceSize + x) * 4;
-		const red = pixels[index];
-		const blue = pixels[index + 2];
-		return blue - red < waterBlueOverRed;
+		return !isWaterColour(pixels[index], pixels[index + 2]);
 	};
 }
 

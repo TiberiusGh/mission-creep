@@ -23,6 +23,7 @@ type EditableMission = Pick<
 	| 'pinLabel'
 	| 'format'
 	| 'accent'
+	| 'mapTheme'
 	| 'place'
 >;
 
@@ -57,6 +58,11 @@ const pinIconOptions: { name: PinIcon; label: string }[] = [
 	{ name: 'wrench', label: 'Wrench' },
 	{ name: 'coffee', label: 'Coffee' },
 	{ name: 'star', label: 'Star' }
+];
+
+const mapThemeOptions: { theme: Mission['mapTheme']; label: string }[] = [
+	{ theme: 'day', label: 'Day' },
+	{ theme: 'night', label: 'Night' }
 ];
 
 const formatOptions: { format: MissionFormat; label: string; ratio: string }[] = [
@@ -215,6 +221,19 @@ export function MissionForm({
 					</div>
 					<AddressSearch near={mission.place} onFound={(place) => onChange({ place })} />
 					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
+					<div className="two-columns">
+						{mapThemeOptions.map((option) => (
+							<button
+								key={option.theme}
+								type="button"
+								className="option-button"
+								aria-pressed={option.theme === mission.mapTheme}
+								onClick={() => onChange({ mapTheme: option.theme })}
+							>
+								{option.label}
+							</button>
+						))}
+					</div>
 				</div>
 			</fieldset>
 

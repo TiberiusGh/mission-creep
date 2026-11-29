@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+	<defs>
+		<pattern id="blocks" width="26" height="26" patternUnits="userSpaceOnUse">
+			<rect x="3" y="3" width="20" height="20" rx="2" fill="#262B42"/>
+		</pattern>
+	</defs>
+	<rect width="800" height="800" fill="#1C2034"/>
+	<rect width="800" height="800" fill="url(#blocks)"/>
+	<rect x="40" y="60" width="170" height="120" rx="16" fill="#203D37"/>
+	<rect x="60" y="520" width="150" height="110" rx="14" fill="#203D37"/>
+	<rect x="320" y="90" width="120" height="90" rx="12" fill="#203D37"/>
+	<path d="M0 430 C120 400 220 470 330 440 S520 380 620 410" stroke="#0B2A48" stroke-width="34" fill="none"/>
+	<path d="M600 0 C570 120 640 220 600 330 C570 420 640 520 610 640 C590 720 620 780 610 800 L800 800 L800 0Z" fill="#0B2A48"/>
+	<path d="M672 40 C700 180 690 320 705 460 C715 580 700 680 712 800 L744 800 C732 680 747 580 737 460 C724 320 734 180 704 40Z" fill="#1C2034"/>
+	<path d="M706 40 C736 180 726 320 739 460 C749 580 734 680 746 800" stroke="#3A3550" stroke-width="9" fill="none"/>
+	<g stroke="#555B7C" stroke-width="7" fill="none" stroke-linecap="round">
+		<path d="M0 250 H600"/>
+		<path d="M0 610 H600"/>
+		<path d="M180 0 V800"/>
+		<path d="M430 0 V800"/>
+		<path d="M600 300 L700 290"/>
+		<path d="M600 610 L712 600"/>
+	</g>
+	<path d="M0 760 C200 700 300 560 330 440 C360 300 470 160 560 0" stroke="#957BB9" stroke-width="12" fill="none"/>
+</svg>

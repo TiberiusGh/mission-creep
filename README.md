@@ -136,7 +136,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 - **Info box:** sits right of the pin, vertically centred on it (sliding just enough to stay inside the image and clear of the watermark); see-through slate panel `rgba(26,29,38,0.8)` so the map shows faintly behind it, like the game's card, 3 px accent bar running straight across the top, 2 px radius (nearly square, like the game's card), 38 px square portrait, uppercase title.
 - **Pin:** like the game's pin: a round marker (28 px) with a small point at the bottom, filled with the mission colour, thin dark outline, initials or icon in the text colour that suits the mission colour, a thin broken white ring around it, and the label below as typed, white with a dark outline.
 - **Day map:** land `#E6E9EC`, blocks `#D5DAE0`, parks `#B3D9A6`, water `#6CC3D1`, roads white, highway `#F2E2A4`, labels `#5B6475`.
-- **Night map:** a dark navy and purple variant of the same scene. Design it to match the day map's structure.
+- **Night map:** a dark navy and purple variant of the same scene, for the drawn map and the real map: land `#1C2034`, blocks `#262B42`, parks `#203D37`, water `#0B2A48`, roads `#555B7C`, highway `#957BB9`, place names `#9AA3C7`. Every colour keeps the water check working (blue clearly above red only for water); `src/render/mapStyle.test.ts` checks both schemes.
 - **App UI:** dark, with one fixed orange accent `#EA580C` for buttons, focus rings and the logo. Background `#0E1016`, panels `#171A23`, borders `#232838` / `#2A2F3D`, text `#E8EAF0`, muted `#A3A9B8`.
 - **Accessibility:** text contrast ≥ 4.5:1, real `<button>`, `<label>` and `<input>` elements, visible focus rings, and respect for `prefers-reduced-motion`.
 
