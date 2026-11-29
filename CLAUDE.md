@@ -7,7 +7,7 @@ Read `README.md` first. It is the spec.
 ## Before writing code
 
 - Ask the user to settle the open decisions in the README that block the work, React or Web Components first, before scaffolding.
-- Work through the milestones in the README in order. Stop after each milestone, summarise what changed and how to run it, and wait for the user.
+- Work one GitHub issue at a time. Issues come from the user's requests: write them in the user's words and file them under the "Phase 1 MVP" milestone. The pull request that finishes an issue says `Closes #N`. Stop after each pull request, summarise what changed and how to test it, and wait for the user.
 
 ## Rules
 
@@ -19,3 +19,4 @@ Read `README.md` first. It is the spec.
 - No Rockstar or GTA assets, fonts, logos or names in the product.
 - Ask before adding a dependency that isn't listed under tech stack in the README.
 - Every change goes on a feature branch and reaches `main` through a pull request. Never commit or push to `main` directly: a push to `main` deploys to production.
+- Record each significant decision as a numbered file in `docs/adr/` (see its README), in the same pull request as the change it explains.

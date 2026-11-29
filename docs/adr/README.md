@@ -1,0 +1,25 @@
+# Decision records
+
+Each file here records one decision that shapes the project: what we chose, what we turned down and why. They follow the [Architecture Decision Record](https://adr.github.io/) format.
+
+| # | Decision | Date |
+|---|---|---|
+| [0001](0001-use-react-for-the-ui.md) | Use React for the UI | 2026-11-29 |
+| [0002](0002-host-on-cloudflare-workers-deployed-by-github-actions.md) | Host on Cloudflare Workers, deployed by GitHub Actions | 2026-11-29 |
+| [0003](0003-no-backend-in-phase-1.md) | No backend in phase 1 | 2026-11-29 |
+| [0004](0004-one-canvas-renderer-for-preview-and-export.md) | One canvas renderer for the preview and the export | 2026-11-29 |
+| [0005](0005-no-licence.md) | No licence (all rights reserved) | 2026-11-29 |
+| [0006](0006-feature-branches-and-merge-commits.md) | Feature branches, pull requests and merge commits | 2026-11-29 |
+| [0007](0007-gta-vi-style-built-from-original-work.md) | GTA VI's mission style, built from original work | 2026-11-29 |
+
+## Adding a record
+
+Copy the shape of an existing file and give it the next number. Add it in the same pull request as the change it explains, and list it in the table above.
+
+Each record has:
+
+- **Status:** Accepted, or Superseded by a later record. Records aren't edited after the fact; a changed decision gets a new record that supersedes the old one.
+- **Context:** the situation and the constraints that forced a choice.
+- **Decision:** what we chose.
+- **Alternatives:** what we turned down and why.
+- **Consequences:** what follows from it, good and bad.

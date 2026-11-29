@@ -8,7 +8,7 @@ People already edit game screenshots by hand to make joke missions ("BUY AN ESP3
 
 - **Working name:** Mission Creep
 - **Domain:** not decided. `missioncreep.com` is taken by an unrelated artists' showcase site. Candidates: `missioncreep.lol`, `missioncreep.app`.
-- **Status:** in development. Milestone 1 (scaffold and deploy) is done.
+- **Status:** in development. The scaffold and the Cloudflare deploy are done.
 
 ---
 
@@ -129,7 +129,7 @@ interface Mission {
 
 ## Look and feel
 
-Inspired by open-world game map UIs, but with our own map art, icons and colours.
+The target is the look of GTA VI's map and mission screens, the thing people already edit screenshots of. An image made here should read as a GTA VI mission at a glance, but everything in it is our own work: original map art, icons and colours, and open-licensed fonts. Take the feel, never the assets. See [ADR 0007](docs/adr/0007-gta-vi-style-built-from-original-work.md).
 
 - **Fonts** (both under the SIL Open Font License; self-host them):
   - Barlow Condensed 600/700 for titles, pin initials and pin labels
@@ -145,7 +145,7 @@ Inspired by open-world game map UIs, but with our own map art, icons and colours
 ### Don't
 
 - No Rockstar or GTA assets: no screenshots, map images, logos, icons or their fonts.
-- No "GTA", "Grand Theft Auto", "Rockstar", "Vice City" or "Leonida" in the name, logo, domain or product UI.
+- No "GTA", "Grand Theft Auto", "Rockstar", "Vice City" or "Leonida" in the name, logo, domain or product UI, the site's title or metadata, or the repo's name, description or topics. Naming GTA VI as the inspiration in internal docs like this one is fine.
 
 ---
 
@@ -158,7 +158,7 @@ Inspired by open-world game map UIs, but with our own map art, icons and colours
 - Playwright smoke test later (the export produces a PNG of the right size)
 - ESLint + Prettier
 - GitHub Actions: lint, test, build and deploy on every push
-- Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). `main` goes to production; every other branch gets a preview URL. A push only deploys if lint, test and build pass.
+- Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). A push to `main` goes to production, but only if lint, test and build pass. Pushes to other branches run the same checks without deploying.
 
 ### Conventions
 
@@ -188,13 +188,16 @@ src/
   lib/       slug.ts, contrast.ts, wrapText.ts
 public/fonts/
 design/      mockups (reference only)
+docs/adr/    decision records (see docs/adr/README.md)
 ```
 
 ---
 
-## Milestones
+## Roadmap
 
-1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts. Deploy to Cloudflare on every push.
+A suggested order, not a contract. Work happens one GitHub issue at a time, written when the owner asks for it. The must-have checklist above says when phase 1 is done.
+
+1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts. Deploy to Cloudflare on every push. (Done.)
 2. Mission model, defaults and example missions, with tests.
 3. `layout.ts` and `wrapText.ts` for all three formats, with tests.
 4. Canvas renderer: day map → pin → info box → watermark. Preview scaled with CSS.
