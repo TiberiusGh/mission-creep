@@ -190,6 +190,7 @@ export function MissionForm({
 					</label>
 					<span className="note">{portraitNote(hasPortrait, mission.pinStyle)}</span>
 				</div>
+				<p className="note">Your photo stays on this device. It's never uploaded.</p>
 			</div>
 
 			<fieldset className="field">
@@ -214,6 +215,18 @@ export function MissionForm({
 					</div>
 					<AddressSearch onFound={(place) => onChange({ place })} />
 					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
+					<p className="note">
+						Find sends what you type to{' '}
+						<a href="https://nominatim.org" target="_blank" rel="noreferrer">
+							OpenStreetMap's search
+						</a>
+						, so a nearby landmark or street works better than your home address. A real map loads
+						its pieces from{' '}
+						<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
+							OpenFreeMap
+						</a>
+						.
+					</p>
 				</div>
 			</fieldset>
 

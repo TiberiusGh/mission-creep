@@ -207,6 +207,14 @@ button:focus-visible,
 	font-size: 13px;
 }
 
+.note a {
+	color: var(--text);
+}
+
+.note a:hover {
+	color: #ffffff;
+}
+
 .colour-swatches {
 	display: flex;
 	gap: 12px;
