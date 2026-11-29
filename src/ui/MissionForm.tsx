@@ -6,6 +6,7 @@ import {
 	type PinIcon,
 	type TagIcon
 } from '../mission/mission';
+import { randomPlaceOtherThan } from '../mission/places';
 import { iconPaths, type IconName } from '../render/icons';
 
 type EditableMission = Pick<
@@ -20,6 +21,7 @@ type EditableMission = Pick<
 	| 'pinLabel'
 	| 'format'
 	| 'accent'
+	| 'place'
 >;
 
 interface MissionFormProps {
@@ -187,6 +189,33 @@ export function MissionForm({
 					<span className="note">{portraitNote(hasPortrait, mission.pinStyle)}</span>
 				</div>
 			</div>
+
+			<fieldset className="field">
+				<legend className="field-label">Map</legend>
+				<div className="field-group">
+					<div className="two-columns">
+						<button
+							type="button"
+							className="option-button"
+							aria-pressed={mission.place === null}
+							onClick={() => onChange({ place: null })}
+						>
+							Drawn map
+						</button>
+						<button
+							type="button"
+							className="option-button"
+							aria-pressed={mission.place !== null}
+							onClick={() => onChange({ place: randomPlaceOtherThan(mission.place) })}
+						>
+							Random place
+						</button>
+					</div>
+					{mission.place !== null && (
+						<p className="note">{mission.place.name}. Tap Random place again for another.</p>
+					)}
+				</div>
+			</fieldset>
 
 			<fieldset className="field">
 				<legend className="field-label">Mission colour</legend>
