@@ -143,7 +143,7 @@ describe('layoutMission', () => {
 				width: 60,
 				height: pin.ringRadius + 45
 			};
-			expect(layout.mapDots.length).toBeGreaterThan(0);
+			expect(layout.mapDots.length).toBeGreaterThan(10);
 			for (const dot of layout.mapDots) {
 				expect(isInside(dot.area, layout.width, layout.height)).toBe(true);
 				expect(overlaps(dot.area, pinAndLabel)).toBe(false);

@@ -120,48 +120,10 @@ const mapIconColors = {
 };
 const mapDotSize = 5;
 const mapDotColors = { peach: '#F7D3C8', green: '#5CC46C', blue: '#94ABE6' };
-const mapDotClusterShapes: { x: number; y: number; color: string }[][] = [
-	[
-		{ x: 0, y: 0, color: mapDotColors.peach },
-		{ x: 8, y: -2, color: mapDotColors.green },
-		{ x: 16, y: 1, color: mapDotColors.peach },
-		{ x: 4, y: 8, color: mapDotColors.peach },
-		{ x: 12, y: 9, color: mapDotColors.green }
-	],
-	[
-		{ x: 0, y: 0, color: mapDotColors.peach },
-		{ x: 7, y: 4, color: mapDotColors.peach },
-		{ x: 14, y: 0, color: mapDotColors.blue },
-		{ x: 3, y: 11, color: mapDotColors.green },
-		{ x: 11, y: 12, color: mapDotColors.peach },
-		{ x: 18, y: 8, color: mapDotColors.peach }
-	]
-];
-const mapDotClusters: Record<MissionFormat, { x: number; y: number }[]> = {
-	story: [
-		{ x: 90, y: 70 },
-		{ x: 250, y: 100 },
-		{ x: 110, y: 440 },
-		{ x: 90, y: 560 },
-		{ x: 220, y: 560 }
-	],
-	post: [
-		{ x: 110, y: 90 },
-		{ x: 300, y: 110 },
-		{ x: 500, y: 220 },
-		{ x: 110, y: 470 },
-		{ x: 300, y: 420 },
-		{ x: 480, y: 400 }
-	],
-	wide: [
-		{ x: 190, y: 30 },
-		{ x: 420, y: 35 },
-		{ x: 560, y: 100 },
-		{ x: 80, y: 228 },
-		{ x: 340, y: 300 },
-		{ x: 580, y: 230 }
-	]
-};
+const scatteredSquareCount = 34;
+const scatterSeeds: Record<MissionFormat, number> = { story: 11, post: 23, wide: 37 };
+const scatterMargin = 6;
+const occupiedPadding = 3;
 
 interface MapIconSpot {
 	name: IconName;
@@ -229,17 +191,27 @@ export function previewWidth(format: MissionFormat): number {
 
 export function layoutMission(mission: Mission, measure: MeasureText): MissionLayout {
 	const frame = formatFrames[mission.format];
+	const pin = pinLayout(mission, frame);
+	const infoBox = infoBoxLayout(mission, frame, measure);
+	const watermark = watermarkLayout(frame, measure);
+	const mapIcons = mapIconsFor(mission.format);
+	const occupied = [
+		pinArea(pin),
+		infoBox.box,
+		watermark.box,
+		...mapIcons.map((icon) => icon.badge)
+	];
 	return {
 		width: frame.width,
 		height: frame.height,
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
 		mapLabels: mapLabels(mapArea(frame)),
-		mapDots: mapDotsFor(mission.format),
-		mapIcons: mapIconsFor(mission.format),
-		pin: pinLayout(mission, frame),
-		infoBox: infoBoxLayout(mission, frame, measure),
-		watermark: watermarkLayout(frame, measure)
+		mapDots: scatteredMapDots(mission.format, frame, occupied),
+		mapIcons,
+		pin,
+		infoBox,
+		watermark
 	};
 }
 
@@ -284,18 +256,78 @@ function mapLabels(map: Rectangle): TextBlock {
 	return textBlock(style, 'left', lines, 'alphabetic');
 }
 
-function mapDotsFor(format: MissionFormat): MapDot[] {
-	return mapDotClusters[format].flatMap((cluster, index) =>
-		mapDotClusterShapes[index % mapDotClusterShapes.length].map((dot) => ({
-			area: {
-				x: cluster.x + dot.x,
-				y: cluster.y + dot.y,
-				width: mapDotSize,
-				height: mapDotSize
-			},
-			color: dot.color
-		}))
+function scatteredMapDots(
+	format: MissionFormat,
+	frame: FormatFrame,
+	occupied: Rectangle[]
+): MapDot[] {
+	const random = seededRandom(scatterSeeds[format]);
+	const dots: MapDot[] = [];
+	for (let count = 0; count < scatteredSquareCount; count++) {
+		const x = scatterMargin + random() * (frame.width - 2 * scatterMargin - mapDotSize);
+		const y = scatterMargin + random() * (frame.height - 2 * scatterMargin - mapDotSize);
+		dots.push(mapDot(x, y, random()));
+		if (random() < 0.3) dots.push(mapDot(x + 7, y + (random() - 0.5) * 6, random()));
+	}
+	return dots.filter(
+		(dot) =>
+			isInsideFrame(dot.area, frame) &&
+			!occupied.some((area) => overlaps(dot.area, padded(area, occupiedPadding)))
 	);
+}
+
+function mapDot(x: number, y: number, colourRoll: number): MapDot {
+	return {
+		area: { x, y, width: mapDotSize, height: mapDotSize },
+		color: squareColour(colourRoll)
+	};
+}
+
+function squareColour(roll: number): string {
+	if (roll < 0.7) return mapDotColors.peach;
+	if (roll < 0.9) return mapDotColors.green;
+	return mapDotColors.blue;
+}
+
+function seededRandom(seed: number): () => number {
+	let state = seed;
+	return () => {
+		state = (state + 0x6d2b79f5) | 0;
+		let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+		mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+		return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+function isInsideFrame(area: Rectangle, frame: FormatFrame): boolean {
+	return (
+		area.x >= 0 &&
+		area.y >= 0 &&
+		area.x + area.width <= frame.width &&
+		area.y + area.height <= frame.height
+	);
+}
+
+function overlaps(first: Rectangle, second: Rectangle): boolean {
+	return (
+		first.x < second.x + second.width &&
+		second.x < first.x + first.width &&
+		first.y < second.y + second.height &&
+		second.y < first.y + first.height
+	);
+}
+
+function padded(area: Rectangle, padding: number): Rectangle {
+	return {
+		x: area.x - padding,
+		y: area.y - padding,
+		width: area.width + padding * 2,
+		height: area.height + padding * 2
+	};
+}
+
+function pinArea(pin: PinLayout): Rectangle {
+	return { x: pin.x - 30, y: pin.y - pin.ringRadius, width: 60, height: pin.ringRadius + 45 };
 }
 
 function mapIconsFor(format: MissionFormat): MapIcon[] {
