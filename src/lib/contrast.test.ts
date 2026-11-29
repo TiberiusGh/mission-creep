@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { textColorOnAccent } from './contrast';
 
 describe('textColorOnAccent', () => {
-	it('uses dark text on the default orange accent', () => {
+	it('uses white text on the default pink accent', () => {
+		expect(textColorOnAccent('#DB2777')).toBe('#FFFFFF');
+	});
+
+	it('uses dark text on the orange accent', () => {
 		expect(textColorOnAccent('#EA580C')).toBe('#14110F');
 	});
 

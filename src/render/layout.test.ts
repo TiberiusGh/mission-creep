@@ -54,9 +54,9 @@ describe('layoutMission', () => {
 		expect(layout.infoBox.tagLine).toBeNull();
 	});
 
-	it('uses dark text on the default accent for the portrait initials', () => {
+	it('uses white text on the default pink accent for the portrait initials', () => {
 		const layout = layoutMission(missionIn('story'), halfEmPerCharacter);
-		expect(layout.infoBox.portraitInitials.style.color).toBe('#14110F');
+		expect(layout.infoBox.portraitInitials.style.color).toBe('#FFFFFF');
 	});
 
 	it.each(formats)('keeps the longest %s mission inside the image', (format) => {
