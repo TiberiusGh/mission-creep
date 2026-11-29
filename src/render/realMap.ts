@@ -1,12 +1,8 @@
-import { Map as MapLibreMap, setWorkerUrl } from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { MapTheme } from '../mission/mission';
 import type { Place } from '../mission/places';
 import type { MapPlacement } from './layout';
+import { MapLibreMap } from './mapLibre';
 import { mapStyleFor } from './mapStyle';
-
-setWorkerUrl(workerUrl);
 
 const realMapZoom = 14.2;
 const loadingTimeout = 20000;
