@@ -58,6 +58,11 @@ describe('layoutMission', () => {
 		expect(layout.pin.label.lines[0].text).toBe('Sat 19:00');
 	});
 
+	it('puts the chosen icon in front of the tag line', () => {
+		const layout = layoutMission(missionIn('story', { tagIcon: 'clock' }), halfEmPerCharacter);
+		expect(layout.infoBox.tagLine?.iconName).toBe('clock');
+	});
+
 	it('leaves out the tag line row when the tag line is blank', () => {
 		const layout = layoutMission(missionIn('story', { tagLine: '   ' }), halfEmPerCharacter);
 		expect(layout.infoBox.tagLine).toBeNull();

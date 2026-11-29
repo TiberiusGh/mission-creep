@@ -1,7 +1,9 @@
 export type MissionFormat = 'story' | 'post' | 'wide';
+export type TagIcon = 'info' | 'heart' | 'cash' | 'clock';
 
 export interface Mission {
 	title: string;
+	tagIcon: TagIcon;
 	tagLine: string;
 	briefing: string;
 	pinInitials: string;
@@ -33,6 +35,7 @@ export const accentPresets = [
 
 export const defaultMission: Mission = {
 	title: 'Meet Tiberius',
+	tagIcon: 'info',
 	tagLine: 'Bring snacks',
 	briefing:
 		'Having secured a grill and two bags of charcoal, meet Tiberius in the backyard before the burgers burn.',

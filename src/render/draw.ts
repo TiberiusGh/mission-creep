@@ -168,7 +168,7 @@ function drawInfoBox(
 	drawPortrait(context, infoBox, accent, portrait);
 	drawTextBlock(context, infoBox.title);
 	if (infoBox.tagLine !== null) {
-		drawIcon(context, 'info', infoBox.tagLine.icon, tagIconColor);
+		drawIcon(context, infoBox.tagLine.iconName, infoBox.tagLine.icon, tagIconColor);
 		drawTextBlock(context, infoBox.tagLine.text);
 	}
 	drawTextBlock(context, infoBox.briefing);

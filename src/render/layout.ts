@@ -49,7 +49,7 @@ export interface InfoBoxLayout {
 	portraitRadius: number;
 	portraitInitials: TextBlock;
 	title: TextBlock;
-	tagLine: { icon: Rectangle; text: TextBlock } | null;
+	tagLine: { icon: Rectangle; iconName: IconName; text: TextBlock } | null;
 	briefing: TextBlock;
 }
 
@@ -266,6 +266,7 @@ function infoBoxAt(
 	const head = headRow(mission, contentX, contentWidth, headTop, measure);
 	const tagLine = tagLineRow(
 		mission.tagLine,
+		mission.tagIcon,
 		contentX,
 		contentWidth,
 		head.bottom + infoBoxRowGap,
@@ -283,7 +284,10 @@ function infoBoxAt(
 		portraitRadius: 2,
 		portraitInitials: head.portraitInitials,
 		title: head.title,
-		tagLine: tagLine === null ? null : { icon: tagLine.icon, text: tagLine.text },
+		tagLine:
+			tagLine === null
+				? null
+				: { icon: tagLine.icon, iconName: tagLine.iconName, text: tagLine.text },
 		briefing: briefing.text
 	};
 }
@@ -336,6 +340,7 @@ function headRow(
 
 function tagLineRow(
 	tagLine: string,
+	tagIcon: IconName,
 	contentX: number,
 	contentWidth: number,
 	top: number,
@@ -354,6 +359,7 @@ function tagLineRow(
 	const height = Math.max(tagIconSize, textHeight);
 	return {
 		bottom: top + height,
+		iconName: tagIcon,
 		icon: {
 			x: contentX,
 			y: top + (height - tagIconSize) / 2,

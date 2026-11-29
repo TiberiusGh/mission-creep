@@ -1,8 +1,15 @@
-import { accentPresets, missionLimits, type Mission, type MissionFormat } from '../mission/mission';
+import {
+	accentPresets,
+	missionLimits,
+	type Mission,
+	type MissionFormat,
+	type TagIcon
+} from '../mission/mission';
+import { iconPaths, type IconName } from '../render/icons';
 
 type EditableMission = Pick<
 	Mission,
-	'title' | 'tagLine' | 'briefing' | 'pinInitials' | 'pinLabel' | 'format' | 'accent'
+	'title' | 'tagIcon' | 'tagLine' | 'briefing' | 'pinInitials' | 'pinLabel' | 'format' | 'accent'
 >;
 
 interface MissionFormProps {
@@ -14,6 +21,13 @@ interface MissionFormProps {
 	onShare: () => void;
 	onDownload: () => void;
 }
+
+const tagIconOptions: { name: TagIcon; label: string }[] = [
+	{ name: 'info', label: 'Info' },
+	{ name: 'heart', label: 'Heart' },
+	{ name: 'cash', label: 'Cash' },
+	{ name: 'clock', label: 'Clock' }
+];
 
 const formatOptions: { format: MissionFormat; label: string; ratio: string }[] = [
 	{ format: 'story', label: 'Story', ratio: '9:16' },
@@ -50,6 +64,12 @@ export function MissionForm({
 				value={mission.tagLine}
 				maxLength={missionLimits.tagLine}
 				onChange={(tagLine) => onChange({ tagLine })}
+			/>
+			<IconChoices
+				legend="Tag line icon"
+				options={tagIconOptions}
+				selected={mission.tagIcon}
+				onSelect={(tagIcon) => onChange({ tagIcon })}
 			/>
 
 			<div className="field">
@@ -198,5 +218,58 @@ function ExportButtons({ canShare, onShare, onDownload }: ExportButtonsProps) {
 				Download PNG
 			</button>
 		</div>
+	);
+}
+
+interface IconChoicesProps<Name extends IconName> {
+	legend: string;
+	options: { name: Name; label: string }[];
+	selected: Name;
+	onSelect: (name: Name) => void;
+}
+
+function IconChoices<Name extends IconName>({
+	legend,
+	options,
+	selected,
+	onSelect
+}: IconChoicesProps<Name>) {
+	return (
+		<fieldset className="field">
+			<legend className="field-label">{legend}</legend>
+			<div className="icon-choices">
+				{options.map((option) => (
+					<button
+						key={option.name}
+						type="button"
+						className="icon-choice"
+						aria-label={option.label}
+						title={option.label}
+						aria-pressed={option.name === selected}
+						onClick={() => onSelect(option.name)}
+					>
+						<IconGlyph name={option.name} />
+					</button>
+				))}
+			</div>
+		</fieldset>
+	);
+}
+
+function IconGlyph({ name }: { name: IconName }) {
+	return (
+		<svg
+			width="20"
+			height="20"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+		>
+			<path d={iconPaths[name]} />
+		</svg>
 	);
 }
