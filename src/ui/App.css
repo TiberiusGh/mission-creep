@@ -153,6 +153,36 @@ button:focus-visible,
 	gap: 8px;
 }
 
+.suggestions {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 4px;
+	list-style: none;
+	background: var(--background);
+	border: 1px solid var(--field-border);
+	border-radius: 8px;
+}
+
+.suggestion {
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 12px;
+	background: transparent;
+	border: 0;
+	border-radius: 6px;
+	color: var(--text);
+	font: 500 14px var(--body-font);
+	text-align: left;
+	cursor: pointer;
+}
+
+.suggestion:hover,
+.suggestion:focus-visible {
+	background: var(--panel);
+}
+
 .search-button {
 	padding: 0 18px;
 }

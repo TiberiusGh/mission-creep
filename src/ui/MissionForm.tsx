@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
 	accentPresets,
 	missionLimits,
@@ -7,7 +7,7 @@ import {
 	type PinIcon,
 	type TagIcon
 } from '../mission/mission';
-import { findPlace } from '../mission/placeSearch';
+import { normalisedQuery, suggestPlaces } from '../mission/placeSearch';
 import { randomPlaceOtherThan, type Place } from '../mission/places';
 import { iconPaths, type IconName } from '../render/icons';
 
@@ -213,15 +213,15 @@ export function MissionForm({
 							Random place
 						</button>
 					</div>
-					<AddressSearch onFound={(place) => onChange({ place })} />
+					<AddressSearch near={mission.place} onFound={(place) => onChange({ place })} />
 					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
 					<p className="note">
-						Find sends what you type to{' '}
-						<a href="https://nominatim.org" target="_blank" rel="noreferrer">
-							OpenStreetMap's search
-						</a>
-						, so a nearby landmark or street works better than your home address. A real map loads
-						its pieces from{' '}
+						While you type, the address box sends your text to{' '}
+						<a href="https://photon.komoot.io" target="_blank" rel="noreferrer">
+							komoot's Photon search
+						</a>{' '}
+						(OpenStreetMap data), so a nearby landmark or street works better than your home
+						address. A real map loads its pieces from{' '}
 						<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
 							OpenFreeMap
 						</a>
@@ -388,34 +388,69 @@ function revealClass(animate: boolean): string | undefined {
 	return 'reveal';
 }
 
-type SearchStatus =
-	| { kind: 'ready' }
-	| { kind: 'searching' }
-	| { kind: 'not-found'; query: string }
-	| { kind: 'failed' };
+interface Lookup {
+	query: string;
+	state: 'loading' | 'done' | 'failed';
+	places: Place[];
+}
 
-function AddressSearch({ onFound }: { onFound: (place: Place) => void }) {
+const minimumQueryLength = 3;
+const typingPause = 300;
+
+function AddressSearch({ near, onFound }: { near: Place | null; onFound: (place: Place) => void }) {
 	const [query, setQuery] = useState('');
-	const [status, setStatus] = useState<SearchStatus>({ kind: 'ready' });
+	const [pickedQuery, setPickedQuery] = useState('');
+	const [lookup, setLookup] = useState<Lookup | null>(null);
+	const wantedQuery = normalisedQuery(query);
+	const isPicked = wantedQuery === pickedQuery;
+	const wantsSuggestions = wantedQuery.length >= minimumQueryLength && !isPicked;
 
-	async function search() {
-		const trimmedQuery = query.trim();
-		if (trimmedQuery === '' || status.kind === 'searching') return;
-		setStatus({ kind: 'searching' });
+	useEffect(() => {
+		if (!wantsSuggestions) return;
+		const controller = new AbortController();
+		const timer = setTimeout(() => {
+			setLookup({ query: wantedQuery, state: 'loading', places: [] });
+			suggestPlaces(wantedQuery, near, controller.signal)
+				.then((places) => setLookup({ query: wantedQuery, state: 'done', places }))
+				.catch(() => {
+					if (controller.signal.aborted) return;
+					setLookup({ query: wantedQuery, state: 'failed', places: [] });
+				});
+		}, typingPause);
+		return () => {
+			clearTimeout(timer);
+			controller.abort();
+		};
+	}, [wantedQuery, wantsSuggestions, near]);
+
+	const current = lookup !== null && lookup.query === wantedQuery && !isPicked ? lookup : null;
+
+	function pick(place: Place) {
+		onFound(place);
+		setQuery(place.name);
+		setPickedQuery(normalisedQuery(place.name));
+	}
+
+	async function pickFirst() {
+		if (wantedQuery === '' || isPicked) return;
+		if (current !== null && current.places.length > 0) {
+			pick(current.places[0]);
+			return;
+		}
+		setLookup({ query: wantedQuery, state: 'loading', places: [] });
 		try {
-			const place = await findPlace(trimmedQuery);
-			if (place === null) {
-				setStatus({ kind: 'not-found', query: trimmedQuery });
+			const places = await suggestPlaces(wantedQuery, near, new AbortController().signal);
+			if (places.length > 0) {
+				pick(places[0]);
 				return;
 			}
-			setStatus({ kind: 'ready' });
-			onFound(place);
+			setLookup({ query: wantedQuery, state: 'done', places });
 		} catch {
-			setStatus({ kind: 'failed' });
+			setLookup({ query: wantedQuery, state: 'failed', places: [] });
 		}
 	}
 
-	const message = searchMessage(status);
+	const message = lookupMessage(current, query.trim());
 
 	return (
 		<div className="field-group">
@@ -432,18 +467,29 @@ function AddressSearch({ onFound }: { onFound: (place: Place) => void }) {
 					onKeyDown={(event) => {
 						if (event.key !== 'Enter') return;
 						event.preventDefault();
-						search();
+						pickFirst();
 					}}
 				/>
 				<button
 					type="button"
 					className="option-button search-button"
-					disabled={status.kind === 'searching'}
-					onClick={search}
+					disabled={current?.state === 'loading'}
+					onClick={pickFirst}
 				>
-					{status.kind === 'searching' ? 'Finding…' : 'Find'}
+					{current?.state === 'loading' ? 'Finding…' : 'Find'}
 				</button>
 			</div>
+			{current !== null && current.state === 'done' && current.places.length > 0 && (
+				<ul className="suggestions" aria-label="Suggested places">
+					{current.places.map((place) => (
+						<li key={place.name}>
+							<button type="button" className="suggestion" onClick={() => pick(place)}>
+								{place.name}
+							</button>
+						</li>
+					))}
+				</ul>
+			)}
 			{message !== null && (
 				<p className="note" role="status">
 					{message}
@@ -453,12 +499,13 @@ function AddressSearch({ onFound }: { onFound: (place: Place) => void }) {
 	);
 }
 
-function searchMessage(status: SearchStatus): string | null {
-	if (status.kind === 'not-found') {
-		return `No place found for “${status.query}”. Try adding a city or a country.`;
+function lookupMessage(lookup: Lookup | null, typed: string): string | null {
+	if (lookup === null) return null;
+	if (lookup.state === 'done' && lookup.places.length === 0) {
+		return `No place found for “${typed}”. Try adding a city or a country.`;
 	}
-	if (status.kind === 'failed') {
-		return "Couldn't reach the map search. Check your connection and try again.";
+	if (lookup.state === 'failed') {
+		return "Couldn't reach the place search. Check your connection and try again.";
 	}
 	return null;
 }
