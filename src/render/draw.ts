@@ -1,0 +1,195 @@
+import type { InfoBoxLayout, MissionLayout, PinLayout, Rectangle, TextBlock } from './layout';
+
+export interface MissionImages {
+	map: CanvasImageSource;
+	portrait: ImageBitmap | null;
+}
+
+interface Shadow {
+	color: string;
+	blur: number;
+	offsetY: number;
+}
+
+const panelColor = 'rgba(20, 23, 33, 0.95)';
+const badgeColor = 'rgba(20, 23, 33, 0.9)';
+const watermarkColor = 'rgba(20, 23, 33, 0.85)';
+const tagIconColor = '#DCE0EA';
+const pinShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 6, offsetY: 2 };
+const pinLabelShadow: Shadow = { color: 'rgba(0, 0, 0, 0.8)', blur: 3, offsetY: 1 };
+const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
+
+export function drawMission(
+	context: CanvasRenderingContext2D,
+	layout: MissionLayout,
+	accent: string,
+	images: MissionImages
+): void {
+	context.save();
+	context.scale(layout.scale, layout.scale);
+	drawMap(context, layout, images.map);
+	drawBadge(context, layout.badge, accent);
+	drawPin(context, layout.pin, accent, layout.scale);
+	drawInfoBox(context, layout.infoBox, accent, images.portrait, layout.scale);
+	drawWatermark(context, layout.watermark);
+	context.restore();
+}
+
+function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: CanvasImageSource) {
+	context.drawImage(map, layout.map.x, layout.map.y, layout.map.width, layout.map.height);
+	drawTextBlock(context, layout.mapLabels);
+}
+
+function drawBadge(
+	context: CanvasRenderingContext2D,
+	badge: MissionLayout['badge'],
+	accent: string
+) {
+	fillRoundedRectangle(context, badge.box, badge.radius, badgeColor);
+	fillCircle(context, badge.dot.x, badge.dot.y, badge.dot.radius, accent);
+	drawTextBlock(context, badge.text);
+}
+
+function drawPin(context: CanvasRenderingContext2D, pin: PinLayout, accent: string, scale: number) {
+	context.save();
+	applyShadow(context, pinShadow, scale);
+	fillCircle(context, pin.x, pin.y, pin.radius, '#FFFFFF');
+	context.restore();
+	fillCircle(context, pin.x, pin.y, pin.radius - pin.borderWidth, accent);
+	drawTextBlock(context, pin.initials);
+
+	context.save();
+	applyShadow(context, pinLabelShadow, scale);
+	drawTextBlock(context, pin.label);
+	context.restore();
+}
+
+function drawInfoBox(
+	context: CanvasRenderingContext2D,
+	infoBox: InfoBoxLayout,
+	accent: string,
+	portrait: ImageBitmap | null,
+	scale: number
+) {
+	const { box } = infoBox;
+	context.save();
+	applyShadow(context, infoBoxShadow, scale);
+	fillRoundedRectangle(context, box, infoBox.radius, panelColor);
+	context.restore();
+
+	context.save();
+	context.beginPath();
+	context.roundRect(box.x, box.y, box.width, box.height, infoBox.radius);
+	context.clip();
+	context.fillStyle = accent;
+	context.fillRect(box.x, box.y, box.width, infoBox.barHeight);
+	context.restore();
+
+	drawPortrait(context, infoBox, accent, portrait);
+	drawTextBlock(context, infoBox.title);
+	if (infoBox.tagLine !== null) {
+		drawInfoIcon(context, infoBox.tagLine.icon);
+		drawTextBlock(context, infoBox.tagLine.text);
+	}
+	drawTextBlock(context, infoBox.briefing);
+}
+
+function drawPortrait(
+	context: CanvasRenderingContext2D,
+	infoBox: InfoBoxLayout,
+	accent: string,
+	portrait: ImageBitmap | null
+) {
+	const area = infoBox.portrait;
+	if (portrait === null) {
+		fillRoundedRectangle(context, area, infoBox.portraitRadius, accent);
+		drawTextBlock(context, infoBox.portraitInitials);
+		return;
+	}
+	const crop = centeredSquareCrop(portrait.width, portrait.height);
+	context.save();
+	context.beginPath();
+	context.roundRect(area.x, area.y, area.width, area.height, infoBox.portraitRadius);
+	context.clip();
+	context.drawImage(
+		portrait,
+		crop.x,
+		crop.y,
+		crop.size,
+		crop.size,
+		area.x,
+		area.y,
+		area.width,
+		area.height
+	);
+	context.restore();
+}
+
+function centeredSquareCrop(width: number, height: number) {
+	const size = Math.min(width, height);
+	return { x: (width - size) / 2, y: (height - size) / 2, size };
+}
+
+function drawInfoIcon(context: CanvasRenderingContext2D, icon: Rectangle) {
+	const unit = icon.width / 24;
+	const centerX = icon.x + 12 * unit;
+	context.save();
+	context.strokeStyle = tagIconColor;
+	context.lineWidth = 2 * unit;
+	context.lineCap = 'round';
+	context.beginPath();
+	context.arc(centerX, icon.y + 12 * unit, 9 * unit, 0, Math.PI * 2);
+	context.moveTo(centerX, icon.y + 11 * unit);
+	context.lineTo(centerX, icon.y + 16 * unit);
+	context.moveTo(centerX, icon.y + 8 * unit);
+	context.lineTo(centerX, icon.y + 8.5 * unit);
+	context.stroke();
+	context.restore();
+}
+
+function drawWatermark(context: CanvasRenderingContext2D, watermark: MissionLayout['watermark']) {
+	fillRoundedRectangle(context, watermark.box, watermark.radius, watermarkColor);
+	drawTextBlock(context, watermark.text);
+}
+
+function drawTextBlock(context: CanvasRenderingContext2D, block: TextBlock) {
+	context.font = block.style.font;
+	context.letterSpacing = `${block.style.letterSpacing}px`;
+	context.fillStyle = block.style.color;
+	context.textAlign = block.align;
+	context.textBaseline = block.baseline;
+	for (const line of block.lines) {
+		context.fillText(line.text, line.x, line.y);
+	}
+}
+
+function fillRoundedRectangle(
+	context: CanvasRenderingContext2D,
+	rectangle: Rectangle,
+	radius: number,
+	color: string
+) {
+	context.fillStyle = color;
+	context.beginPath();
+	context.roundRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height, radius);
+	context.fill();
+}
+
+function fillCircle(
+	context: CanvasRenderingContext2D,
+	x: number,
+	y: number,
+	radius: number,
+	color: string
+) {
+	context.fillStyle = color;
+	context.beginPath();
+	context.arc(x, y, radius, 0, Math.PI * 2);
+	context.fill();
+}
+
+function applyShadow(context: CanvasRenderingContext2D, shadow: Shadow, scale: number) {
+	context.shadowColor = shadow.color;
+	context.shadowBlur = shadow.blur * scale;
+	context.shadowOffsetY = shadow.offsetY * scale;
+}
