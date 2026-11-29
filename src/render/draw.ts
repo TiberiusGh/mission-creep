@@ -13,7 +13,7 @@ interface Shadow {
 
 const panelColor = 'rgba(20, 23, 33, 0.95)';
 const badgeColor = 'rgba(20, 23, 33, 0.9)';
-const watermarkColor = 'rgba(20, 23, 33, 0.85)';
+const watermarkColor = 'rgba(20, 23, 33, 0.3)';
 const tagIconColor = '#DCE0EA';
 const pinShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 6, offsetY: 2 };
 const pinLabelShadow: Shadow = { color: 'rgba(0, 0, 0, 0.8)', blur: 3, offsetY: 1 };

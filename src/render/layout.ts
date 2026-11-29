@@ -339,7 +339,7 @@ function briefingRow(
 }
 
 function watermarkLayout(frame: FormatFrame, measure: MeasureText): MissionLayout['watermark'] {
-	const style = { font: inter(500, 11), letterSpacing: 0, color: '#FFFFFF' };
+	const style = { font: inter(500, 11), letterSpacing: 0, color: 'rgba(255, 255, 255, 0.8)' };
 	const margin = 12;
 	const paddingX = 9;
 	const height = 23;
