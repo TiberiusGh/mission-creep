@@ -240,15 +240,16 @@ button:focus-visible,
 }
 
 .icon-choices {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	display: flex;
+	flex-wrap: wrap;
 	gap: 8px;
 }
 
 .icon-choice {
 	display: grid;
 	place-items: center;
-	min-height: 44px;
+	width: 44px;
+	height: 44px;
 	background: transparent;
 	border: 1px solid var(--field-border);
 	border-radius: 8px;
