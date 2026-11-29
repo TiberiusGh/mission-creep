@@ -129,7 +129,7 @@ interface Mission {
 
 ## Look and feel
 
-Inspired by open-world game map UIs, but with our own map art, icons and colours.
+The target is the look of GTA VI's map and mission screens, the thing people already edit screenshots of. An image made here should read as a GTA VI mission at a glance, but everything in it is our own work: original map art, icons and colours, and open-licensed fonts. Take the feel, never the assets. See [ADR 0007](docs/adr/0007-gta-vi-style-built-from-original-work.md).
 
 - **Fonts** (both under the SIL Open Font License; self-host them):
   - Barlow Condensed 600/700 for titles, pin initials and pin labels
@@ -145,7 +145,7 @@ Inspired by open-world game map UIs, but with our own map art, icons and colours
 ### Don't
 
 - No Rockstar or GTA assets: no screenshots, map images, logos, icons or their fonts.
-- No "GTA", "Grand Theft Auto", "Rockstar", "Vice City" or "Leonida" in the name, logo, domain or product UI.
+- No "GTA", "Grand Theft Auto", "Rockstar", "Vice City" or "Leonida" in the name, logo, domain or product UI, the site's title or metadata, or the repo's name, description or topics. Naming GTA VI as the inspiration in internal docs like this one is fine.
 
 ---
 

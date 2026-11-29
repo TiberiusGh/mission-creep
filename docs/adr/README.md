@@ -10,6 +10,7 @@ Each file here records one decision that shapes the project: what we chose, what
 | [0004](0004-one-canvas-renderer-for-preview-and-export.md) | One canvas renderer for the preview and the export | 2026-11-29 |
 | [0005](0005-no-licence.md) | No licence (all rights reserved) | 2026-11-29 |
 | [0006](0006-feature-branches-and-merge-commits.md) | Feature branches, pull requests and merge commits | 2026-11-29 |
+| [0007](0007-gta-vi-style-built-from-original-work.md) | GTA VI's mission style, built from original work | 2026-11-29 |
 
 ## Adding a record
 
