@@ -80,7 +80,7 @@ const pinRadius = 14;
 const pinRingRadius = pinRadius + 5;
 const cardGapFromPin = 12;
 const cardEdgeMargin = 12;
-const maxCardWidth = 356;
+const maxCardWidth = 300;
 const watermarkClearance = 12 + 23 + 8;
 
 const mapSourceSize = 800;
@@ -89,16 +89,16 @@ const mapPlaceNames = [
 	{ text: 'THE MARINA', x: 455, y: 560 }
 ];
 
-const infoBoxPadding = { top: 12, side: 14, bottom: 14 };
-const infoBoxRowGap = 8;
-const portraitSize = 44;
-const portraitGap = 10;
-const tagIconSize = 15;
-const tagIconGap = 7;
+const infoBoxPadding = { top: 10, side: 12, bottom: 12 };
+const infoBoxRowGap = 7;
+const portraitSize = 38;
+const portraitGap = 9;
+const tagIconSize = 13;
+const tagIconGap = 6;
 
-const titleLineHeight = 25;
-const tagLineHeight = 16;
-const briefingLineHeight = 13 * 1.45;
+const titleLineHeight = 22;
+const tagLineHeight = 14;
+const briefingLineHeight = 11.5 * 1.45;
 const maxTitleLines = 2;
 const maxTagLines = 2;
 const maxBriefingLines = 6;
@@ -237,7 +237,7 @@ function headRow(
 	top: number,
 	measure: MeasureText
 ) {
-	const titleStyle = { font: barlowCondensed(700, 25), letterSpacing: 0.4, color: '#FFFFFF' };
+	const titleStyle = { font: barlowCondensed(700, 22), letterSpacing: 0.4, color: '#FFFFFF' };
 	const titleX = contentX + portraitSize + portraitGap;
 	const titleTexts = wrapText(
 		mission.title.toUpperCase(),
@@ -254,7 +254,7 @@ function headRow(
 		height: portraitSize
 	};
 	const portraitInitialsStyle = {
-		font: barlowCondensed(700, 20),
+		font: barlowCondensed(700, 17),
 		letterSpacing: 0,
 		color: textColorOnAccent(mission.accent)
 	};
@@ -284,7 +284,7 @@ function tagLineRow(
 	measure: MeasureText
 ) {
 	if (tagLine.trim() === '') return null;
-	const style = { font: inter(500, 13), letterSpacing: 0, color: '#DCE0EA' };
+	const style = { font: inter(500, 11.5), letterSpacing: 0, color: '#DCE0EA' };
 	const textX = contentX + tagIconSize + tagIconGap;
 	const texts = wrapText(
 		tagLine,
@@ -317,7 +317,7 @@ function briefingRow(
 	top: number,
 	measure: MeasureText
 ) {
-	const style = { font: inter(400, 13), letterSpacing: 0, color: '#E6E9F0' };
+	const style = { font: inter(400, 11.5), letterSpacing: 0, color: '#E6E9F0' };
 	const texts = wrapText(briefing, contentWidth, (text) => measure(text, style), maxBriefingLines);
 	return {
 		bottom: top + texts.length * briefingLineHeight,
