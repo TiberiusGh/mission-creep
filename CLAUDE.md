@@ -18,3 +18,4 @@ Read `README.md` first. It is the spec.
 - Self-host Barlow Condensed and Inter (SIL Open Font License).
 - No Rockstar or GTA assets, fonts, logos or names in the product.
 - Ask before adding a dependency that isn't listed under tech stack in the README.
+- Every change goes on a feature branch and reaches `main` through a pull request. Never commit or push to `main` directly: a push to `main` deploys to production.
