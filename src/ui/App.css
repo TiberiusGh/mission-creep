@@ -184,6 +184,25 @@ button:focus-visible,
 	font-size: 13px;
 }
 
+.colour-swatches {
+	display: flex;
+	gap: 12px;
+}
+
+.colour-swatch {
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.colour-swatch[aria-pressed='true'] {
+	box-shadow:
+		0 0 0 3px var(--panel),
+		0 0 0 5px var(--text);
+}
+
 .format-button {
 	display: flex;
 	flex-direction: column;

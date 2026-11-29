@@ -1,8 +1,8 @@
-import { missionLimits, type Mission, type MissionFormat } from '../mission/mission';
+import { accentPresets, missionLimits, type Mission, type MissionFormat } from '../mission/mission';
 
 type EditableMission = Pick<
 	Mission,
-	'title' | 'tagLine' | 'briefing' | 'pinInitials' | 'pinLabel' | 'format'
+	'title' | 'tagLine' | 'briefing' | 'pinInitials' | 'pinLabel' | 'format' | 'accent'
 >;
 
 interface MissionFormProps {
@@ -106,6 +106,24 @@ export function MissionForm({
 					</span>
 				</div>
 			</div>
+
+			<fieldset className="field">
+				<legend className="field-label">Colour</legend>
+				<div className="colour-swatches">
+					{accentPresets.map((preset) => (
+						<button
+							key={preset.hex}
+							type="button"
+							className="colour-swatch"
+							aria-label={preset.name}
+							title={preset.name}
+							aria-pressed={preset.hex === mission.accent}
+							style={{ background: preset.hex }}
+							onClick={() => onChange({ accent: preset.hex })}
+						/>
+					))}
+				</div>
+			</fieldset>
 
 			<fieldset className="field">
 				<legend className="field-label">Format</legend>
