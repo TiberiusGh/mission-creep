@@ -188,6 +188,7 @@ src/
   lib/       slug.ts, contrast.ts, wrapText.ts
 public/fonts/
 design/      mockups (reference only)
+docs/adr/    decision records (see docs/adr/README.md)
 ```
 
 ---
