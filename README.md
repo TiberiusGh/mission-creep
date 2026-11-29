@@ -50,6 +50,7 @@ Only phase 1 is being built now.
 - [ ] **Live preview** that is pixel-identical to the export
 - [ ] **Formats:** Story 1080×1920, Post 1080×1080, Wide 1920×1080
 - [ ] **Map themes:** Day and Night (original illustrations)
+- [ ] **Real map:** a real place in our own GTA VI-like style, picked with Random place now and by address next; "© OpenStreetMap contributors" on every image that uses it
 - [ ] **Accent colour:** 3 presets, the game's mission colours
 - [ ] **Example missions:** one tap fills the form (see the list below)
 - [ ] **Download PNG.** File name is the title as a slug, e.g. `meet-tiberius.png`
@@ -67,7 +68,7 @@ Only phase 1 is being built now.
 
 ### Out of scope for phase 1
 
-Accounts, saving missions on a server, real maps, invite links, public galleries or feeds.
+Accounts, saving missions on a server, invite links, public galleries or feeds. (Real maps moved into phase 1: see [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).)
 
 ---
 
@@ -151,6 +152,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 - Vite + TypeScript (strict)
 - UI: React
 - Canvas 2D for rendering and export
+- MapLibre GL for real maps, loaded only when a real place is chosen; map data from OpenFreeMap (OpenStreetMap)
 - Vitest for unit tests (layout, text wrapping, slug, contrast)
 - Playwright smoke test later (the export produces a PNG of the right size)
 - ESLint + Prettier
@@ -161,7 +163,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 
 - Never use `innerHTML`, except when defining a `<template>`. Use `textContent`, `createElement` or the framework's rendering.
 - Keep layout and text logic pure and tested. Canvas and DOM side effects stay at the edges.
-- No runtime network calls except the app's own static assets (and analytics, if added).
+- No runtime network calls except the app's own static assets, map data for a real place (OpenFreeMap map pieces and label fonts), address search once it lands (OpenStreetMap Nominatim) and analytics, if added. See [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).
 
 ### Development
 

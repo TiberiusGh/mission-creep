@@ -11,6 +11,7 @@ Each file here records one decision that shapes the project: what we chose, what
 | [0005](0005-no-licence.md) | No licence (all rights reserved) | 2026-11-29 |
 | [0006](0006-feature-branches-and-merge-commits.md) | Feature branches, pull requests and merge commits | 2026-11-29 |
 | [0007](0007-gta-vi-style-built-from-original-work.md) | GTA VI's mission style, built from original work | 2026-11-29 |
+| [0008](0008-real-maps-in-phase-1-from-openstreetmap.md) | Real maps in phase 1, from OpenStreetMap | 2026-11-29 |
 
 ## Adding a record
 

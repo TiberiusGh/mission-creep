@@ -1,7 +1,7 @@
 # 0003. No backend in phase 1
 
 - **Date:** 2026-11-29
-- **Status:** Accepted
+- **Status:** Accepted. The network part is superseded by [0008](0008-real-maps-in-phase-1-from-openstreetmap.md): real maps load map data from OpenFreeMap.
 
 ## Context
 
