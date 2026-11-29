@@ -24,6 +24,13 @@ export const formatSizes: Record<MissionFormat, { width: number; height: number 
 	wide: { width: 1920, height: 1080 }
 };
 
+export const accentPresets = [
+	{ name: 'Pink', hex: '#F078A8' },
+	{ name: 'Lavender', hex: '#C6A2F0' },
+	{ name: 'Green', hex: '#B8E0B8' },
+	{ name: 'Yellow', hex: '#F6D278' }
+] as const;
+
 export const defaultMission: Mission = {
 	title: 'Meet Tiberius',
 	tagLine: 'Bring snacks',
@@ -32,5 +39,5 @@ export const defaultMission: Mission = {
 	pinInitials: 'T',
 	pinLabel: 'Sat 19:00',
 	format: 'story',
-	accent: '#DB2777'
+	accent: accentPresets[0].hex
 };

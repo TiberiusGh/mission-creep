@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import { accentPresets } from '../mission/mission';
 import { textColorOnAccent } from './contrast';
 
 describe('textColorOnAccent', () => {
-	it('uses white text on the default pink accent', () => {
-		expect(textColorOnAccent('#DB2777')).toBe('#FFFFFF');
-	});
+	it.each(accentPresets.map((preset) => [preset.name, preset.hex]))(
+		'uses dark text on the %s mission colour',
+		(_name, hex) => {
+			expect(textColorOnAccent(hex)).toBe('#14110F');
+		}
+	);
 
-	it('uses dark text on the orange accent', () => {
-		expect(textColorOnAccent('#EA580C')).toBe('#14110F');
-	});
-
-	it('uses white text on the violet accent', () => {
+	it('uses white text on a deep violet', () => {
 		expect(textColorOnAccent('#7C3AED')).toBe('#FFFFFF');
 	});
 
