@@ -32,12 +32,16 @@ export interface TextBlock {
 	lines: TextLine[];
 }
 
+export type Mark =
+	| { kind: 'initials'; text: TextBlock }
+	| { kind: 'icon'; name: IconName; area: Rectangle; color: string };
+
 export interface PinLayout {
 	x: number;
 	y: number;
 	radius: number;
 	ringRadius: number;
-	initials: TextBlock;
+	mark: Mark;
 	label: TextBlock;
 }
 
@@ -47,7 +51,7 @@ export interface InfoBoxLayout {
 	barHeight: number;
 	portrait: Rectangle;
 	portraitRadius: number;
-	portraitInitials: TextBlock;
+	portraitMark: Mark;
 	title: TextBlock;
 	tagLine: { icon: Rectangle; iconName: IconName; text: TextBlock } | null;
 	briefing: TextBlock;
@@ -220,6 +224,34 @@ function placedMapIcon(spot: { name: IconName; x: number; y: number; color: stri
 	};
 }
 
+function markAt(
+	mission: Mission,
+	centerX: number,
+	centerY: number,
+	initialsStyle: TextStyle,
+	iconSize: number
+): Mark {
+	if (mission.pinStyle === 'icon') {
+		return {
+			kind: 'icon',
+			name: mission.pinIcon,
+			area: {
+				x: centerX - iconSize / 2,
+				y: centerY - iconSize / 2,
+				width: iconSize,
+				height: iconSize
+			},
+			color: initialsStyle.color
+		};
+	}
+	return {
+		kind: 'initials',
+		text: textBlock(initialsStyle, 'center', [
+			{ text: mission.pinInitials, x: centerX, y: centerY }
+		])
+	};
+}
+
 function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
 	const labelTop = frame.pinY + pinRingRadius + 4;
 	const labelLineHeight = 16;
@@ -229,9 +261,7 @@ function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
 		y: frame.pinY,
 		radius: pinRadius,
 		ringRadius: pinRingRadius,
-		initials: textBlock(style, 'center', [
-			{ text: mission.pinInitials, x: frame.pinX, y: frame.pinY }
-		]),
+		mark: markAt(mission, frame.pinX, frame.pinY, style, 19),
 		label: textBlock(style, 'center', [
 			{ text: mission.pinLabel, x: frame.pinX, y: labelTop + labelLineHeight / 2 }
 		])
@@ -282,7 +312,7 @@ function infoBoxAt(
 		barHeight,
 		portrait: head.portrait,
 		portraitRadius: 2,
-		portraitInitials: head.portraitInitials,
+		portraitMark: head.portraitMark,
 		title: head.title,
 		tagLine:
 			tagLine === null
@@ -323,13 +353,13 @@ function headRow(
 	return {
 		bottom: top + height,
 		portrait,
-		portraitInitials: textBlock(portraitInitialsStyle, 'center', [
-			{
-				text: mission.pinInitials,
-				x: portrait.x + portraitSize / 2,
-				y: portrait.y + portraitSize / 2
-			}
-		]),
+		portraitMark: markAt(
+			mission,
+			portrait.x + portraitSize / 2,
+			portrait.y + portraitSize / 2,
+			portraitInitialsStyle,
+			28
+		),
 		title: textBlock(
 			titleStyle,
 			'left',

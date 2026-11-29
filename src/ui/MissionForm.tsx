@@ -3,13 +3,23 @@ import {
 	missionLimits,
 	type Mission,
 	type MissionFormat,
+	type PinIcon,
 	type TagIcon
 } from '../mission/mission';
 import { iconPaths, type IconName } from '../render/icons';
 
 type EditableMission = Pick<
 	Mission,
-	'title' | 'tagIcon' | 'tagLine' | 'briefing' | 'pinInitials' | 'pinLabel' | 'format' | 'accent'
+	| 'title'
+	| 'tagIcon'
+	| 'tagLine'
+	| 'briefing'
+	| 'pinStyle'
+	| 'pinInitials'
+	| 'pinIcon'
+	| 'pinLabel'
+	| 'format'
+	| 'accent'
 >;
 
 interface MissionFormProps {
@@ -27,6 +37,21 @@ const tagIconOptions: { name: TagIcon; label: string }[] = [
 	{ name: 'heart', label: 'Heart' },
 	{ name: 'cash', label: 'Cash' },
 	{ name: 'clock', label: 'Clock' }
+];
+
+const pinStyleOptions: { style: Mission['pinStyle']; label: string }[] = [
+	{ style: 'initials', label: 'Initials' },
+	{ style: 'icon', label: 'Icon' }
+];
+
+const pinIconOptions: { name: PinIcon; label: string }[] = [
+	{ name: 'question', label: 'Question mark' },
+	{ name: 'bolt', label: 'Bolt' },
+	{ name: 'heart', label: 'Heart' },
+	{ name: 'cart', label: 'Cart' },
+	{ name: 'wrench', label: 'Wrench' },
+	{ name: 'coffee', label: 'Coffee' },
+	{ name: 'star', label: 'Star' }
 ];
 
 const formatOptions: { format: MissionFormat; label: string; ratio: string }[] = [
@@ -89,22 +114,45 @@ export function MissionForm({
 				</div>
 			</div>
 
-			<div className="two-columns">
+			<fieldset className="field">
+				<legend className="field-label">Pin</legend>
+				<div className="two-columns">
+					{pinStyleOptions.map((option) => (
+						<button
+							key={option.style}
+							type="button"
+							className="format-button"
+							aria-pressed={option.style === mission.pinStyle}
+							onClick={() => onChange({ pinStyle: option.style })}
+						>
+							{option.label}
+						</button>
+					))}
+				</div>
+			</fieldset>
+			{mission.pinStyle === 'initials' ? (
 				<TextField
 					id="mission-pin-initials"
-					label="Pin initials"
+					label="Pin initials (one or two characters)"
 					value={mission.pinInitials}
 					maxLength={missionLimits.pinInitials}
 					onChange={(pinInitials) => onChange({ pinInitials: pinInitials.toUpperCase() })}
 				/>
-				<TextField
-					id="mission-pin-label"
-					label="Under the pin"
-					value={mission.pinLabel}
-					maxLength={missionLimits.pinLabel}
-					onChange={(pinLabel) => onChange({ pinLabel })}
+			) : (
+				<IconChoices
+					legend="Pin icon"
+					options={pinIconOptions}
+					selected={mission.pinIcon}
+					onSelect={(pinIcon) => onChange({ pinIcon })}
 				/>
-			</div>
+			)}
+			<TextField
+				id="mission-pin-label"
+				label="Under the pin"
+				value={mission.pinLabel}
+				maxLength={missionLimits.pinLabel}
+				onChange={(pinLabel) => onChange({ pinLabel })}
+			/>
 
 			<div className="field">
 				<span className="field-label">Portrait</span>
@@ -121,9 +169,7 @@ export function MissionForm({
 							}}
 						/>
 					</label>
-					<span className="note">
-						{hasPortrait ? 'Photo added' : 'No photo: initials are used'}
-					</span>
+					<span className="note">{portraitNote(hasPortrait, mission.pinStyle)}</span>
 				</div>
 			</div>
 
@@ -272,4 +318,10 @@ function IconGlyph({ name }: { name: IconName }) {
 			<path d={iconPaths[name]} />
 		</svg>
 	);
+}
+
+function portraitNote(hasPortrait: boolean, pinStyle: Mission['pinStyle']): string {
+	if (hasPortrait) return 'Photo added';
+	if (pinStyle === 'icon') return 'No photo: the pin icon is used';
+	return 'No photo: the initials are used';
 }

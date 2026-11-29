@@ -44,7 +44,7 @@ Only phase 1 is being built now.
   - title (max 28 characters, rendered uppercase)
   - tag line (max 40, optional) with an icon: heart, info, cash, clock
   - briefing (max 160, with a character counter)
-  - pin: initials (max 2) **or** an icon: bolt, heart, cart, wrench, coffee, star
+  - pin: initials (max 2) **or** an icon: question mark, bolt, heart, cart, wrench, coffee, star. Without a photo, the card's portrait square shows the same initials or icon
   - label under the pin (max 18, free text, e.g. `0.63 mi` or `Sat 19:00`)
   - portrait photo (optional; falls back to the initials or the icon on an accent square)
 - [ ] **Live preview** that is pixel-identical to the export
@@ -91,19 +91,17 @@ These ship as one-tap examples.
 ## Mission model
 
 ```ts
-type PinIcon = 'bolt' | 'heart' | 'cart' | 'wrench' | 'coffee' | 'star';
-type TagIcon = 'heart' | 'info' | 'cash' | 'clock';
-
-type PinStyle =
-  | { kind: 'initials'; text: string } // max 2 chars
-  | { kind: 'icon'; icon: PinIcon };
+type PinIcon = 'question' | 'bolt' | 'heart' | 'cart' | 'wrench' | 'coffee' | 'star';
+type TagIcon = 'info' | 'heart' | 'cash' | 'clock';
 
 interface Mission {
   title: string;       // max 28, rendered uppercase
   tagIcon: TagIcon;
   tagLine: string;     // max 40, may be empty
   briefing: string;    // max 160
-  pin: PinStyle;
+  pinStyle: 'initials' | 'icon';
+  pinInitials: string; // max 2, kept while the icon is shown, so switching back keeps it
+  pinIcon: PinIcon;
   pinLabel: string;    // max 18
   portrait?: Blob;     // optional, in memory only
   format: 'story' | 'post' | 'wide';

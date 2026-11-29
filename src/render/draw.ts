@@ -2,6 +2,7 @@ import { badgeShieldPath, iconGridSize, iconPaths, type IconName } from './icons
 import type {
 	InfoBoxLayout,
 	MapIcon,
+	Mark,
 	MissionLayout,
 	PinLayout,
 	Rectangle,
@@ -77,6 +78,14 @@ function drawMapIcon(context: CanvasRenderingContext2D, icon: MapIcon, scale: nu
 	drawIcon(context, icon.name, icon.glyph, icon.glyphColor);
 }
 
+function drawMark(context: CanvasRenderingContext2D, mark: Mark) {
+	if (mark.kind === 'initials') {
+		drawTextBlock(context, mark.text);
+		return;
+	}
+	drawIcon(context, mark.name, mark.area, mark.color);
+}
+
 function drawIcon(
 	context: CanvasRenderingContext2D,
 	name: IconName,
@@ -113,7 +122,7 @@ function drawPin(context: CanvasRenderingContext2D, pin: PinLayout, accent: stri
 		pinAccentRingWidth
 	);
 	drawBrokenRing(context, pin.x, pin.y, pin.ringRadius);
-	drawTextBlock(context, pin.initials);
+	drawMark(context, pin.mark);
 	drawTextBlockWithOutline(context, pin.label, pinLabelOutline);
 }
 
@@ -183,7 +192,7 @@ function drawPortrait(
 	const area = infoBox.portrait;
 	if (portrait === null) {
 		fillRoundedRectangle(context, area, infoBox.portraitRadius, accent);
-		drawTextBlock(context, infoBox.portraitInitials);
+		drawMark(context, infoBox.portraitMark);
 		return;
 	}
 	const crop = centeredSquareCrop(portrait.width, portrait.height);

@@ -1,12 +1,15 @@
 export type MissionFormat = 'story' | 'post' | 'wide';
 export type TagIcon = 'info' | 'heart' | 'cash' | 'clock';
+export type PinIcon = 'question' | 'bolt' | 'heart' | 'cart' | 'wrench' | 'coffee' | 'star';
 
 export interface Mission {
 	title: string;
 	tagIcon: TagIcon;
 	tagLine: string;
 	briefing: string;
+	pinStyle: 'initials' | 'icon';
 	pinInitials: string;
+	pinIcon: PinIcon;
 	pinLabel: string;
 	format: MissionFormat;
 	accent: string;
@@ -39,7 +42,9 @@ export const defaultMission: Mission = {
 	tagLine: 'Bring snacks',
 	briefing:
 		'Having secured a grill and two bags of charcoal, meet Tiberius in the backyard before the burgers burn.',
+	pinStyle: 'initials',
 	pinInitials: 'T',
+	pinIcon: 'question',
 	pinLabel: 'Sat 19:00',
 	format: 'story',
 	accent: accentPresets[0].hex

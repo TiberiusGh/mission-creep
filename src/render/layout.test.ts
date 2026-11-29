@@ -63,6 +63,19 @@ describe('layoutMission', () => {
 		expect(layout.infoBox.tagLine?.iconName).toBe('clock');
 	});
 
+	it('shows the chosen icon on the pin and on the portrait square', () => {
+		const layout = layoutMission(
+			missionIn('story', { pinStyle: 'icon', pinIcon: 'question' }),
+			halfEmPerCharacter
+		);
+		expect(layout.pin.mark).toMatchObject({ kind: 'icon', name: 'question', color: '#FFFFFF' });
+		expect(layout.infoBox.portraitMark).toMatchObject({
+			kind: 'icon',
+			name: 'question',
+			color: '#14110F'
+		});
+	});
+
 	it('leaves out the tag line row when the tag line is blank', () => {
 		const layout = layoutMission(missionIn('story', { tagLine: '   ' }), halfEmPerCharacter);
 		expect(layout.infoBox.tagLine).toBeNull();
@@ -70,7 +83,8 @@ describe('layoutMission', () => {
 
 	it('uses dark text on the default pink accent for the portrait initials', () => {
 		const layout = layoutMission(missionIn('story'), halfEmPerCharacter);
-		expect(layout.infoBox.portraitInitials.style.color).toBe('#14110F');
+		const { portraitMark } = layout.infoBox;
+		expect(portraitMark.kind === 'initials' && portraitMark.text.style.color).toBe('#14110F');
 	});
 
 	it.each(formats)('keeps the longest %s mission inside the image', (format) => {
