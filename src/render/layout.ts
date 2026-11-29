@@ -68,16 +68,20 @@ interface FormatFrame {
 	height: number;
 	pinX: number;
 	pinY: number;
-	boxX: number;
-	boxY: number;
-	boxWidth: number;
 }
 
 const formatFrames: Record<MissionFormat, FormatFrame> = {
-	story: { width: 360, height: 640, pinX: 150, pinY: 250, boxX: 20, boxY: 330, boxWidth: 320 },
-	post: { width: 560, height: 560, pinX: 180, pinY: 210, boxX: 236, boxY: 150, boxWidth: 300 },
-	wide: { width: 640, height: 360, pinX: 190, pinY: 175, boxX: 256, boxY: 64, boxWidth: 356 }
+	story: { width: 360, height: 640, pinX: 44, pinY: 300 },
+	post: { width: 560, height: 560, pinX: 150, pinY: 270 },
+	wide: { width: 640, height: 360, pinX: 200, pinY: 170 }
 };
+
+const pinRadius = 14;
+const pinRingRadius = pinRadius + 5;
+const cardGapFromPin = 12;
+const cardEdgeMargin = 12;
+const maxCardWidth = 300;
+const watermarkClearance = 12 + 23 + 8;
 
 const mapSourceSize = 800;
 const mapPlaceNames = [
@@ -85,16 +89,16 @@ const mapPlaceNames = [
 	{ text: 'THE MARINA', x: 455, y: 560 }
 ];
 
-const infoBoxPadding = { top: 12, side: 14, bottom: 14 };
-const infoBoxRowGap = 8;
-const portraitSize = 44;
-const portraitGap = 10;
-const tagIconSize = 15;
-const tagIconGap = 7;
+const infoBoxPadding = { top: 10, side: 12, bottom: 12 };
+const infoBoxRowGap = 7;
+const portraitSize = 38;
+const portraitGap = 9;
+const tagIconSize = 13;
+const tagIconGap = 6;
 
-const titleLineHeight = 25;
-const tagLineHeight = 16;
-const briefingLineHeight = 13 * 1.45;
+const titleLineHeight = 22;
+const tagLineHeight = 14;
+const briefingLineHeight = 11.5 * 1.45;
 const maxTitleLines = 2;
 const maxTagLines = 2;
 const maxBriefingLines = 6;
@@ -159,16 +163,14 @@ function mapLabels(map: Rectangle): TextBlock {
 }
 
 function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
-	const radius = 14;
-	const ringRadius = radius + 5;
-	const labelTop = frame.pinY + ringRadius + 4;
+	const labelTop = frame.pinY + pinRingRadius + 4;
 	const labelLineHeight = 16;
 	const style = { font: barlowCondensed(700, 14), letterSpacing: 0.3, color: '#FFFFFF' };
 	return {
 		x: frame.pinX,
 		y: frame.pinY,
-		radius,
-		ringRadius,
+		radius: pinRadius,
+		ringRadius: pinRingRadius,
 		initials: textBlock(style, 'center', [
 			{ text: mission.pinInitials, x: frame.pinX, y: frame.pinY }
 		]),
@@ -179,10 +181,29 @@ function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
 }
 
 function infoBoxLayout(mission: Mission, frame: FormatFrame, measure: MeasureText): InfoBoxLayout {
+	const boxX = frame.pinX + pinRingRadius + cardGapFromPin;
+	const boxWidth = Math.min(maxCardWidth, frame.width - cardEdgeMargin - boxX);
+	const height = infoBoxAt(mission, boxX, boxWidth, 0, measure).box.height;
+	return infoBoxAt(mission, boxX, boxWidth, topCentredOnPin(frame, height), measure);
+}
+
+function topCentredOnPin(frame: FormatFrame, cardHeight: number): number {
+	const centred = frame.pinY - cardHeight / 2;
+	const lowestTop = frame.height - watermarkClearance - cardHeight;
+	return Math.min(Math.max(centred, cardEdgeMargin), lowestTop);
+}
+
+function infoBoxAt(
+	mission: Mission,
+	boxX: number,
+	boxWidth: number,
+	boxTop: number,
+	measure: MeasureText
+): InfoBoxLayout {
 	const barHeight = 3;
-	const contentX = frame.boxX + infoBoxPadding.side;
-	const contentWidth = frame.boxWidth - infoBoxPadding.side * 2;
-	const headTop = frame.boxY + barHeight + infoBoxPadding.top;
+	const contentX = boxX + infoBoxPadding.side;
+	const contentWidth = boxWidth - infoBoxPadding.side * 2;
+	const headTop = boxTop + barHeight + infoBoxPadding.top;
 
 	const head = headRow(mission, contentX, contentWidth, headTop, measure);
 	const tagLine = tagLineRow(
@@ -197,7 +218,7 @@ function infoBoxLayout(mission: Mission, frame: FormatFrame, measure: MeasureTex
 	const boxBottom = briefing.bottom + infoBoxPadding.bottom;
 
 	return {
-		box: { x: frame.boxX, y: frame.boxY, width: frame.boxWidth, height: boxBottom - frame.boxY },
+		box: { x: boxX, y: boxTop, width: boxWidth, height: boxBottom - boxTop },
 		radius: 2,
 		barHeight,
 		portrait: head.portrait,
@@ -216,7 +237,7 @@ function headRow(
 	top: number,
 	measure: MeasureText
 ) {
-	const titleStyle = { font: barlowCondensed(700, 25), letterSpacing: 0.4, color: '#FFFFFF' };
+	const titleStyle = { font: barlowCondensed(700, 22), letterSpacing: 0.4, color: '#FFFFFF' };
 	const titleX = contentX + portraitSize + portraitGap;
 	const titleTexts = wrapText(
 		mission.title.toUpperCase(),
@@ -233,7 +254,7 @@ function headRow(
 		height: portraitSize
 	};
 	const portraitInitialsStyle = {
-		font: barlowCondensed(700, 20),
+		font: barlowCondensed(700, 17),
 		letterSpacing: 0,
 		color: textColorOnAccent(mission.accent)
 	};
@@ -263,7 +284,7 @@ function tagLineRow(
 	measure: MeasureText
 ) {
 	if (tagLine.trim() === '') return null;
-	const style = { font: inter(500, 13), letterSpacing: 0, color: '#DCE0EA' };
+	const style = { font: inter(500, 11.5), letterSpacing: 0, color: '#DCE0EA' };
 	const textX = contentX + tagIconSize + tagIconGap;
 	const texts = wrapText(
 		tagLine,
@@ -296,7 +317,7 @@ function briefingRow(
 	top: number,
 	measure: MeasureText
 ) {
-	const style = { font: inter(400, 13), letterSpacing: 0, color: '#E6E9F0' };
+	const style = { font: inter(400, 11.5), letterSpacing: 0, color: '#E6E9F0' };
 	const texts = wrapText(briefing, contentWidth, (text) => measure(text, style), maxBriefingLines);
 	return {
 		bottom: top + texts.length * briefingLineHeight,

@@ -134,7 +134,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
   - Barlow Condensed 600/700 for titles, pin initials and pin labels
   - Inter 400–600 for body text and UI
 - **Accent presets**, like the game's mission types: pink `#F078A8` (default, story missions), lavender `#C6A2F0`, green `#B8E0B8`, yellow `#F6D278`. Measured from screenshots of the game's map screen; Rockstar publishes no official values. Picked with a row of colour buttons in the form. Pick the text colour on the accent by luminance: dark `#14110F` if relative luminance > 0.18, otherwise white. The logic is in the design file.
-- **Info box:** see-through slate panel `rgba(26,29,38,0.8)` so the map shows faintly behind it, like the game's card, 3 px accent bar running straight across the top, 2 px radius (nearly square, like the game's card), 44 px square portrait, uppercase title.
+- **Info box:** sits right of the pin, vertically centred on it (sliding just enough to stay inside the image and clear of the watermark); see-through slate panel `rgba(26,29,38,0.8)` so the map shows faintly behind it, like the game's card, 3 px accent bar running straight across the top, 2 px radius (nearly square, like the game's card), 38 px square portrait, uppercase title.
 - **Pin:** like the game's pin: a small dark disc (28 px) with a 2.5 px accent ring and white initials, a thin broken white ring around it, and the label below as typed, white with a dark outline.
 - **Day map:** land `#E6E9EC`, blocks `#D5DAE0`, parks `#B3D9A6`, water `#6CC3D1`, roads white, highway `#F2E2A4`, labels `#5B6475`.
 - **Night map:** a dark navy and purple variant of the same scene. Design it to match the day map's structure.
