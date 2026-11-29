@@ -1,5 +1,6 @@
 :root {
 	--accent: #ea580c;
+	--on-accent: #14110f;
 	--background: #0e1016;
 	--panel: #171a23;
 	--border: #232838;
@@ -17,10 +18,13 @@
 
 body {
 	margin: 0;
-	min-height: 100vh;
 	background: var(--background);
 	color: var(--text);
 	font-family: var(--body-font);
+}
+
+.app {
+	min-height: 100vh;
 }
 
 .top-bar {
@@ -45,28 +49,237 @@ body {
 	letter-spacing: 0.5px;
 }
 
-.placeholder {
+.workspace {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 32px;
 	padding: 32px;
 }
 
-.placeholder h1 {
+.mission-form {
+	flex: 1 1 340px;
+	max-width: 420px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: 24px;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+}
+
+.form-heading {
 	margin: 0;
 	font-family: var(--display-font);
 	font-weight: 700;
 	font-size: 30px;
 	letter-spacing: 0.5px;
+}
+
+.form-subheading {
+	margin: 4px 0 0;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.field-label {
+	padding: 0;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.6px;
 	text-transform: uppercase;
 }
 
-.placeholder p {
-	margin: 8px 0 0;
+fieldset.field > .field-label {
+	margin-bottom: 6px;
+}
+
+.text-input,
+.text-area {
+	min-width: 0;
+	padding: 11px 12px;
+	background: var(--background);
+	border: 1px solid var(--field-border);
+	border-radius: 8px;
+	color: var(--text);
+}
+
+.text-input {
+	min-height: 44px;
+	font: 500 15px var(--body-font);
+}
+
+.text-area {
+	font: 400 14px/1.45 var(--body-font);
+	resize: vertical;
+}
+
+.text-input:focus,
+.text-area:focus,
+button:focus-visible,
+.file-button:focus-within {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.character-count {
+	align-self: flex-end;
 	color: var(--muted);
-	font-size: 15px;
+	font-size: 12px;
+}
+
+.two-columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.three-columns {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.photo-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.file-button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1px solid var(--field-border);
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+}
+
+.note {
+	margin: 0;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.format-button {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1px;
+	min-height: 48px;
+	background: transparent;
+	border: 1px solid var(--field-border);
+	border-radius: 8px;
+	color: var(--text);
+	font: 600 14px var(--body-font);
+	cursor: pointer;
+}
+
+.format-button small {
+	font-size: 11px;
+	font-weight: 500;
+	opacity: 0.85;
+}
+
+.format-button[aria-pressed='true'] {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--on-accent);
+}
+
+.primary-button {
+	min-height: 50px;
+	background: var(--accent);
+	border: 0;
+	border-radius: 10px;
+	color: var(--on-accent);
+	font: 700 16px var(--body-font);
+	cursor: pointer;
+}
+
+.preview-pane {
+	flex: 999 1 560px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+
+.preview-frame {
+	position: relative;
+	max-width: 100%;
+}
+
+.preview-canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.pulse-ring {
+	position: absolute;
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	border: 2px solid rgba(255, 255, 255, 0.9);
+	border-radius: 50%;
+	pointer-events: none;
+	animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+	from {
+		transform: scale(0.8);
+		opacity: 1;
+	}
+	to {
+		transform: scale(1.4);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pulse-ring {
+		animation: none;
+	}
+}
+
+.site-footer {
+	padding: 0 32px 32px;
+	color: var(--muted);
+	font-size: 12px;
 }
 
 @media (max-width: 600px) {
 	.top-bar,
-	.placeholder {
+	.workspace,
+	.site-footer {
 		padding-left: 16px;
 		padding-right: 16px;
 	}
