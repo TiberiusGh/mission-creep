@@ -1,25 +1,164 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
 	<defs>
-		<pattern id="blocks" width="26" height="26" patternUnits="userSpaceOnUse">
-			<rect x="3" y="3" width="20" height="20" rx="2" fill="#D5DAE0"/>
+		<radialGradient id="deep-water" cx="0.8" cy="0.85" r="0.6">
+			<stop offset="0" stop-color="#2F7FAA"/>
+			<stop offset="1" stop-color="#3E8FB8"/>
+		</radialGradient>
+		<pattern id="buildings" width="20" height="18" patternUnits="userSpaceOnUse">
+			<rect x="3.5" y="4" width="13" height="10" rx="1" fill="#A7B0B5"/>
+			<rect x="2" y="2" width="13" height="10" rx="1" fill="#F5F6F6"/>
 		</pattern>
+		<pattern id="houses" width="14" height="13" patternUnits="userSpaceOnUse">
+			<rect x="2.5" y="3" width="8" height="7" rx="1" fill="#9FA9A3"/>
+			<rect x="1.5" y="1.5" width="8" height="7" rx="1" fill="#EEF0EC"/>
+		</pattern>
+		<path id="saltmarsh" d="M0 120 C80 105 160 132 240 116 C320 100 380 126 430 150 C470 176 466 232 482 282 C497 332 470 382 500 432 C526 476 506 530 470 560 C430 592 442 652 402 692 C362 732 300 762 240 800 L0 800 Z"/>
+		<path id="old-town" d="M430 0 L800 0 L800 332 C760 344 720 322 680 334 C640 346 602 314 562 302 C522 290 502 252 482 222 C462 192 446 150 432 120 C422 80 426 40 430 0 Z"/>
+		<path id="gull-key" d="M512 640 C560 612 642 618 684 648 C716 672 700 712 646 720 C594 728 540 712 514 690 C494 672 494 652 512 640 Z"/>
+		<clipPath id="old-town-clip"><use href="#old-town"/></clipPath>
+		<clipPath id="gull-key-clip"><use href="#gull-key"/></clipPath>
 	</defs>
-	<rect width="800" height="800" fill="#E6E9EC"/>
-	<rect width="800" height="800" fill="url(#blocks)"/>
-	<rect x="40" y="60" width="170" height="120" rx="16" fill="#B3D9A6"/>
-	<rect x="60" y="520" width="150" height="110" rx="14" fill="#B3D9A6"/>
-	<rect x="320" y="90" width="120" height="90" rx="12" fill="#B3D9A6"/>
-	<path d="M0 430 C120 400 220 470 330 440 S520 380 620 410" stroke="#6CC3D1" stroke-width="34" fill="none"/>
-	<path d="M600 0 C570 120 640 220 600 330 C570 420 640 520 610 640 C590 720 620 780 610 800 L800 800 L800 0Z" fill="#6CC3D1"/>
-	<path d="M672 40 C700 180 690 320 705 460 C715 580 700 680 712 800 L744 800 C732 680 747 580 737 460 C724 320 734 180 704 40Z" fill="#E6E9EC"/>
-	<path d="M706 40 C736 180 726 320 739 460 C749 580 734 680 746 800" stroke="#EFDBA6" stroke-width="9" fill="none"/>
-	<g stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round">
-		<path d="M0 250 H600"/>
-		<path d="M0 610 H600"/>
-		<path d="M180 0 V800"/>
-		<path d="M430 0 V800"/>
-		<path d="M600 300 L700 290"/>
-		<path d="M600 610 L712 600"/>
+
+	<rect width="800" height="800" fill="url(#deep-water)"/>
+
+	<g fill="none" stroke="#5DC1DE" stroke-width="44" stroke-linejoin="round">
+		<use href="#saltmarsh"/>
+		<use href="#old-town"/>
+		<use href="#gull-key"/>
 	</g>
-	<path d="M0 760 C200 700 300 560 330 440 C360 300 470 160 560 0" stroke="#F2E2A4" stroke-width="12" fill="none"/>
+	<g fill="none" stroke="#E9DCB6" stroke-linejoin="round">
+		<use href="#old-town" stroke-width="12"/>
+		<use href="#gull-key" stroke-width="16"/>
+	</g>
+
+	<use href="#saltmarsh" fill="#5E9C74"/>
+	<g fill="#6DAA80">
+		<path d="M40 180 C90 160 150 175 170 210 C185 240 140 260 95 252 C55 245 20 210 40 180 Z"/>
+		<path d="M300 400 C340 385 395 400 400 440 C405 470 360 490 320 478 C285 468 270 418 300 400 Z"/>
+		<path d="M60 600 C110 585 165 600 170 640 C175 680 120 700 80 690 C40 680 25 620 60 600 Z"/>
+	</g>
+	<g fill="#538E68">
+		<path d="M250 170 C280 160 320 170 325 195 C330 220 290 232 262 222 C238 214 228 180 250 170 Z"/>
+		<path d="M330 560 C360 548 400 560 402 590 C404 615 368 626 340 616 C316 607 308 570 330 560 Z"/>
+	</g>
+
+	<g fill="none" stroke="#5DC1DE" stroke-linecap="round" stroke-linejoin="round">
+		<path stroke-width="18" d="M250 115 C220 170 160 200 150 260 C140 320 175 360 150 420 C125 480 170 530 200 580 C230 630 200 700 215 800"/>
+		<path stroke-width="11" d="M430 160 C410 220 445 270 420 330 C400 380 440 430 420 480 C405 520 440 556 478 560"/>
+		<path stroke-width="7" d="M150 260 C190 272 212 250 246 256"/>
+		<path stroke-width="7" d="M160 430 C200 442 230 472 280 470 C320 470 340 500 380 520"/>
+		<path stroke-width="6" d="M420 330 C392 350 372 380 332 394"/>
+		<path stroke-width="7" d="M200 580 C250 590 300 572 340 600 C370 620 390 650 410 690"/>
+		<path stroke-width="9" d="M92 330 C62 360 40 380 0 392"/>
+		<path stroke-width="6" d="M150 420 C110 432 80 470 40 482"/>
+		<path stroke-width="5" d="M246 256 C268 236 290 238 312 226"/>
+		<path stroke-width="5" d="M280 470 C290 500 270 530 286 556"/>
+		<path stroke-width="5" d="M40 482 C30 520 50 560 20 600"/>
+	</g>
+	<g fill="none" stroke="#5DC1DE" stroke-linecap="round" stroke-linejoin="round">
+		<g stroke-width="3.5">
+			<path d="M60 240 C90 260 110 300 92 330"/>
+			<path d="M120 560 C140 600 120 640 140 680 C155 710 140 740 160 770"/>
+			<path d="M30 680 C60 700 70 740 50 780"/>
+			<path d="M260 600 C280 640 270 680 300 720"/>
+			<path d="M350 470 C380 490 410 470 440 500"/>
+			<path d="M330 400 C300 420 280 440 290 470"/>
+			<path d="M380 250 C400 270 395 300 420 320"/>
+			<path d="M100 380 C130 400 120 430 150 420"/>
+			<path d="M450 240 C470 260 462 290 482 300"/>
+			<path d="M230 700 C260 720 270 760 300 770"/>
+			<path d="M400 600 C420 630 450 640 470 620"/>
+			<path d="M60 430 C80 460 70 500 92 520"/>
+		</g>
+		<g stroke-width="2.5">
+			<path d="M175 330 C200 335 215 320 235 330"/>
+			<path d="M315 520 C335 540 330 560 350 575"/>
+			<path d="M120 300 C140 290 150 270 170 275"/>
+			<path d="M420 560 C400 590 410 620 395 650"/>
+			<path d="M180 640 C200 660 230 655 240 680"/>
+			<path d="M70 760 C90 740 110 750 120 730"/>
+			<path d="M20 250 C40 270 30 300 50 320"/>
+			<path d="M360 680 C380 700 370 730 392 745"/>
+		</g>
+	</g>
+	<g fill="#5DC1DE">
+		<ellipse cx="312" cy="222" rx="22" ry="12"/>
+		<ellipse cx="92" cy="520" rx="30" ry="18"/>
+		<ellipse cx="330" cy="650" rx="25" ry="14"/>
+		<ellipse cx="108" cy="198" rx="18" ry="10"/>
+		<ellipse cx="384" cy="452" rx="14" ry="9"/>
+		<ellipse cx="60" cy="300" rx="16" ry="9"/>
+		<ellipse cx="200" cy="520" rx="12" ry="7"/>
+		<ellipse cx="420" cy="630" rx="10" ry="6"/>
+		<ellipse cx="140" cy="350" rx="9" ry="6"/>
+		<ellipse cx="270" cy="760" rx="14" ry="8"/>
+		<ellipse cx="40" cy="560" rx="11" ry="7"/>
+		<ellipse cx="360" cy="720" rx="12" ry="7"/>
+		<ellipse cx="455" cy="410" rx="8" ry="5"/>
+		<ellipse cx="220" cy="620" rx="8" ry="5"/>
+	</g>
+
+	<g fill="#5E9C74" stroke="#5DC1DE" stroke-width="10" paint-order="stroke">
+		<ellipse cx="505" cy="600" rx="18" ry="10"/>
+		<ellipse cx="470" cy="742" rx="22" ry="12"/>
+		<ellipse cx="530" cy="474" rx="14" ry="8"/>
+		<ellipse cx="432" cy="772" rx="16" ry="9"/>
+		<ellipse cx="548" cy="560" rx="9" ry="6"/>
+	</g>
+
+	<use href="#old-town" fill="#D7DBDD"/>
+	<g clip-path="url(#old-town-clip)">
+		<rect x="430" y="0" width="370" height="340" fill="url(#buildings)"/>
+		<g fill="#A7B0B5">
+			<rect x="549" y="143" width="44" height="32" rx="2"/>
+			<rect x="634" y="213" width="32" height="40" rx="2"/>
+			<rect x="714" y="143" width="46" height="28" rx="2"/>
+			<rect x="636" y="10" width="40" height="30" rx="2"/>
+		</g>
+		<g fill="#F7F8F8">
+			<rect x="546" y="140" width="44" height="32" rx="2"/>
+			<rect x="631" y="210" width="32" height="40" rx="2"/>
+			<rect x="711" y="140" width="46" height="28" rx="2"/>
+			<rect x="633" y="7" width="40" height="30" rx="2"/>
+		</g>
+		<rect x="686" y="196" width="76" height="54" rx="10" fill="#7DB38A"/>
+		<rect x="470" y="70" width="44" height="40" rx="8" fill="#7DB38A"/>
+		<g stroke="#9DA9AE" stroke-width="7" stroke-linecap="round">
+			<path d="M430 58 H800"/>
+			<path d="M430 128 H800"/>
+			<path d="M440 196 H800"/>
+			<path d="M470 264 H800"/>
+			<path d="M528 0 V320"/>
+			<path d="M612 0 V330"/>
+			<path d="M690 0 V340"/>
+			<path d="M768 0 V340"/>
+		</g>
+		<g stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round">
+			<path d="M430 58 H800"/>
+			<path d="M430 128 H800"/>
+			<path d="M440 196 H800"/>
+			<path d="M470 264 H800"/>
+			<path d="M528 0 V320"/>
+			<path d="M612 0 V330"/>
+			<path d="M690 0 V340"/>
+			<path d="M768 0 V340"/>
+		</g>
+	</g>
+	<g stroke="#EEF0EC" stroke-width="4" stroke-linecap="round">
+		<path d="M600 318 V350"/>
+		<path d="M626 322 V352"/>
+		<path d="M652 328 V356"/>
+	</g>
+
+	<use href="#gull-key" fill="#A9C49E"/>
+	<g clip-path="url(#gull-key-clip)">
+		<rect x="560" y="640" width="90" height="56" fill="url(#houses)"/>
+	</g>
+
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+		<path stroke="#9DA9AE" stroke-width="8" d="M380 160 C360 220 330 262 300 302 C270 342 250 380 200 412 C160 438 120 450 70 470"/>
+		<path stroke="#FFFFFF" stroke-width="4.5" d="M380 160 C360 220 330 262 300 302 C270 342 250 380 200 412 C160 438 120 450 70 470"/>
+		<path stroke="#7E8C93" stroke-width="13" d="M0 182 C120 172 250 152 380 160 C480 168 560 142 640 112 C700 90 760 82 800 80"/>
+		<path stroke="#FFFFFF" stroke-width="8" d="M0 182 C120 172 250 152 380 160 C480 168 560 142 640 112 C700 90 760 82 800 80"/>
+	</g>
 </svg>
