@@ -1,16 +1,25 @@
 import type { Place } from './places';
 
 export type MissionFormat = 'story' | 'post' | 'wide';
-export type MapTheme = 'day' | 'night';
-export type TagIcon = 'info' | 'heart' | 'cash' | 'clock';
-export type PinIcon = 'question' | 'bolt' | 'heart' | 'cart' | 'wrench' | 'coffee' | 'star';
+
+export const mapThemes = ['day', 'night'] as const;
+export type MapTheme = (typeof mapThemes)[number];
+
+export const tagIcons = ['info', 'heart', 'cash', 'clock'] as const;
+export type TagIcon = (typeof tagIcons)[number];
+
+export const pinStyles = ['initials', 'icon'] as const;
+export type PinStyle = (typeof pinStyles)[number];
+
+export const pinIcons = ['question', 'bolt', 'heart', 'cart', 'wrench', 'coffee', 'star'] as const;
+export type PinIcon = (typeof pinIcons)[number];
 
 export interface Mission {
 	title: string;
 	tagIcon: TagIcon;
 	tagLine: string;
 	briefing: string;
-	pinStyle: 'initials' | 'icon';
+	pinStyle: PinStyle;
 	pinInitials: string;
 	pinIcon: PinIcon;
 	pinLabel: string;
