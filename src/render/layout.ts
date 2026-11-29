@@ -223,11 +223,11 @@ export function layoutMission(
 }
 
 function barlowCondensed(weight: 600 | 700, size: number): string {
-	return `${weight} ${size}px "Barlow Condensed"`;
+	return `${weight} ${size}px "Barlow Condensed", sans-serif`;
 }
 
 function inter(weight: 400 | 500, size: number): string {
-	return `${weight} ${size}px Inter`;
+	return `${weight} ${size}px Inter, sans-serif`;
 }
 
 function textBlock(

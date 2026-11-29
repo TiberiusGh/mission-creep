@@ -24,6 +24,7 @@ type EditableMission = Pick<
 
 interface MissionFormProps {
 	mission: EditableMission;
+	animateReveals: boolean;
 	hasPortrait: boolean;
 	onChange: (changes: Partial<EditableMission>) => void;
 	onPortraitChosen: (file: File) => void;
@@ -62,6 +63,7 @@ const formatOptions: { format: MissionFormat; label: string; ratio: string }[] =
 
 export function MissionForm({
 	mission,
+	animateReveals,
 	hasPortrait,
 	onChange,
 	onPortraitChosen,
@@ -91,7 +93,7 @@ export function MissionForm({
 				onChange={(tagLine) => onChange({ tagLine })}
 			/>
 			{mission.tagLine.trim() !== '' && (
-				<div className="reveal">
+				<div className={revealClass(animateReveals)}>
 					<IconChoices
 						legend="Tag line icon"
 						options={tagIconOptions}
@@ -134,7 +136,7 @@ export function MissionForm({
 					))}
 				</div>
 			</fieldset>
-			<div className="reveal" key={mission.pinStyle}>
+			<div className={revealClass(animateReveals)} key={mission.pinStyle}>
 				{mission.pinStyle === 'initials' ? (
 					<TextField
 						id="mission-pin-initials"
@@ -330,4 +332,9 @@ function portraitNote(hasPortrait: boolean, pinStyle: Mission['pinStyle']): stri
 	if (hasPortrait) return 'Photo added';
 	if (pinStyle === 'icon') return 'No photo: the pin icon is used';
 	return 'No photo: the initials are used';
+}
+
+function revealClass(animate: boolean): string | undefined {
+	if (!animate) return undefined;
+	return 'reveal';
 }

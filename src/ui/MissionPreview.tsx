@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 import { formatSizes, type Mission } from '../mission/mission';
 import { previewWidth } from '../render/layout';
 import { loadMapAndFonts, paintMission } from '../render/renderMission';
@@ -10,6 +10,8 @@ interface MissionPreviewProps {
 }
 
 export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewProps) {
+	const fontLoads = useFontLoadCount();
+
 	useEffect(() => {
 		let isLatestRender = true;
 		loadMapAndFonts(mission).then((map) => {
@@ -20,7 +22,7 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 		return () => {
 			isLatestRender = false;
 		};
-	}, [mission, portrait, canvasRef]);
+	}, [mission, portrait, canvasRef, fontLoads]);
 
 	const exportSize = formatSizes[mission.format];
 
@@ -42,4 +44,14 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 			</p>
 		</section>
 	);
+}
+
+function useFontLoadCount(): number {
+	const [fontLoads, setFontLoads] = useState(0);
+	useEffect(() => {
+		const countFontLoad = () => setFontLoads((count) => count + 1);
+		document.fonts.addEventListener('loadingdone', countFontLoad);
+		return () => document.fonts.removeEventListener('loadingdone', countFontLoad);
+	}, []);
+	return fontLoads;
 }
