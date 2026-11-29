@@ -6,7 +6,7 @@ import dayMapUrl from './maps/day.svg?no-inline';
 
 const fontsUsed = [
 	'700 16px "Barlow Condensed"',
-	'600 16px "Barlow Condensed"',
+	'600 16px Inter',
 	'500 16px Inter',
 	'400 16px Inter'
 ];
@@ -52,8 +52,7 @@ function loadFontsFor(mission: Mission) {
 		mission.briefing,
 		mission.pinInitials,
 		mission.pinLabel.toUpperCase(),
-		watermarkText,
-		'NEW MISSION OLD TOWN THE MARINA'
+		watermarkText
 	].join(' ');
 	return Promise.all(fontsUsed.map((font) => document.fonts.load(font, textOnImage)));
 }

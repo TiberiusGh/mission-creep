@@ -87,8 +87,9 @@ const formatFrames: Record<MissionFormat, FormatFrame> = {
 
 const mapSourceSize = 800;
 const mapPlaceNames = [
-	{ text: 'OLD TOWN', x: 230, y: 335 },
-	{ text: 'THE MARINA', x: 455, y: 560 }
+	{ text: 'Saltmarsh', x: 200, y: 232 },
+	{ text: 'Old Town', x: 540, y: 98 },
+	{ text: 'Gull Key', x: 540, y: 700 }
 ];
 
 const badgeText = 'NEW MISSION';
@@ -130,7 +131,7 @@ function barlowCondensed(weight: 600 | 700, size: number): string {
 	return `${weight} ${size}px "Barlow Condensed"`;
 }
 
-function inter(weight: 400 | 500, size: number): string {
+function inter(weight: 400 | 500 | 600, size: number): string {
 	return `${weight} ${size}px Inter`;
 }
 
@@ -155,9 +156,9 @@ function mapArea(frame: FormatFrame): Rectangle {
 function mapLabels(map: Rectangle): TextBlock {
 	const mapScale = map.width / mapSourceSize;
 	const style = {
-		font: barlowCondensed(600, 22 * mapScale),
-		letterSpacing: 3 * mapScale,
-		color: '#5B6475'
+		font: inter(600, 17 * mapScale),
+		letterSpacing: 0,
+		color: '#3F4A50'
 	};
 	const lines = mapPlaceNames.map((place) => ({
 		text: place.text,

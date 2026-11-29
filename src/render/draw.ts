@@ -15,6 +15,7 @@ const panelColor = 'rgba(20, 23, 33, 0.95)';
 const badgeColor = 'rgba(20, 23, 33, 0.9)';
 const watermarkColor = 'rgba(20, 23, 33, 0.85)';
 const tagIconColor = '#DCE0EA';
+const mapLabelHalo = { color: 'rgba(255, 255, 255, 0.9)', width: 3 };
 const pinShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 6, offsetY: 2 };
 const pinLabelShadow: Shadow = { color: 'rgba(0, 0, 0, 0.8)', blur: 3, offsetY: 1 };
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
@@ -37,7 +38,7 @@ export function drawMission(
 
 function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: CanvasImageSource) {
 	context.drawImage(map, layout.map.x, layout.map.y, layout.map.width, layout.map.height);
-	drawTextBlock(context, layout.mapLabels);
+	drawTextBlockWithHalo(context, layout.mapLabels, mapLabelHalo);
 }
 
 function drawBadge(
@@ -153,14 +154,35 @@ function drawWatermark(context: CanvasRenderingContext2D, watermark: MissionLayo
 }
 
 function drawTextBlock(context: CanvasRenderingContext2D, block: TextBlock) {
-	context.font = block.style.font;
-	context.letterSpacing = `${block.style.letterSpacing}px`;
+	applyTextStyle(context, block);
 	context.fillStyle = block.style.color;
-	context.textAlign = block.align;
-	context.textBaseline = block.baseline;
 	for (const line of block.lines) {
 		context.fillText(line.text, line.x, line.y);
 	}
+}
+
+function drawTextBlockWithHalo(
+	context: CanvasRenderingContext2D,
+	block: TextBlock,
+	halo: { color: string; width: number }
+) {
+	context.save();
+	applyTextStyle(context, block);
+	context.strokeStyle = halo.color;
+	context.lineWidth = halo.width;
+	context.lineJoin = 'round';
+	for (const line of block.lines) {
+		context.strokeText(line.text, line.x, line.y);
+	}
+	context.restore();
+	drawTextBlock(context, block);
+}
+
+function applyTextStyle(context: CanvasRenderingContext2D, block: TextBlock) {
+	context.font = block.style.font;
+	context.letterSpacing = `${block.style.letterSpacing}px`;
+	context.textAlign = block.align;
+	context.textBaseline = block.baseline;
 }
 
 function fillRoundedRectangle(
