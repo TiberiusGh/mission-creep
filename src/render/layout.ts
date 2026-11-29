@@ -232,10 +232,10 @@ function infoBoxLayout(mission: Mission, frame: FormatFrame, measure: MeasureTex
 
 	return {
 		box: { x: frame.boxX, y: frame.boxY, width: frame.boxWidth, height: boxBottom - frame.boxY },
-		radius: 10,
+		radius: 2,
 		barHeight,
 		portrait: head.portrait,
-		portraitRadius: 6,
+		portraitRadius: 2,
 		portraitInitials: head.portraitInitials,
 		title: head.title,
 		tagLine: tagLine === null ? null : { icon: tagLine.icon, text: tagLine.text },

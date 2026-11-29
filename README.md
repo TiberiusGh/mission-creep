@@ -135,7 +135,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
   - Barlow Condensed 600/700 for titles, pin initials and pin labels
   - Inter 400–600 for body text and UI
 - **Accent presets:** `#EA580C` (default), `#7C3AED`, `#0F766E`, `#DB2777`. Pick the text colour on the accent by luminance: dark `#14110F` if relative luminance > 0.18, otherwise white. The logic is in the design file.
-- **Info box:** dark panel `rgba(20,23,33,0.95)`, 3 px accent bar on top, 10 px radius, 44 px portrait, uppercase title.
+- **Info box:** dark panel `rgba(20,23,33,0.95)`, 3 px accent bar running straight across the top, 2 px radius (nearly square, like the game's card), 44 px square portrait, uppercase title.
 - **Pin:** 40 px circle in the accent colour, 2 px white border, pulsing ring in the live UI, label below in uppercase with a dark text shadow.
 - **Day map:** land `#E6E9EC`, blocks `#D5DAE0`, parks `#B3D9A6`, water `#6CC3D1`, roads white, highway `#F2E2A4`, labels `#5B6475`.
 - **Night map:** a dark navy and purple variant of the same scene. Design it to match the day map's structure.
