@@ -9,8 +9,19 @@ function halfEmPerCharacter(text: string, style: TextStyle): number {
 	return text.length * fontSize * 0.5;
 }
 
+const everywhereLand = () => true;
+
 function missionIn(format: MissionFormat, changes: Partial<Mission> = {}): Mission {
 	return { ...defaultMission, format, ...changes };
+}
+
+function overlaps(first: Rectangle, second: Rectangle): boolean {
+	return (
+		first.x < second.x + second.width &&
+		second.x < first.x + first.width &&
+		first.y < second.y + second.height &&
+		second.y < first.y + first.height
+	);
 }
 
 function isInside(inner: Rectangle, width: number, height: number): boolean {
@@ -30,13 +41,13 @@ const longestMission: Partial<Mission> = {
 
 describe('layoutMission', () => {
 	it.each(formats)('scales the %s layout up to the export size', (format) => {
-		const layout = layoutMission(missionIn(format), halfEmPerCharacter);
+		const layout = layoutMission(missionIn(format), halfEmPerCharacter, everywhereLand);
 		expect(layout.width * layout.scale).toBeCloseTo(formatSizes[format].width);
 		expect(layout.height * layout.scale).toBeCloseTo(formatSizes[format].height);
 	});
 
 	it('covers the whole image with the map', () => {
-		const layout = layoutMission(missionIn('wide'), halfEmPerCharacter);
+		const layout = layoutMission(missionIn('wide'), halfEmPerCharacter, everywhereLand);
 		expect(layout.map.x).toBeLessThanOrEqual(0);
 		expect(layout.map.y).toBeLessThanOrEqual(0);
 		expect(layout.map.x + layout.map.width).toBeGreaterThanOrEqual(layout.width);
@@ -44,23 +55,55 @@ describe('layoutMission', () => {
 	});
 
 	it('writes the title in uppercase and the pin label as typed', () => {
-		const layout = layoutMission(missionIn('story'), halfEmPerCharacter);
+		const layout = layoutMission(missionIn('story'), halfEmPerCharacter, everywhereLand);
 		expect(layout.infoBox.title.lines.map((line) => line.text).join(' ')).toBe('MEET TIBERIUS');
 		expect(layout.pin.label.lines[0].text).toBe('Sat 19:00');
 	});
 
+	it('puts the chosen icon in front of the tag line', () => {
+		const layout = layoutMission(
+			missionIn('story', { tagIcon: 'clock' }),
+			halfEmPerCharacter,
+			everywhereLand
+		);
+		expect(layout.infoBox.tagLine?.iconName).toBe('clock');
+	});
+
+	it('shows the chosen icon on the pin and on the portrait square', () => {
+		const layout = layoutMission(
+			missionIn('story', { pinStyle: 'icon', pinIcon: 'question' }),
+			halfEmPerCharacter,
+			everywhereLand
+		);
+		expect(layout.pin.mark).toMatchObject({ kind: 'icon', name: 'question', color: '#14110F' });
+		expect(layout.infoBox.portraitMark).toMatchObject({
+			kind: 'icon',
+			name: 'question',
+			color: '#14110F'
+		});
+	});
+
 	it('leaves out the tag line row when the tag line is blank', () => {
-		const layout = layoutMission(missionIn('story', { tagLine: '   ' }), halfEmPerCharacter);
+		const layout = layoutMission(
+			missionIn('story', { tagLine: '   ' }),
+			halfEmPerCharacter,
+			everywhereLand
+		);
 		expect(layout.infoBox.tagLine).toBeNull();
 	});
 
 	it('uses dark text on the default pink accent for the portrait initials', () => {
-		const layout = layoutMission(missionIn('story'), halfEmPerCharacter);
-		expect(layout.infoBox.portraitInitials.style.color).toBe('#14110F');
+		const layout = layoutMission(missionIn('story'), halfEmPerCharacter, everywhereLand);
+		const { portraitMark } = layout.infoBox;
+		expect(portraitMark.kind === 'initials' && portraitMark.text.style.color).toBe('#14110F');
 	});
 
 	it.each(formats)('keeps the longest %s mission inside the image', (format) => {
-		const layout = layoutMission(missionIn(format, longestMission), halfEmPerCharacter);
+		const layout = layoutMission(
+			missionIn(format, longestMission),
+			halfEmPerCharacter,
+			everywhereLand
+		);
 		expect(layout.infoBox.title.lines.length).toBeLessThanOrEqual(2);
 		expect(layout.infoBox.briefing.lines.length).toBeLessThanOrEqual(6);
 		expect(isInside(layout.infoBox.box, layout.width, layout.height)).toBe(true);
@@ -68,20 +111,94 @@ describe('layoutMission', () => {
 	});
 
 	it.each(formats)('puts the %s card right of the pin, centred on it', (format) => {
-		const layout = layoutMission(missionIn(format), halfEmPerCharacter);
+		const layout = layoutMission(missionIn(format), halfEmPerCharacter, everywhereLand);
 		const { box } = layout.infoBox;
 		expect(box.x).toBeGreaterThan(layout.pin.x + layout.pin.ringRadius);
 		expect(box.y + box.height / 2).toBeCloseTo(layout.pin.y);
 	});
 
 	it.each(formats)('keeps the longest %s card clear of the watermark', (format) => {
-		const layout = layoutMission(missionIn(format, longestMission), halfEmPerCharacter);
+		const layout = layoutMission(
+			missionIn(format, longestMission),
+			halfEmPerCharacter,
+			everywhereLand
+		);
 		const cardBottom = layout.infoBox.box.y + layout.infoBox.box.height;
 		expect(cardBottom).toBeLessThanOrEqual(layout.watermark.box.y);
 	});
 
+	it.each(formats)('shows map icons on the %s image', (format) => {
+		expect(
+			layoutMission(missionIn(format), halfEmPerCharacter, everywhereLand).mapIcons.length
+		).toBeGreaterThan(0);
+	});
+
+	it.each(formats)(
+		'keeps the %s map icons clear of the pin, the longest card and the watermark',
+		(format) => {
+			const layout = layoutMission(
+				missionIn(format, longestMission),
+				halfEmPerCharacter,
+				everywhereLand
+			);
+			const { pin } = layout;
+			const pinAndLabel = {
+				x: pin.x - 30,
+				y: pin.y - pin.ringRadius,
+				width: 60,
+				height: pin.ringRadius + 45
+			};
+			for (const icon of layout.mapIcons) {
+				expect(isInside(icon.badge, layout.width, layout.height)).toBe(true);
+				expect(overlaps(icon.badge, pinAndLabel)).toBe(false);
+				expect(overlaps(icon.badge, layout.infoBox.box)).toBe(false);
+				expect(overlaps(icon.badge, layout.watermark.box)).toBe(false);
+			}
+		}
+	);
+
+	it.each(formats)(
+		'keeps the %s map squares clear of the pin, the longest card, the watermark and the icons',
+		(format) => {
+			const layout = layoutMission(
+				missionIn(format, longestMission),
+				halfEmPerCharacter,
+				everywhereLand
+			);
+			const { pin } = layout;
+			const pinAndLabel = {
+				x: pin.x - 30,
+				y: pin.y - pin.ringRadius,
+				width: 60,
+				height: pin.ringRadius + 45
+			};
+			expect(layout.mapDots.length).toBeGreaterThan(10);
+			for (const dot of layout.mapDots) {
+				expect(isInside(dot.area, layout.width, layout.height)).toBe(true);
+				expect(overlaps(dot.area, pinAndLabel)).toBe(false);
+				expect(overlaps(dot.area, layout.infoBox.box)).toBe(false);
+				expect(overlaps(dot.area, layout.watermark.box)).toBe(false);
+				for (const icon of layout.mapIcons) {
+					expect(overlaps(dot.area, icon.badge)).toBe(false);
+				}
+			}
+		}
+	);
+
+	it.each(formats)('puts the %s map squares and icons only on land', (format) => {
+		const westHalfIsLand = (mapX: number) => mapX < 400;
+		const layout = layoutMission(missionIn(format), halfEmPerCharacter, westHalfIsLand);
+		const toMapX = (x: number) => ((x - layout.map.x) * 800) / layout.map.width;
+		for (const dot of layout.mapDots) {
+			expect(toMapX(dot.area.x + dot.area.width)).toBeLessThan(400);
+		}
+		for (const icon of layout.mapIcons) {
+			expect(toMapX(icon.badge.x + icon.badge.width)).toBeLessThan(400);
+		}
+	});
+
 	it.each(formats)('puts the %s watermark 12 units from the bottom-right corner', (format) => {
-		const layout = layoutMission(missionIn(format), halfEmPerCharacter);
+		const layout = layoutMission(missionIn(format), halfEmPerCharacter, everywhereLand);
 		const { box } = layout.watermark;
 		expect(layout.width - (box.x + box.width)).toBeCloseTo(12);
 		expect(layout.height - (box.y + box.height)).toBeCloseTo(12);

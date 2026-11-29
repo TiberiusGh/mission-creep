@@ -1,5 +1,5 @@
 :root {
-	--accent: #f078a8;
+	--accent: #ea580c;
 	--on-accent: #14110f;
 	--background: #0e1016;
 	--panel: #171a23;
@@ -201,6 +201,65 @@ button:focus-visible,
 	box-shadow:
 		0 0 0 3px var(--panel),
 		0 0 0 5px var(--text);
+}
+
+.reveal {
+	display: grid;
+	animation: reveal 220ms ease-out;
+}
+
+.reveal > * {
+	min-height: 0;
+	animation: clip-while-revealing 220ms;
+}
+
+@keyframes reveal {
+	from {
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+	to {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+}
+
+@keyframes clip-while-revealing {
+	from,
+	to {
+		overflow: hidden;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.reveal > * {
+		animation: none;
+	}
+}
+
+.icon-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.icon-choice {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	background: transparent;
+	border: 1px solid var(--field-border);
+	border-radius: 8px;
+	color: var(--text);
+	cursor: pointer;
+}
+
+.icon-choice[aria-pressed='true'] {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--on-accent);
 }
 
 .format-button {

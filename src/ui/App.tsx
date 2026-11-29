@@ -1,5 +1,4 @@
-import { useRef, useState, type CSSProperties } from 'react';
-import { textColorOnAccent } from '../lib/contrast';
+import { useRef, useState } from 'react';
 import { slug } from '../lib/slug';
 import { defaultMission, type Mission } from '../mission/mission';
 import './App.css';
@@ -39,7 +38,7 @@ export function App() {
 	}
 
 	return (
-		<div className="app" style={accentVariables(mission.accent)}>
+		<div className="app">
 			<header className="top-bar">
 				<div className="brand">
 					<svg
@@ -76,10 +75,6 @@ export function App() {
 			</footer>
 		</div>
 	);
-}
-
-function accentVariables(accent: string): CSSProperties {
-	return { '--accent': accent, '--on-accent': textColorOnAccent(accent) } as CSSProperties;
 }
 
 function browserCanShareFiles(): boolean {

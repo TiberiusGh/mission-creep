@@ -2,6 +2,7 @@ import { watermarkText } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { wrapText } from '../lib/wrapText';
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
+import { iconGridSize, markerBadgeBodyCentreY, type IconName } from './icons';
 
 export interface TextStyle {
 	font: string;
@@ -10,6 +11,8 @@ export interface TextStyle {
 }
 
 export type MeasureText = (text: string, style: TextStyle) => number;
+
+export type IsLand = (mapX: number, mapY: number) => boolean;
 
 export interface Rectangle {
 	x: number;
@@ -31,12 +34,17 @@ export interface TextBlock {
 	lines: TextLine[];
 }
 
+export type Mark =
+	| { kind: 'initials'; text: TextBlock }
+	| { kind: 'icon'; name: IconName; area: Rectangle; color: string };
+
 export interface PinLayout {
 	x: number;
 	y: number;
 	radius: number;
+	tipY: number;
 	ringRadius: number;
-	initials: TextBlock;
+	mark: Mark;
 	label: TextBlock;
 }
 
@@ -46,10 +54,23 @@ export interface InfoBoxLayout {
 	barHeight: number;
 	portrait: Rectangle;
 	portraitRadius: number;
-	portraitInitials: TextBlock;
+	portraitMark: Mark;
 	title: TextBlock;
-	tagLine: { icon: Rectangle; text: TextBlock } | null;
+	tagLine: { icon: Rectangle; iconName: IconName; text: TextBlock } | null;
 	briefing: TextBlock;
+}
+
+export interface MapIcon {
+	name: IconName;
+	badge: Rectangle;
+	glyph: Rectangle;
+	badgeColor: string;
+	glyphColor: string;
+}
+
+export interface MapDot {
+	area: Rectangle;
+	color: string;
 }
 
 export interface MissionLayout {
@@ -58,6 +79,8 @@ export interface MissionLayout {
 	scale: number;
 	map: Rectangle;
 	mapLabels: TextBlock;
+	mapDots: MapDot[];
+	mapIcons: MapIcon[];
 	pin: PinLayout;
 	infoBox: InfoBoxLayout;
 	watermark: { box: Rectangle; radius: number; text: TextBlock };
@@ -83,11 +106,72 @@ const cardEdgeMargin = 12;
 const maxCardWidth = 300;
 const watermarkClearance = 12 + 23 + 8;
 
-const mapSourceSize = 800;
+export const mapSourceSize = 800;
 const mapPlaceNames = [
 	{ text: 'OLD TOWN', x: 230, y: 335 },
 	{ text: 'THE MARINA', x: 455, y: 560 }
 ];
+
+const mapIconSize = 24;
+const mapIconColors = {
+	yellow: '#F6D278',
+	teal: '#5CC8B8',
+	lavender: '#C6A2F0',
+	green: '#B8E0B8',
+	pink: '#F078A8'
+};
+const mapDotSize = 5;
+const mapDotColors = { peach: '#F7D3C8', green: '#5CC46C', blue: '#94ABE6' };
+const scatteredSquareCount = 34;
+const scatterSeeds: Record<MissionFormat, number> = { story: 11, post: 23, wide: 37 };
+const scatterMargin = 6;
+const occupiedPadding = 3;
+
+interface MapIconSpot {
+	name: IconName;
+	x: number;
+	y: number;
+	color: string;
+}
+
+const mapIconSpots: Record<MissionFormat, MapIconSpot[]> = {
+	story: [
+		{ name: 'food', x: 40, y: 60, color: mapIconColors.yellow },
+		{ name: 'car', x: 150, y: 120, color: mapIconColors.lavender },
+		{ name: 'shop', x: 300, y: 70, color: mapIconColors.yellow },
+		{ name: 'gym', x: 40, y: 190, color: mapIconColors.teal },
+		{ name: 'gym', x: 230, y: 160, color: mapIconColors.green },
+		{ name: 'food', x: 320, y: 160, color: mapIconColors.pink },
+		{ name: 'cash', x: 60, y: 470, color: mapIconColors.green },
+		{ name: 'clothes', x: 150, y: 520, color: mapIconColors.teal },
+		{ name: 'coffee', x: 300, y: 500, color: mapIconColors.yellow },
+		{ name: 'wrench', x: 40, y: 600, color: mapIconColors.lavender }
+	],
+	post: [
+		{ name: 'food', x: 40, y: 40, color: mapIconColors.yellow },
+		{ name: 'car', x: 200, y: 60, color: mapIconColors.lavender },
+		{ name: 'shop', x: 400, y: 50, color: mapIconColors.yellow },
+		{ name: 'gym', x: 360, y: 140, color: mapIconColors.green },
+		{ name: 'gym', x: 50, y: 170, color: mapIconColors.teal },
+		{ name: 'food', x: 130, y: 200, color: mapIconColors.pink },
+		{ name: 'cash', x: 60, y: 400, color: mapIconColors.green },
+		{ name: 'clothes', x: 200, y: 470, color: mapIconColors.teal },
+		{ name: 'coffee', x: 330, y: 480, color: mapIconColors.yellow },
+		{ name: 'wrench', x: 40, y: 520, color: mapIconColors.lavender }
+	],
+	wide: [
+		{ name: 'food', x: 40, y: 40, color: mapIconColors.yellow },
+		{ name: 'car', x: 125, y: 58, color: mapIconColors.lavender },
+		{ name: 'gym', x: 290, y: 40, color: mapIconColors.green },
+		{ name: 'shop', x: 450, y: 40, color: mapIconColors.yellow },
+		{ name: 'gym', x: 60, y: 135, color: mapIconColors.teal },
+		{ name: 'food', x: 100, y: 95, color: mapIconColors.pink },
+		{ name: 'cash', x: 130, y: 250, color: mapIconColors.green },
+		{ name: 'clothes', x: 45, y: 315, color: mapIconColors.teal },
+		{ name: 'coffee', x: 250, y: 322, color: mapIconColors.yellow },
+		{ name: 'wrench', x: 430, y: 334, color: mapIconColors.lavender }
+	]
+};
 
 const infoBoxPadding = { top: 10, side: 12, bottom: 12 };
 const infoBoxRowGap = 7;
@@ -107,17 +191,34 @@ export function previewWidth(format: MissionFormat): number {
 	return formatFrames[format].width;
 }
 
-export function layoutMission(mission: Mission, measure: MeasureText): MissionLayout {
+export function layoutMission(
+	mission: Mission,
+	measure: MeasureText,
+	isLand: IsLand
+): MissionLayout {
 	const frame = formatFrames[mission.format];
+	const onLand = landCheck(mapArea(frame), isLand);
+	const pin = pinLayout(mission, frame);
+	const infoBox = infoBoxLayout(mission, frame, measure);
+	const watermark = watermarkLayout(frame, measure);
+	const mapIcons = mapIconsFor(mission.format, onLand);
+	const occupied = [
+		pinArea(pin),
+		infoBox.box,
+		watermark.box,
+		...mapIcons.map((icon) => icon.badge)
+	];
 	return {
 		width: frame.width,
 		height: frame.height,
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
 		mapLabels: mapLabels(mapArea(frame)),
-		pin: pinLayout(mission, frame),
-		infoBox: infoBoxLayout(mission, frame, measure),
-		watermark: watermarkLayout(frame, measure)
+		mapDots: scatteredMapDots(mission.format, frame, occupied, onLand),
+		mapIcons,
+		pin,
+		infoBox,
+		watermark
 	};
 }
 
@@ -162,19 +263,163 @@ function mapLabels(map: Rectangle): TextBlock {
 	return textBlock(style, 'left', lines, 'alphabetic');
 }
 
+function landCheck(map: Rectangle, isLand: IsLand): (area: Rectangle) => boolean {
+	const toMapUnits = mapSourceSize / map.width;
+	const pointOnLand = (x: number, y: number) =>
+		isLand((x - map.x) * toMapUnits, (y - map.y) * toMapUnits);
+	return (area) =>
+		pointOnLand(area.x, area.y) &&
+		pointOnLand(area.x + area.width, area.y) &&
+		pointOnLand(area.x, area.y + area.height) &&
+		pointOnLand(area.x + area.width, area.y + area.height) &&
+		pointOnLand(area.x + area.width / 2, area.y + area.height / 2);
+}
+
+function scatteredMapDots(
+	format: MissionFormat,
+	frame: FormatFrame,
+	occupied: Rectangle[],
+	onLand: (area: Rectangle) => boolean
+): MapDot[] {
+	const random = seededRandom(scatterSeeds[format]);
+	const dots: MapDot[] = [];
+	for (let count = 0; count < scatteredSquareCount; count++) {
+		const x = scatterMargin + random() * (frame.width - 2 * scatterMargin - mapDotSize);
+		const y = scatterMargin + random() * (frame.height - 2 * scatterMargin - mapDotSize);
+		dots.push(mapDot(x, y, random()));
+		if (random() < 0.3) dots.push(mapDot(x + 7, y + (random() - 0.5) * 6, random()));
+	}
+	return dots.filter(
+		(dot) =>
+			isInsideFrame(dot.area, frame) &&
+			onLand(dot.area) &&
+			!occupied.some((area) => overlaps(dot.area, padded(area, occupiedPadding)))
+	);
+}
+
+function mapDot(x: number, y: number, colourRoll: number): MapDot {
+	return {
+		area: { x, y, width: mapDotSize, height: mapDotSize },
+		color: squareColour(colourRoll)
+	};
+}
+
+function squareColour(roll: number): string {
+	if (roll < 0.7) return mapDotColors.peach;
+	if (roll < 0.9) return mapDotColors.green;
+	return mapDotColors.blue;
+}
+
+function seededRandom(seed: number): () => number {
+	let state = seed;
+	return () => {
+		state = (state + 0x6d2b79f5) | 0;
+		let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+		mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+		return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+function isInsideFrame(area: Rectangle, frame: FormatFrame): boolean {
+	return (
+		area.x >= 0 &&
+		area.y >= 0 &&
+		area.x + area.width <= frame.width &&
+		area.y + area.height <= frame.height
+	);
+}
+
+function overlaps(first: Rectangle, second: Rectangle): boolean {
+	return (
+		first.x < second.x + second.width &&
+		second.x < first.x + first.width &&
+		first.y < second.y + second.height &&
+		second.y < first.y + first.height
+	);
+}
+
+function padded(area: Rectangle, padding: number): Rectangle {
+	return {
+		x: area.x - padding,
+		y: area.y - padding,
+		width: area.width + padding * 2,
+		height: area.height + padding * 2
+	};
+}
+
+function pinArea(pin: PinLayout): Rectangle {
+	return { x: pin.x - 30, y: pin.y - pin.ringRadius, width: 60, height: pin.ringRadius + 45 };
+}
+
+function mapIconsFor(format: MissionFormat, onLand: (area: Rectangle) => boolean): MapIcon[] {
+	return mapIconSpots[format].map(placedMapIcon).filter((icon) => onLand(icon.badge));
+}
+
+function placedMapIcon(spot: MapIconSpot): MapIcon {
+	const badgeTop = spot.y - mapIconSize / 2;
+	const glyphCentreY = badgeTop + (mapIconSize * markerBadgeBodyCentreY) / iconGridSize;
+	const glyphSize = mapIconSize * 0.56;
+	return {
+		name: spot.name,
+		badge: {
+			x: spot.x - mapIconSize / 2,
+			y: badgeTop,
+			width: mapIconSize,
+			height: mapIconSize
+		},
+		glyph: {
+			x: spot.x - glyphSize / 2,
+			y: glyphCentreY - glyphSize / 2,
+			width: glyphSize,
+			height: glyphSize
+		},
+		badgeColor: spot.color,
+		glyphColor: textColorOnAccent(spot.color)
+	};
+}
+
+function markAt(
+	mission: Mission,
+	centerX: number,
+	centerY: number,
+	initialsStyle: TextStyle,
+	iconSize: number
+): Mark {
+	if (mission.pinStyle === 'icon') {
+		return {
+			kind: 'icon',
+			name: mission.pinIcon,
+			area: {
+				x: centerX - iconSize / 2,
+				y: centerY - iconSize / 2,
+				width: iconSize,
+				height: iconSize
+			},
+			color: initialsStyle.color
+		};
+	}
+	return {
+		kind: 'initials',
+		text: textBlock(initialsStyle, 'center', [
+			{ text: mission.pinInitials, x: centerX, y: centerY }
+		])
+	};
+}
+
 function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
 	const labelTop = frame.pinY + pinRingRadius + 4;
 	const labelLineHeight = 16;
-	const style = { font: barlowCondensed(700, 14), letterSpacing: 0.3, color: '#FFFFFF' };
+	const font = barlowCondensed(700, 14);
+	const markStyle = { font, letterSpacing: 0.3, color: textColorOnAccent(mission.accent) };
+	const labelStyle = { font, letterSpacing: 0.3, color: '#FFFFFF' };
 	return {
 		x: frame.pinX,
 		y: frame.pinY,
 		radius: pinRadius,
+		tipY: frame.pinY + pinRadius + 4.5,
 		ringRadius: pinRingRadius,
-		initials: textBlock(style, 'center', [
-			{ text: mission.pinInitials, x: frame.pinX, y: frame.pinY }
-		]),
-		label: textBlock(style, 'center', [
+		mark: markAt(mission, frame.pinX, frame.pinY, markStyle, 19),
+		label: textBlock(labelStyle, 'center', [
 			{ text: mission.pinLabel, x: frame.pinX, y: labelTop + labelLineHeight / 2 }
 		])
 	};
@@ -208,6 +453,7 @@ function infoBoxAt(
 	const head = headRow(mission, contentX, contentWidth, headTop, measure);
 	const tagLine = tagLineRow(
 		mission.tagLine,
+		mission.tagIcon,
 		contentX,
 		contentWidth,
 		head.bottom + infoBoxRowGap,
@@ -223,9 +469,12 @@ function infoBoxAt(
 		barHeight,
 		portrait: head.portrait,
 		portraitRadius: 2,
-		portraitInitials: head.portraitInitials,
+		portraitMark: head.portraitMark,
 		title: head.title,
-		tagLine: tagLine === null ? null : { icon: tagLine.icon, text: tagLine.text },
+		tagLine:
+			tagLine === null
+				? null
+				: { icon: tagLine.icon, iconName: tagLine.iconName, text: tagLine.text },
 		briefing: briefing.text
 	};
 }
@@ -261,13 +510,13 @@ function headRow(
 	return {
 		bottom: top + height,
 		portrait,
-		portraitInitials: textBlock(portraitInitialsStyle, 'center', [
-			{
-				text: mission.pinInitials,
-				x: portrait.x + portraitSize / 2,
-				y: portrait.y + portraitSize / 2
-			}
-		]),
+		portraitMark: markAt(
+			mission,
+			portrait.x + portraitSize / 2,
+			portrait.y + portraitSize / 2,
+			portraitInitialsStyle,
+			28
+		),
 		title: textBlock(
 			titleStyle,
 			'left',
@@ -278,6 +527,7 @@ function headRow(
 
 function tagLineRow(
 	tagLine: string,
+	tagIcon: IconName,
 	contentX: number,
 	contentWidth: number,
 	top: number,
@@ -296,6 +546,7 @@ function tagLineRow(
 	const height = Math.max(tagIconSize, textHeight);
 	return {
 		bottom: top + height,
+		iconName: tagIcon,
 		icon: {
 			x: contentX,
 			y: top + (height - tagIconSize) / 2,
