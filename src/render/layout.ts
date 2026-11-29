@@ -104,7 +104,7 @@ const mapPlaceNames = [
 	{ text: 'THE MARINA', x: 455, y: 560 }
 ];
 
-const mapIconSize = 16;
+const mapIconSize = 24;
 const mapIconColors = {
 	yellow: '#F6D278',
 	teal: '#5CC8B8',
