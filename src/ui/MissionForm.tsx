@@ -6,6 +6,7 @@ import {
 	type PinIcon,
 	type TagIcon
 } from '../mission/mission';
+import { textColorOnAccent } from '../lib/contrast';
 import { iconPaths, type IconName } from '../render/icons';
 
 type EditableMission = Pick<
@@ -125,7 +126,7 @@ export function MissionForm({
 						<button
 							key={option.style}
 							type="button"
-							className="format-button"
+							className="option-button"
 							aria-pressed={option.style === mission.pinStyle}
 							onClick={() => onChange({ pinStyle: option.style })}
 						>
@@ -187,12 +188,12 @@ export function MissionForm({
 							key={preset.hex}
 							type="button"
 							className="colour-swatch"
-							aria-label={preset.name}
-							title={preset.name}
 							aria-pressed={preset.hex === mission.accent}
-							style={{ background: preset.hex }}
+							style={{ background: preset.hex, color: textColorOnAccent(preset.hex) }}
 							onClick={() => onChange({ accent: preset.hex })}
-						/>
+						>
+							{preset.name}
+						</button>
 					))}
 				</div>
 			</fieldset>
