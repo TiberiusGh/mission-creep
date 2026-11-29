@@ -66,12 +66,18 @@ export interface MapIcon {
 	glyphColor: string;
 }
 
+export interface MapDot {
+	area: Rectangle;
+	color: string;
+}
+
 export interface MissionLayout {
 	width: number;
 	height: number;
 	scale: number;
 	map: Rectangle;
 	mapLabels: TextBlock;
+	mapDots: MapDot[];
 	mapIcons: MapIcon[];
 	pin: PinLayout;
 	infoBox: InfoBoxLayout;
@@ -112,6 +118,51 @@ const mapIconColors = {
 	green: '#B8E0B8',
 	pink: '#F078A8'
 };
+const mapDotSize = 5;
+const mapDotColors = { peach: '#F7D3C8', green: '#5CC46C', blue: '#94ABE6' };
+const mapDotClusterShapes: { x: number; y: number; color: string }[][] = [
+	[
+		{ x: 0, y: 0, color: mapDotColors.peach },
+		{ x: 8, y: -2, color: mapDotColors.green },
+		{ x: 16, y: 1, color: mapDotColors.peach },
+		{ x: 4, y: 8, color: mapDotColors.peach },
+		{ x: 12, y: 9, color: mapDotColors.green }
+	],
+	[
+		{ x: 0, y: 0, color: mapDotColors.peach },
+		{ x: 7, y: 4, color: mapDotColors.peach },
+		{ x: 14, y: 0, color: mapDotColors.blue },
+		{ x: 3, y: 11, color: mapDotColors.green },
+		{ x: 11, y: 12, color: mapDotColors.peach },
+		{ x: 18, y: 8, color: mapDotColors.peach }
+	]
+];
+const mapDotClusters: Record<MissionFormat, { x: number; y: number }[]> = {
+	story: [
+		{ x: 90, y: 70 },
+		{ x: 250, y: 100 },
+		{ x: 110, y: 440 },
+		{ x: 90, y: 560 },
+		{ x: 220, y: 560 }
+	],
+	post: [
+		{ x: 110, y: 90 },
+		{ x: 300, y: 110 },
+		{ x: 500, y: 220 },
+		{ x: 110, y: 470 },
+		{ x: 300, y: 420 },
+		{ x: 480, y: 400 }
+	],
+	wide: [
+		{ x: 190, y: 30 },
+		{ x: 420, y: 35 },
+		{ x: 560, y: 100 },
+		{ x: 80, y: 228 },
+		{ x: 340, y: 300 },
+		{ x: 580, y: 230 }
+	]
+};
+
 interface MapIconSpot {
 	name: IconName;
 	x: number;
@@ -184,6 +235,7 @@ export function layoutMission(mission: Mission, measure: MeasureText): MissionLa
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
 		mapLabels: mapLabels(mapArea(frame)),
+		mapDots: mapDotsFor(mission.format),
 		mapIcons: mapIconsFor(mission.format),
 		pin: pinLayout(mission, frame),
 		infoBox: infoBoxLayout(mission, frame, measure),
@@ -230,6 +282,20 @@ function mapLabels(map: Rectangle): TextBlock {
 		y: map.y + place.y * mapScale
 	}));
 	return textBlock(style, 'left', lines, 'alphabetic');
+}
+
+function mapDotsFor(format: MissionFormat): MapDot[] {
+	return mapDotClusters[format].flatMap((cluster, index) =>
+		mapDotClusterShapes[index % mapDotClusterShapes.length].map((dot) => ({
+			area: {
+				x: cluster.x + dot.x,
+				y: cluster.y + dot.y,
+				width: mapDotSize,
+				height: mapDotSize
+			},
+			color: dot.color
+		}))
+	);
 }
 
 function mapIconsFor(format: MissionFormat): MapIcon[] {

@@ -132,6 +132,30 @@ describe('layoutMission', () => {
 		}
 	);
 
+	it.each(formats)(
+		'keeps the %s map squares clear of the pin, the longest card, the watermark and the icons',
+		(format) => {
+			const layout = layoutMission(missionIn(format, longestMission), halfEmPerCharacter);
+			const { pin } = layout;
+			const pinAndLabel = {
+				x: pin.x - 30,
+				y: pin.y - pin.ringRadius,
+				width: 60,
+				height: pin.ringRadius + 45
+			};
+			expect(layout.mapDots.length).toBeGreaterThan(0);
+			for (const dot of layout.mapDots) {
+				expect(isInside(dot.area, layout.width, layout.height)).toBe(true);
+				expect(overlaps(dot.area, pinAndLabel)).toBe(false);
+				expect(overlaps(dot.area, layout.infoBox.box)).toBe(false);
+				expect(overlaps(dot.area, layout.watermark.box)).toBe(false);
+				for (const icon of layout.mapIcons) {
+					expect(overlaps(dot.area, icon.badge)).toBe(false);
+				}
+			}
+		}
+	);
+
 	it.each(formats)('puts the %s watermark 12 units from the bottom-right corner', (format) => {
 		const layout = layoutMission(missionIn(format), halfEmPerCharacter);
 		const { box } = layout.watermark;
