@@ -123,7 +123,6 @@ interface Mission {
 - **Portrait:** cover-cropped into a square with rounded corners.
 - **Map:** original SVG illustrations (day and night) drawn with `drawImage`. Start from the SVG map in `design/image-maker.html`.
 - **Export:** `canvas.toBlob(..., 'image/png')`. Then share with `navigator.share({ files: [file] })` or download.
-- **Pulse animation** on the pin ring only in the live UI, never in the export.
 
 ---
 
@@ -136,7 +135,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
   - Inter 400–600 for body text and UI
 - **Accent presets**, like the game's mission types: pink `#F078A8` (default, story missions), lavender `#C6A2F0`, green `#B8E0B8`, yellow `#F6D278`. Measured from screenshots of the game's map screen; Rockstar publishes no official values. Picked with a row of colour buttons in the form. Pick the text colour on the accent by luminance: dark `#14110F` if relative luminance > 0.18, otherwise white. The logic is in the design file.
 - **Info box:** see-through slate panel `rgba(26,29,38,0.8)` so the map shows faintly behind it, like the game's card, 3 px accent bar running straight across the top, 2 px radius (nearly square, like the game's card), 44 px square portrait, uppercase title.
-- **Pin:** like the game's pin: a small dark disc (28 px) with a 2.5 px accent ring and white initials, a thin broken white ring around it, a pulsing ring in the live UI only, and the label below as typed, white with a dark outline.
+- **Pin:** like the game's pin: a small dark disc (28 px) with a 2.5 px accent ring and white initials, a thin broken white ring around it, and the label below as typed, white with a dark outline.
 - **Day map:** land `#E6E9EC`, blocks `#D5DAE0`, parks `#B3D9A6`, water `#6CC3D1`, roads white, highway `#F2E2A4`, labels `#5B6475`.
 - **Night map:** a dark navy and purple variant of the same scene. Design it to match the day map's structure.
 - **App UI:** dark. Background `#0E1016`, panels `#171A23`, borders `#232838` / `#2A2F3D`, text `#E8EAF0`, muted `#A3A9B8`.
