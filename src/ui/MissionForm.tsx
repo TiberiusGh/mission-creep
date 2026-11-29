@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
 	accentPresets,
 	missionLimits,
@@ -6,7 +7,8 @@ import {
 	type PinIcon,
 	type TagIcon
 } from '../mission/mission';
-import { randomPlaceOtherThan } from '../mission/places';
+import { findPlace } from '../mission/placeSearch';
+import { randomPlaceOtherThan, type Place } from '../mission/places';
 import { iconPaths, type IconName } from '../render/icons';
 
 type EditableMission = Pick<
@@ -205,15 +207,13 @@ export function MissionForm({
 						<button
 							type="button"
 							className="option-button"
-							aria-pressed={mission.place !== null}
 							onClick={() => onChange({ place: randomPlaceOtherThan(mission.place) })}
 						>
 							Random place
 						</button>
 					</div>
-					{mission.place !== null && (
-						<p className="note">{mission.place.name}. Tap Random place again for another.</p>
-					)}
+					<AddressSearch onFound={(place) => onChange({ place })} />
+					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
 				</div>
 			</fieldset>
 
@@ -373,4 +373,79 @@ function portraitNote(hasPortrait: boolean, pinStyle: Mission['pinStyle']): stri
 function revealClass(animate: boolean): string | undefined {
 	if (!animate) return undefined;
 	return 'reveal';
+}
+
+type SearchStatus =
+	| { kind: 'ready' }
+	| { kind: 'searching' }
+	| { kind: 'not-found'; query: string }
+	| { kind: 'failed' };
+
+function AddressSearch({ onFound }: { onFound: (place: Place) => void }) {
+	const [query, setQuery] = useState('');
+	const [status, setStatus] = useState<SearchStatus>({ kind: 'ready' });
+
+	async function search() {
+		const trimmedQuery = query.trim();
+		if (trimmedQuery === '' || status.kind === 'searching') return;
+		setStatus({ kind: 'searching' });
+		try {
+			const place = await findPlace(trimmedQuery);
+			if (place === null) {
+				setStatus({ kind: 'not-found', query: trimmedQuery });
+				return;
+			}
+			setStatus({ kind: 'ready' });
+			onFound(place);
+		} catch {
+			setStatus({ kind: 'failed' });
+		}
+	}
+
+	const message = searchMessage(status);
+
+	return (
+		<div className="field-group">
+			<div className="search-row">
+				<input
+					className="text-input"
+					type="text"
+					autoComplete="off"
+					aria-label="Address or place"
+					placeholder="Address or place"
+					value={query}
+					maxLength={120}
+					onChange={(event) => setQuery(event.target.value)}
+					onKeyDown={(event) => {
+						if (event.key !== 'Enter') return;
+						event.preventDefault();
+						search();
+					}}
+				/>
+				<button
+					type="button"
+					className="option-button search-button"
+					disabled={status.kind === 'searching'}
+					onClick={search}
+				>
+					{status.kind === 'searching' ? 'Finding…' : 'Find'}
+				</button>
+			</div>
+			{message !== null && (
+				<p className="note" role="status">
+					{message}
+				</p>
+			)}
+		</div>
+	);
+}
+
+function searchMessage(status: SearchStatus): string | null {
+	if (status.kind === 'not-found') {
+		return `No place found for “${status.query}”. Try adding a city or a country.`;
+	}
+	if (status.kind === 'failed') {
+		return "Couldn't reach the map search. Check your connection and try again.";
+	}
+	return null;
 }
