@@ -10,15 +10,20 @@ import {
 } from './mission';
 import type { Place } from './places';
 
-export type Invite = Omit<Mission, 'format' | 'place'> & { place: Place };
+export type Invite = Omit<Mission, 'format' | 'place'> & { place: Place; photo: string | null };
 
 const inviteVersion = 1;
-const hashPrefix = '#invite=';
+const maxPhotoBytes = 8000;
 const placeNameLimit = 120;
 const coordinateDecimals = 5;
 const accentColours = accentPresets.map((preset) => preset.hex);
 
-export function inviteLinkFor(mission: Mission, place: Place, pageUrl: string): string {
+export function inviteLinkFor(
+	mission: Mission,
+	place: Place,
+	pageUrl: string,
+	photo: Uint8Array | null
+): string {
 	const contents = {
 		version: inviteVersion,
 		title: mission.title,
@@ -37,19 +42,25 @@ export function inviteLinkFor(mission: Mission, place: Place, pageUrl: string): 
 			longitude: roundedCoordinate(place.longitude)
 		}
 	};
+	const parameters = new URLSearchParams({ invite: base64UrlOfText(JSON.stringify(contents)) });
+	if (photo !== null) parameters.set('photo', base64UrlOf(photo));
 	const link = new URL('/', pageUrl);
-	link.hash = hashPrefix + base64UrlOf(JSON.stringify(contents));
+	link.hash = parameters.toString();
 	return link.toString();
 }
 
 export function isInviteHash(hash: string): boolean {
-	return hash.startsWith(hashPrefix);
+	return hashParameters(hash).has('invite');
 }
 
 export function inviteFromHash(hash: string): Invite | null {
-	if (!isInviteHash(hash)) return null;
+	const parameters = hashParameters(hash);
+	const encodedInvite = parameters.get('invite');
+	if (encodedInvite === null) return null;
 	try {
-		return inviteFromContents(JSON.parse(textFromBase64Url(hash.slice(hashPrefix.length))));
+		const invite = inviteFromContents(JSON.parse(textOfBase64Url(encodedInvite)));
+		if (invite === null) return null;
+		return { ...invite, photo: photoFrom(parameters.get('photo')) };
 	} catch {
 		return null;
 	}
@@ -64,7 +75,7 @@ export function directionsUrl(place: Place): string {
 	return `https://www.google.com/maps/dir/?${parameters}`;
 }
 
-function inviteFromContents(contents: unknown): Invite | null {
+function inviteFromContents(contents: unknown): Omit<Invite, 'photo'> | null {
 	if (!isRecord(contents) || contents.version !== inviteVersion) return null;
 	const place = placeFrom(contents.place);
 	if (place === null) return null;
@@ -81,6 +92,30 @@ function inviteFromContents(contents: unknown): Invite | null {
 		mapTheme: oneOf(contents.mapTheme, mapThemes, defaultMission.mapTheme),
 		place
 	};
+}
+
+function hashParameters(hash: string): URLSearchParams {
+	return new URLSearchParams(hash.replace(/^#/, ''));
+}
+
+function photoFrom(encoded: string | null): string | null {
+	if (encoded === null) return null;
+	try {
+		const bytes = bytesOfBase64Url(encoded);
+		if (bytes.length > maxPhotoBytes) return null;
+		const type = imageTypeOf(bytes);
+		if (type === null) return null;
+		return `data:${type};base64,${btoa(binaryOf(bytes))}`;
+	} catch {
+		return null;
+	}
+}
+
+function imageTypeOf(bytes: Uint8Array): 'image/jpeg' | 'image/webp' | null {
+	const header = binaryOf(bytes.subarray(0, 12));
+	if (header.startsWith('\xFF\xD8\xFF')) return 'image/jpeg';
+	if (header.startsWith('RIFF') && header.slice(8, 12) === 'WEBP') return 'image/webp';
+	return null;
 }
 
 function placeFrom(value: unknown): Place | null {
@@ -112,14 +147,23 @@ function roundedCoordinate(value: number): number {
 	return Number(value.toFixed(coordinateDecimals));
 }
 
-function base64UrlOf(text: string): string {
-	const bytes = new TextEncoder().encode(text);
-	const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
-	return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+function base64UrlOfText(text: string): string {
+	return base64UrlOf(new TextEncoder().encode(text));
 }
 
-function textFromBase64Url(encoded: string): string {
+function textOfBase64Url(encoded: string): string {
+	return new TextDecoder('utf-8', { fatal: true }).decode(bytesOfBase64Url(encoded));
+}
+
+function base64UrlOf(bytes: Uint8Array): string {
+	return btoa(binaryOf(bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+}
+
+function bytesOfBase64Url(encoded: string): Uint8Array {
 	const binary = atob(encoded.replaceAll('-', '+').replaceAll('_', '/'));
-	const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-	return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+	return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+function binaryOf(bytes: Uint8Array): string {
+	return Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
 }
