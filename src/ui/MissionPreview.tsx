@@ -1,4 +1,4 @@
-import { contactEmail } from '../config';
+import { authorProfileUrl, contactEmail } from '../config';
 import { useEffect, useState, type RefObject } from 'react';
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
 import type { Place } from '../mission/places';
@@ -71,8 +71,11 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 				<h2 className="disclosure-heading">What this is</h2>
 				<p>
 					Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a
-					mission card on a map. Share it as an image, or as an invite link with directions. Made by
-					Tiberius.
+					mission card on a map. Share it as an image, or as an invite link with directions. Made by{' '}
+					<a href={authorProfileUrl} target="_blank" rel="noreferrer">
+						Tiberius
+					</a>
+					.
 				</p>
 				<h2 className="disclosure-heading">Privacy</h2>
 				<p>
