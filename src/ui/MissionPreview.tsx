@@ -1,4 +1,3 @@
-import { authorProfileUrl, contactEmail } from '../config';
 import { useEffect, useState, type RefObject } from 'react';
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
 import type { Place } from '../mission/places';
@@ -66,47 +65,6 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 					{mapNote}
 				</p>
 			)}
-			<details className="disclosure">
-				<summary>About</summary>
-				<h2 className="disclosure-heading">What this is</h2>
-				<p>
-					Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a
-					mission card on a map. Share it as an image, or as an invite link with directions. Made by{' '}
-					<a href={authorProfileUrl} target="_blank" rel="noreferrer">
-						Tiberius
-					</a>
-					.
-				</p>
-				<h2 className="disclosure-heading">Privacy</h2>
-				<p>
-					Your photo stays on this device unless you create an invite link. Then the mission, its
-					place and your photo are saved on Cloudflare so the link can open on your friends' phones.
-					Anyone with the link can see them. To have an invite deleted, email{' '}
-					<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
-				</p>
-				<p>
-					While you type in the place search, your text goes to{' '}
-					<a href="https://photon.komoot.io" target="_blank" rel="noreferrer">
-						komoot's Photon search
-					</a>{' '}
-					(OpenStreetMap data), so a nearby landmark or street works better than your home address.
-				</p>
-				<h2 className="disclosure-heading">Credits</h2>
-				<p>
-					The drawn map is an original illustration. Real maps:{' '}
-					<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
-						OpenFreeMap
-					</a>{' '}
-					<a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
-						© OpenMapTiles
-					</a>
-					, data{' '}
-					<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-						© OpenStreetMap contributors
-					</a>
-					.
-				</p>
-			</details>
 		</section>
 	);
 }

@@ -407,48 +407,80 @@ button:focus-visible,
 	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
-.disclosure {
-	width: 100%;
-	max-width: 560px;
+.status-bar {
+	margin-top: 16px;
+	padding: 6px 32px 16px;
+	background: #0b0d12;
+	border-top: 2px solid var(--accent);
+}
+
+.status-bar-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	column-gap: 16px;
+}
+
+.status-bar-brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--text);
+	font: 700 17px var(--display-font);
+	letter-spacing: 1.4px;
+	text-transform: uppercase;
+}
+
+.status-bar-brand svg {
+	color: var(--accent);
+}
+
+.status-bar-links {
+	display: flex;
+	gap: 16px;
+}
+
+.status-bar-link {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 44px;
+	padding: 0;
+	background: none;
+	border: 0;
+	color: #c9ceda;
+	font: 700 15px var(--display-font);
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.status-bar-link:hover,
+.status-bar-link[aria-expanded='true'] {
+	color: #ffffff;
+}
+
+.status-bar-small-print {
+	margin: 2px 0 0;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.about {
+	max-width: 640px;
+	padding: 4px 0 12px;
 	color: var(--muted);
 	font-size: 13px;
 	line-height: 1.5;
 }
 
-.disclosure summary {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 44px;
-	color: var(--text);
-	font-weight: 600;
-	cursor: pointer;
-}
-
-.disclosure summary::-webkit-details-marker {
-	display: none;
-}
-
-.disclosure summary::after {
-	content: '';
-	width: 7px;
-	height: 7px;
-	margin: -4px 0 0 10px;
-	border-right: 2px solid currentColor;
-	border-bottom: 2px solid currentColor;
-	transform: rotate(45deg);
-}
-
-.disclosure[open] summary::after {
-	margin-top: 4px;
-	transform: rotate(-135deg);
-}
-
-.disclosure p {
+.about p {
 	margin: 0 0 8px;
 }
 
-.disclosure-heading {
+.about-heading {
 	margin: 14px 0 6px;
 	color: var(--text);
 	font-size: 12px;
@@ -457,24 +489,18 @@ button:focus-visible,
 	text-transform: uppercase;
 }
 
-.disclosure a {
+.about a {
 	color: var(--text);
 }
 
-.disclosure a:hover {
+.about a:hover {
 	color: #ffffff;
-}
-
-.site-footer {
-	padding: 0 32px 32px;
-	color: var(--muted);
-	font-size: 12px;
 }
 
 @media (max-width: 600px) {
 	.top-bar,
 	.workspace,
-	.site-footer {
+	.status-bar {
 		padding-left: 16px;
 		padding-right: 16px;
 	}
