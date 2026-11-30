@@ -7,8 +7,14 @@ interface CopyAttempt {
 	copied: boolean;
 }
 
-export function InviteLinkButton({ mission }: { mission: Mission }) {
+interface InviteLinkButtonProps {
+	mission: Mission;
+	photo: Uint8Array | null;
+}
+
+export function InviteLinkButton({ mission, photo }: InviteLinkButtonProps) {
 	const [attempt, setAttempt] = useState<CopyAttempt | null>(null);
+	const [includePhoto, setIncludePhoto] = useState(true);
 
 	if (mission.place === null) {
 		return (
@@ -24,7 +30,8 @@ export function InviteLinkButton({ mission }: { mission: Mission }) {
 		);
 	}
 
-	const link = inviteLinkFor(mission, mission.place, window.location.href);
+	const sharedPhoto = includePhoto ? photo : null;
+	const link = inviteLinkFor(mission, mission.place, window.location.href, sharedPhoto);
 	const current = attempt?.link === link ? attempt : null;
 
 	async function copy() {
@@ -38,6 +45,16 @@ export function InviteLinkButton({ mission }: { mission: Mission }) {
 
 	return (
 		<div className="field-group">
+			{photo !== null && (
+				<label className="check-row">
+					<input
+						type="checkbox"
+						checked={includePhoto}
+						onChange={(event) => setIncludePhoto(event.target.checked)}
+					/>
+					Include a small copy of my photo
+				</label>
+			)}
 			<button type="button" className="secondary-button" onClick={copy}>
 				Copy invite link
 			</button>

@@ -71,7 +71,8 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 				<p>Your photo stays on this device. It's never uploaded.</p>
 				<p>
 					An invite link carries the mission and its place inside the link itself, so nothing is
-					stored on a server. Anyone you send it to can read them. Your photo isn't included.
+					stored on a server. Anyone you send it to can read them. If you include your photo, a
+					small copy of it goes in the link too.
 				</p>
 				<p>
 					While you type in the place search, your text goes to{' '}
