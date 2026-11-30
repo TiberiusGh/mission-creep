@@ -5,7 +5,6 @@ import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
 import { directionsUrl, type Invite } from '../mission/invite';
 import { loadInvite, type LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
-import { invitePinPosition } from '../render/invitePin';
 import './App.css';
 import { BrandIcon } from './BrandIcon';
 import { ButtonGlyph } from './ButtonGlyph';
@@ -20,8 +19,6 @@ type DistanceLookup =
 	| { state: 'failed' };
 
 type InviteLoad = { state: 'loading' } | LoadedInvite;
-
-const cardGapFromPin = 34;
 
 export function InvitePage({ code }: { code: string | null }) {
 	const load = useInviteLoad(code);
@@ -105,8 +102,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	return (
 		<main className="invite">
 			<div className="invite-square">
-				<InviteMap invite={invite} pinLabel={pinLabel} />
-				<MissionCard invite={invite} />
+				<InviteMap invite={invite} pinLabel={pinLabel} card={<MissionCard invite={invite} />} />
 				<nav aria-label="Map actions" className="map-prompts">
 					<button
 						type="button"
@@ -148,12 +144,8 @@ function InviteDetails({ invite }: { invite: Invite }) {
 }
 
 function MissionCard({ invite }: { invite: Invite }) {
-	const position = {
-		left: `calc(${invitePinPosition.x * 100}% + ${cardGapFromPin}px)`,
-		top: `${invitePinPosition.y * 100}%`
-	};
 	return (
-		<section className="invite-card" style={position} aria-label="Mission">
+		<section className="invite-card" aria-label="Mission">
 			<div className="invite-card-bar" style={{ background: invite.accent }} />
 			<div className="invite-card-body">
 				<div className="invite-card-head">

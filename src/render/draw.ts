@@ -21,7 +21,7 @@ interface Shadow {
 	offsetY: number;
 }
 
-const panelColor = 'rgba(26, 29, 38, 0.8)';
+const panelFade = { nearPin: 'rgba(26, 29, 38, 0.92)', farSide: 'rgba(26, 29, 38, 0.62)' };
 const watermarkColor = 'rgba(20, 23, 33, 0.3)';
 const tagIconColor = '#DCE0EA';
 const pinShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 6, offsetY: 2 };
@@ -184,7 +184,7 @@ function drawInfoBox(
 	const { box } = infoBox;
 	context.save();
 	applyShadow(context, infoBoxShadow, scale);
-	fillRoundedRectangle(context, box, infoBox.radius, panelColor);
+	fillRoundedRectangle(context, box, infoBox.radius, fadingPanel(context, box));
 	context.restore();
 
 	context.save();
@@ -277,13 +277,20 @@ function applyTextStyle(context: CanvasRenderingContext2D, block: TextBlock) {
 	context.textBaseline = block.baseline;
 }
 
+function fadingPanel(context: CanvasRenderingContext2D, box: Rectangle): CanvasGradient {
+	const fade = context.createLinearGradient(box.x, 0, box.x + box.width, 0);
+	fade.addColorStop(0, panelFade.nearPin);
+	fade.addColorStop(1, panelFade.farSide);
+	return fade;
+}
+
 function fillRoundedRectangle(
 	context: CanvasRenderingContext2D,
 	rectangle: Rectangle,
 	radius: number,
-	color: string
+	fill: string | CanvasGradient
 ) {
-	context.fillStyle = color;
+	context.fillStyle = fill;
 	context.beginPath();
 	context.roundRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height, radius);
 	context.fill();

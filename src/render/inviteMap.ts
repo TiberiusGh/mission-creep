@@ -14,6 +14,10 @@ import { AttributionControl, MapLibreMap, Marker, NavigationControl } from './ma
 import { mapStyleFor, waterLayerIds } from './mapStyle';
 
 const inviteZoom = 15;
+const furthestZoomOut = 3;
+const cardGapFromPin = 34;
+const cardEdgeMargin = 8;
+const maxCardWidth = 300;
 const marksHiddenBelowZoom = 14;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
@@ -21,6 +25,7 @@ const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
 export function showInviteMap(
 	container: HTMLElement,
 	pin: HTMLElement,
+	card: HTMLElement,
 	place: Place,
 	theme: MapTheme
 ): () => void {
@@ -30,21 +35,32 @@ export function showInviteMap(
 		style: mapStyleFor(theme),
 		center: spot,
 		zoom: inviteZoom,
+		minZoom: furthestZoomOut,
 		cooperativeGestures: true,
 		attributionControl: false
 	});
-	const placePin = () =>
+	const fitToSquare = () => {
 		map.setPadding(paddingThatPlacesPin(container.clientWidth, container.clientHeight));
-	placePin();
-	map.on('resize', placePin);
+		card.style.width = `${cardWidthFor(container.clientWidth)}px`;
+	};
+	fitToSquare();
+	map.on('resize', fitToSquare);
 	map.addControl(new AttributionControl({ compact: false }), 'top-left');
 	map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
 	new Marker({ element: pin }).setLngLat(spot).addTo(map);
+	new Marker({ element: card, anchor: 'left', offset: [cardGapFromPin, 0] })
+		.setLngLat(spot)
+		.addTo(map);
 	map.once('idle', () => addScatteredMarks(map, place));
 	map.on('zoom', () => {
 		container.classList.toggle('invite-map-far', map.getZoom() < marksHiddenBelowZoom);
 	});
 	return () => map.remove();
+}
+
+function cardWidthFor(squareWidth: number): number {
+	const roomRightOfPin = squareWidth * (1 - invitePinPosition.x) - cardGapFromPin - cardEdgeMargin;
+	return Math.min(maxCardWidth, roomRightOfPin);
 }
 
 function addScatteredMarks(map: MapLibreMap, place: Place) {
