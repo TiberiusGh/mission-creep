@@ -29,8 +29,8 @@ Not in the mockups yet, but in scope for phase 1: icon pins, tag-line icons and 
 
 ## Phases
 
-1. **Phase 1, image maker (MVP).** Everything runs in the browser. Make a mission, download or share a PNG, or copy an invite link. No backend: the invite link carries the mission inside itself ([ADR 0010](docs/adr/0010-invite-links-without-a-server.md)).
-2. **Phase 2, RSVP (later).** "I'm in" or "Can't make it" on the invite page, with the answers shown to the creator. Needs a backend.
+1. **Phase 1, image maker (MVP).** Make a mission, download or share a PNG, or create a short invite link. The image is made in the browser; invites are stored by a small Cloudflare Worker in a D1 database ([ADR 0011](docs/adr/0011-invites-stored-in-cloudflare-d1.md)).
+2. **Phase 2, RSVP (later).** "I'm in" or "Can't make it" on the invite page, with the answers shown to the creator. Uses the same Worker and database.
 
 Only phase 1 is being built now.
 
@@ -54,10 +54,10 @@ Only phase 1 is being built now.
 - [ ] **Accent colour:** 3 presets, the game's mission colours
 - [ ] **Download PNG.** File name is the title as a slug, e.g. `meet-tiberius.png`
 - [ ] **Share** via the Web Share API with the image file when `navigator.canShare({ files })` is true; otherwise download
-- [ ] **Invite link:** once a real place is picked, "Copy invite link" makes a link that carries the mission and the place after the `#` (never sent to a server), plus a small copy of the photo (96 px) unless "Include a small copy of my photo" is unticked. The mission is compressed, so a link is about 400 characters without the photo and about 2,800 with it (too long for a Discord message; a better answer comes later). It opens the invite page: the real map with the pin and scattered map icons and squares (on land only, pinned to real spots), the mission details, "How far is it?" (worked out on the friend's device), **Set destination** (Google Maps driving directions) and "Make your own mission". A damaged link shows a friendly page.
+- [ ] **Invite link:** once a real place is picked, "Create invite link" saves the mission, the place and the photo (if added, always included) and gives a short link, `/i/<code>`, with a Copy button. The invite page shows the real map with the pin and scattered map icons and squares (on land only, pinned to real spots), the mission details, "How far is it?" (worked out on the friend's device), **Set destination** (Google Maps driving directions) and "Make your own mission". An unknown or damaged link shows a friendly page.
 - [ ] **Watermark** in the bottom-right corner of every image: `made at <domain>` (one config constant)
 - [ ] **Footer:** "Not affiliated with Rockstar Games or Take-Two Interactive."
-- [ ] **Private by design.** No backend, no accounts, no uploads. Photos are never uploaded. An invite link carries the mission, its place and (unless unticked) a small copy of the photo inside the link itself, readable by anyone who has it. The address box sends the typed text to komoot's Photon search while typing (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this on the page, and credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever a real map shows.
+- [ ] **Private by design.** No accounts. Photos stay on the device unless an invite link is created; then the mission, its place and a 160-px copy of the photo are stored on Cloudflare, readable by anyone with the link. Nothing about visitors is stored. To have an invite deleted, people email the owner (shown on the page). The address box sends the typed text to komoot's Photon search while typing (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this on the page, and credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever a real map shows.
 
 ### Nice to have (only after the must-haves ship)
 
@@ -67,7 +67,7 @@ Only phase 1 is being built now.
 
 ### Out of scope for phase 1
 
-Accounts, saving missions on a server, RSVP, public galleries or feeds. (Real maps moved into phase 1: see [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).)
+Accounts, RSVP, public galleries or feeds. (Real maps moved into phase 1: see [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).)
 
 ---
 
@@ -139,34 +139,39 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 - Playwright smoke test later (the export produces a PNG of the right size)
 - ESLint + Prettier
 - GitHub Actions: lint, test, build and deploy on every push
+- Invites: a Cloudflare Worker (`worker/`) with a D1 database (`migrations/`) and Cloudflare's rate limiting binding. `@cloudflare/vite-plugin` runs both inside `pnpm dev`.
 - Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). A push to `main` goes to production, but only if lint, test and build pass. Pushes to other branches run the same checks without deploying.
 
 ### Conventions
 
 - Never use `innerHTML`, except when defining a `<template>`. Use `textContent`, `createElement` or the framework's rendering.
 - Keep layout and text logic pure and tested. Canvas and DOM side effects stay at the edges.
-- No runtime network calls except the app's own static assets, map data for a real place (OpenFreeMap map pieces and label fonts), address suggestions while typing (komoot's Photon, OpenStreetMap data; see [ADR 0009](docs/adr/0009-address-suggestions-with-photon.md)) and analytics, if added. See [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).
+- No runtime network calls except the app's own static assets, map data for a real place (OpenFreeMap map pieces and label fonts), address suggestions while typing (komoot's Photon, OpenStreetMap data; see [ADR 0009](docs/adr/0009-address-suggestions-with-photon.md)), the app's own invite API (`/api/invites`, see [ADR 0011](docs/adr/0011-invites-stored-in-cloudflare-d1.md)) and analytics, if added. See [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).
 
 ### Development
 
 ```sh
 pnpm install            # install dependencies
-pnpm dev                # dev server with hot reload
+pnpm db:migrate:local   # create the local invites table (once, and after new migrations)
+pnpm dev                # dev server with hot reload, the Worker and a local database
 pnpm test               # unit tests
 pnpm lint               # ESLint
 pnpm format             # Prettier
 pnpm build              # type-check and build into dist/
-pnpm exec wrangler dev  # serve dist/ the way Cloudflare will
+pnpm preview           # serve the build the way Cloudflare will
+pnpm types:worker       # regenerate the Worker's types after changing wrangler.jsonc
 ```
 
 ### Suggested structure
 
 ```
 src/
-  mission/   model, defaults, invite links, validation
+  mission/   model, defaults, invites (validation, codes, requests)
   render/    layout.ts (pure), draw.ts (canvas), maps/ (day.svg, night.svg), icons/
   ui/        form, preview, format picker, export and share
   lib/       slug.ts, contrast.ts, wrapText.ts
+worker/      the invite API (Cloudflare Worker)
+migrations/  D1 database tables
 public/fonts/
 design/      mockups (reference only)
 docs/adr/    decision records (see docs/adr/README.md)
@@ -192,7 +197,7 @@ A suggested order, not a contract. Work happens one GitHub issue at a time, writ
 ## Phase 2: RSVP (later, not now)
 
 - "I'm in" and "Can't make it" on the invite page, and the creator sees the answers.
-- Needs: a backend and database, links that only work for people who have them, a delete link for the creator, abuse reporting, and GDPR handling (answers, addresses and photos are personal data). That will be a new decision record.
+- Builds on the invite Worker and D1 database. Needs a new decision record for how answers are stored and shown, and probably automatic deletion and reporting once people use it (answers, addresses and photos are personal data).
 
 ---
 

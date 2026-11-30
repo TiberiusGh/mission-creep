@@ -11,7 +11,7 @@ Read `README.md` first. It is the spec.
 
 ## Rules
 
-- Build phase 1 only, unless the user asks for more. No backend, no accounts, no uploads.
+- Build phase 1 only, unless the user asks for more. No accounts. The only backend is the invite Worker and its D1 database (ADR 0011); photos are uploaded only when an invite is created.
 - Never use `innerHTML`, except when defining a `<template>`.
 - TypeScript in strict mode. Write Vitest tests for the pure functions (layout, wrapText, contrast, slug).
 - The preview and the export use the same canvas renderer.
