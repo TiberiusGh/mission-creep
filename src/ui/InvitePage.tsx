@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { contactEmail } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
 import { directionsUrl, type Invite } from '../mission/invite';
+import { loadInvite, type LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
 import './App.css';
 import { IconGlyph } from './IconGlyph';
@@ -14,18 +16,73 @@ type DistanceLookup =
 	| { state: 'found'; label: string }
 	| { state: 'failed' };
 
-export function InvitePage({ invite }: { invite: Invite | null }) {
+type InviteLoad = { state: 'loading' } | LoadedInvite;
+
+export function InvitePage({ code }: { code: string | null }) {
+	const load = useInviteLoad(code);
+
 	useEffect(() => {
-		document.title = invite === null ? 'Mission Creep' : `${invite.title} · Mission Creep`;
-	}, [invite]);
+		document.title =
+			load.state === 'found' ? `${load.invite.title} · Mission Creep` : 'Mission Creep';
+	}, [load]);
 
 	return (
 		<div className="invite-backdrop">
-			{invite === null ? <BrokenInvite /> : <InviteDetails invite={invite} />}
+			<InviteContent load={load} />
 			<footer className="site-footer">
+				{load.state === 'found' && (
+					<p>
+						To have this invite deleted, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>{' '}
+						with its link.
+					</p>
+				)}
 				Not affiliated with Rockstar Games or Take-Two Interactive.
 			</footer>
 		</div>
+	);
+}
+
+function useInviteLoad(code: string | null): InviteLoad {
+	const [load, setLoad] = useState<InviteLoad>(
+		code === null ? { state: 'missing' } : { state: 'loading' }
+	);
+	useEffect(() => {
+		if (code === null) return;
+		let cancelled = false;
+		loadInvite(code).then((loaded) => {
+			if (!cancelled) setLoad(loaded);
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [code]);
+	return load;
+}
+
+function InviteContent({ load }: { load: InviteLoad }) {
+	if (load.state === 'found') return <InviteDetails invite={load.invite} />;
+	if (load.state === 'loading') {
+		return (
+			<main className="invite invite-message">
+				<p className="invite-briefing" role="status">
+					Loading the mission…
+				</p>
+			</main>
+		);
+	}
+	if (load.state === 'failed') {
+		return (
+			<MessagePage
+				title="Couldn't load this invite"
+				text="Check your connection and reload the page."
+			/>
+		);
+	}
+	return (
+		<MessagePage
+			title="This invite doesn't exist"
+			text="It may have been deleted, or part of the link was cut off when it was copied. Ask for the link again, or make a mission of your own."
+		/>
 	);
 }
 
@@ -137,20 +194,18 @@ function InvitePortrait({ invite }: { invite: Invite }) {
 }
 
 function PortraitContent({ invite }: { invite: Invite }) {
-	if (invite.photo !== null)
-		return <img className="invite-portrait-photo" src={invite.photo} alt="" />;
+	if (invite.photoUrl !== null) {
+		return <img className="invite-portrait-photo" src={invite.photoUrl} alt="" />;
+	}
 	if (invite.pinStyle === 'initials') return invite.pinInitials;
 	return <IconGlyph name={invite.pinIcon} size={28} />;
 }
 
-function BrokenInvite() {
+function MessagePage({ title, text }: { title: string; text: string }) {
 	return (
-		<main className="invite invite-broken">
-			<h1 className="invite-title">This invite link is broken</h1>
-			<p className="invite-briefing">
-				Part of it may have been cut off when it was copied. Ask for the link again, or make a
-				mission of your own.
-			</p>
+		<main className="invite invite-message">
+			<h1 className="invite-title">{title}</h1>
+			<p className="invite-briefing">{text}</p>
 			<a className="primary-button invite-go" href="/">
 				Make your own mission
 			</a>

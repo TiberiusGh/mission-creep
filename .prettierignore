@@ -1,3 +1,4 @@
 design/
 pnpm-lock.yaml
 *.md
+worker-configuration.d.ts

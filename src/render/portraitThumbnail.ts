@@ -2,7 +2,7 @@ import { withoutColourProfile } from '../lib/imageBytes';
 import { centeredSquareCrop } from './draw';
 
 const backgroundForTransparentPhotos = '#1a1d26';
-const thumbnailSize = 96;
+const thumbnailSize = 160;
 const thumbnailQuality = 0.8;
 
 export async function portraitThumbnail(portrait: ImageBitmap): Promise<Uint8Array> {

@@ -1,10 +1,15 @@
-import { useEffect, useState } from 'react';
-import { inviteLinkFor } from '../mission/invite';
+import { useState } from 'react';
+import { contactEmail } from '../config';
+import { inviteMissionOf } from '../mission/invite';
+import { saveInvite, type SavedInvite } from '../mission/inviteRequests';
 import type { Mission } from '../mission/mission';
 
-interface CopyAttempt {
-	link: string;
-	copied: boolean;
+type Creation = { state: 'saving' } | SavedInvite;
+
+interface CreationFor {
+	snapshot: string;
+	photo: Uint8Array | null;
+	creation: Creation;
 }
 
 interface InviteLinkButtonProps {
@@ -13,15 +18,15 @@ interface InviteLinkButtonProps {
 }
 
 export function InviteLinkButton({ mission, photo }: InviteLinkButtonProps) {
-	const [attempt, setAttempt] = useState<CopyAttempt | null>(null);
-	const [includePhoto, setIncludePhoto] = useState(true);
-	const link = useInviteLink(mission, includePhoto ? photo : null);
+	const [latest, setLatest] = useState<CreationFor | null>(null);
+	const [copiedLink, setCopiedLink] = useState<string | null>(null);
+	const place = mission.place;
 
-	if (mission.place === null) {
+	if (place === null) {
 		return (
 			<div className="field-group">
 				<button type="button" className="secondary-button" disabled>
-					Copy invite link
+					Create invite link
 				</button>
 				<p className="note">
 					Pick a real place under Map, by searching or with Random place, to make an invite link
@@ -31,59 +36,82 @@ export function InviteLinkButton({ mission, photo }: InviteLinkButtonProps) {
 		);
 	}
 
-	const current = attempt !== null && attempt.link === link ? attempt : null;
+	const snapshot = JSON.stringify(inviteMissionOf(mission, place));
+	const creation =
+		latest !== null && latest.snapshot === snapshot && latest.photo === photo
+			? latest.creation
+			: null;
 
-	async function copy() {
-		if (link === null) return;
-		try {
-			await navigator.clipboard.writeText(link);
-			setAttempt({ link, copied: true });
-		} catch {
-			setAttempt({ link, copied: false });
-		}
+	async function create() {
+		if (place === null) return;
+		setLatest({ snapshot, photo, creation: { state: 'saving' } });
+		const saved = await saveInvite(mission, place, photo, window.location.href);
+		setLatest({ snapshot, photo, creation: saved });
+	}
+
+	async function copy(link: string) {
+		await navigator.clipboard.writeText(link);
+		setCopiedLink(link);
+	}
+
+	if (creation?.state === 'saved') {
+		return (
+			<div className="field-group">
+				<div className="search-row">
+					<input
+						className="text-input"
+						type="text"
+						readOnly
+						aria-label="Invite link"
+						value={creation.link}
+						onFocus={(event) => event.target.select()}
+					/>
+					<button
+						type="button"
+						className="option-button search-button"
+						onClick={() => copy(creation.link)}
+					>
+						{copiedLink === creation.link ? 'Copied' : 'Copy'}
+					</button>
+				</div>
+				<p className="note" role="status">
+					Anyone with this link sees the mission, the map{photo === null ? '' : ', your photo'} and
+					directions.{' '}
+					<a href={creation.link} target="_blank" rel="noreferrer">
+						Open the invite page
+					</a>
+				</p>
+			</div>
+		);
 	}
 
 	return (
 		<div className="field-group">
-			{photo !== null && (
-				<label className="check-row">
-					<input
-						type="checkbox"
-						checked={includePhoto}
-						onChange={(event) => setIncludePhoto(event.target.checked)}
-					/>
-					Include a small copy of my photo
-				</label>
-			)}
-			<button type="button" className="secondary-button" disabled={link === null} onClick={copy}>
-				Copy invite link
+			<button
+				type="button"
+				className="secondary-button"
+				disabled={creation?.state === 'saving'}
+				onClick={create}
+			>
+				{creation?.state === 'saving' ? 'Creating…' : 'Create invite link'}
 			</button>
-			{current !== null && (
+			{creation !== null && creation.state !== 'saving' && (
 				<p className="note" role="status">
-					{current.copied
-						? 'Invite link copied. Anyone you send it to sees the mission, the map and directions. '
-						: "Couldn't copy the link. Open the invite page and copy its address instead. "}
-					<a href={current.link} target="_blank" rel="noreferrer">
-						Open the invite page
-					</a>
+					{creationProblem(creation.state)}
+				</p>
+			)}
+			{creation === null && (
+				<p className="note">
+					The mission{photo === null ? '' : ', your photo'} and the place are saved so the link
+					works. To have an invite deleted, email{' '}
+					<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
 				</p>
 			)}
 		</div>
 	);
 }
 
-function useInviteLink(mission: Mission, photo: Uint8Array | null): string | null {
-	const [link, setLink] = useState<string | null>(null);
-	useEffect(() => {
-		const place = mission.place;
-		if (place === null) return;
-		let cancelled = false;
-		inviteLinkFor(mission, place, window.location.href, photo).then((made) => {
-			if (!cancelled) setLink(made);
-		});
-		return () => {
-			cancelled = true;
-		};
-	}, [mission, photo]);
-	return mission.place === null ? null : link;
+function creationProblem(state: 'too-many' | 'failed'): string {
+	if (state === 'too-many') return 'Too many invites at once. Wait a minute and try again.';
+	return "Couldn't create the invite link. Check your connection and try again.";
 }
