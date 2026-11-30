@@ -2,18 +2,11 @@ import { withoutColourProfile } from '../lib/imageBytes';
 import { centeredSquareCrop } from './draw';
 
 const backgroundForTransparentPhotos = '#1a1d26';
-const sharpestFirst = [
-	...[0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2].map((quality) => ({ size: 96, quality })),
-	{ size: 80, quality: 0.3 },
-	{ size: 64, quality: 0.2 }
-];
+const thumbnailSize = 96;
+const thumbnailQuality = 0.8;
 
-export async function portraitThumbnails(portrait: ImageBitmap): Promise<Uint8Array[]> {
-	const thumbnails: Uint8Array[] = [];
-	for (const { size, quality } of sharpestFirst) {
-		thumbnails.push(withoutColourProfile(await encodedSquare(portrait, size, quality)));
-	}
-	return thumbnails;
+export async function portraitThumbnail(portrait: ImageBitmap): Promise<Uint8Array> {
+	return withoutColourProfile(await encodedSquare(portrait, thumbnailSize, thumbnailQuality));
 }
 
 async function encodedSquare(

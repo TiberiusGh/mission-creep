@@ -14,10 +14,7 @@ import type { Place } from './places';
 
 export type Invite = Omit<Mission, 'format' | 'place'> & { place: Place; photo: string | null };
 
-export const maxLinkLength = 1950;
-
 const inviteVersion = 1;
-const photoParameter = '&photo=';
 const maxPhotoBytes = 8000;
 const maxMissionBytes = 4000;
 const placeNameLimit = 120;
@@ -28,7 +25,7 @@ export async function inviteLinkFor(
 	mission: Mission,
 	place: Place,
 	pageUrl: string,
-	photoChoices: readonly Uint8Array[]
+	photo: Uint8Array | null
 ): Promise<string> {
 	const contents = {
 		version: inviteVersion,
@@ -51,22 +48,10 @@ export async function inviteLinkFor(
 	const parameters = new URLSearchParams({
 		invite: base64UrlOf(await compressed(JSON.stringify(contents)))
 	});
+	if (photo !== null) parameters.set('photo', base64UrlOf(photo));
 	const link = new URL('/', pageUrl);
 	link.hash = parameters.toString();
-	const roomForPhoto = maxLinkLength - link.toString().length - photoParameter.length;
-	const photo = photoThatFits(photoChoices, roomForPhoto);
-	if (photo === null) return link.toString();
-	parameters.set('photo', base64UrlOf(photo));
-	link.hash = parameters.toString();
 	return link.toString();
-}
-
-export function photoThatFits(
-	photoChoices: readonly Uint8Array[],
-	room: number
-): Uint8Array | null {
-	const fitting = photoChoices.find((photo) => base64Length(photo) <= room);
-	return fitting ?? photoChoices.at(-1) ?? null;
 }
 
 export function isInviteHash(hash: string): boolean {
@@ -182,10 +167,6 @@ async function decompressedText(bytes: Uint8Array<ArrayBuffer>): Promise<string>
 		parts.push(value);
 	}
 	return new TextDecoder('utf-8', { fatal: true }).decode(concatenated(parts));
-}
-
-function base64Length(bytes: Uint8Array): number {
-	return Math.ceil((bytes.length * 4) / 3);
 }
 
 function base64UrlOf(bytes: Uint8Array): string {
