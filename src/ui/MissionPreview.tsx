@@ -59,7 +59,14 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 				/>
 			</div>
 			<p className="note">
-				Exports at {exportSize.width} × {exportSize.height} px
+				Exports at {exportSize.width} × {exportSize.height} px ·{' '}
+				{mission.place === null ? (
+					'map is an original illustration'
+				) : (
+					<>
+						map <RealMapCredit />
+					</>
+				)}
 			</p>
 			{mapNote !== null && (
 				<p className="note" role="status">
@@ -67,9 +74,16 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 				</p>
 			)}
 			<details className="disclosure">
-				<summary>Privacy and credits</summary>
+				<summary>About</summary>
+				<h2 className="disclosure-heading">What this is</h2>
 				<p>
-					Your photo stays on this device, unless you create an invite link. Then the mission, its
+					Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a
+					mission card on a map. Share it as an image, or as an invite link with directions. Made by
+					Tiberius.
+				</p>
+				<h2 className="disclosure-heading">Privacy</h2>
+				<p>
+					Your photo stays on this device unless you create an invite link. Then the mission, its
 					place and your photo are saved on Cloudflare so the link can open on your friends' phones.
 					Anyone with the link can see them. To have an invite deleted, email{' '}
 					<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
@@ -81,19 +95,9 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 					</a>{' '}
 					(OpenStreetMap data), so a nearby landmark or street works better than your home address.
 				</p>
+				<h2 className="disclosure-heading">Credits</h2>
 				<p>
-					The drawn map is an original illustration. A real map comes from{' '}
-					<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
-						OpenFreeMap
-					</a>{' '}
-					<a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
-						© OpenMapTiles
-					</a>
-					, with data{' '}
-					<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-						© OpenStreetMap contributors
-					</a>
-					.
+					The drawn map is an original illustration. Real maps: <RealMapCredit />.
 				</p>
 			</details>
 		</section>
@@ -121,4 +125,21 @@ function mapNoteFor(
 	if (place !== null && isStillPainting) return `Loading the map of ${place.name}…`;
 	if (paintedImage.realMapFailed) return "The real map couldn't load, so the drawn map is shown.";
 	return null;
+}
+
+function RealMapCredit() {
+	return (
+		<>
+			<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
+				OpenFreeMap
+			</a>{' '}
+			<a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
+				© OpenMapTiles
+			</a>
+			, data{' '}
+			<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+				© OpenStreetMap contributors
+			</a>
+		</>
+	);
 }
