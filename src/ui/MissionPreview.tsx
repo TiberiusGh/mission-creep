@@ -59,8 +59,7 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 				/>
 			</div>
 			<p className="note">
-				Exports at {exportSize.width} × {exportSize.height} px ·{' '}
-				{mission.place === null ? 'map is an original illustration' : <RealMapCredit />}
+				Exports at {exportSize.width} × {exportSize.height} px
 			</p>
 			{mapNote !== null && (
 				<p className="note" role="status">
@@ -83,7 +82,18 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 					(OpenStreetMap data), so a nearby landmark or street works better than your home address.
 				</p>
 				<p>
-					A real map loads its pieces from OpenFreeMap: <RealMapCredit />.
+					The drawn map is an original illustration. A real map comes from{' '}
+					<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
+						OpenFreeMap
+					</a>{' '}
+					<a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
+						© OpenMapTiles
+					</a>
+					, with data{' '}
+					<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+						© OpenStreetMap contributors
+					</a>
+					.
 				</p>
 			</details>
 		</section>
@@ -111,22 +121,4 @@ function mapNoteFor(
 	if (place !== null && isStillPainting) return `Loading the map of ${place.name}…`;
 	if (paintedImage.realMapFailed) return "The real map couldn't load, so the drawn map is shown.";
 	return null;
-}
-
-function RealMapCredit() {
-	return (
-		<>
-			map{' '}
-			<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
-				OpenFreeMap
-			</a>{' '}
-			<a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
-				© OpenMapTiles
-			</a>
-			, data{' '}
-			<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-				© OpenStreetMap contributors
-			</a>
-		</>
-	);
 }
