@@ -11,7 +11,8 @@ The owner wants a shareable link: a friend opens it on their phone and sees the 
 
 **The link carries the mission itself.** The mission text, pin, colour, map theme and place go into the link after `#invite=`, as JSON encoded with URL-safe base64. Browsers never send the part after `#` to a server, so nothing is stored anywhere and our hosting never sees it.
 
-- **What's left out:** the photo (too big for a link) and the format (the invite page has its own layout).
+- **The photo, small:** a full photo is far too big for a link, so a 96×96 copy (WebP, or JPEG where the browser can't make WebP; about 2 KB) goes after `&photo=`, unless the creator unticks "Include a small copy of my photo". The PNG the creator shares already shows the photo, so this shares nothing new. The invite page only shows it if it really is a JPEG or WebP under 8 KB.
+- **What's left out:** the format (the invite page has its own layout).
 - **Untrusted input:** anyone can edit a link, so every value is checked when the page opens. Text is cut to the form's limits, unknown icons, colours and themes fall back to the defaults, and a bad place or a damaged link shows a "This invite link is broken" page. Nothing from the link is ever written into the page as HTML.
 - **Versioned:** the link holds `version: 1`, so a later format can still read or reject old links.
 - **Distance on the friend's device:** "How far is it?" asks for their location only when tapped, and works out the distance in the browser. The location goes nowhere.
@@ -26,7 +27,7 @@ The owner wants a shareable link: a friend opens it on their phone and sees the 
 
 - No server, no database and no personal data stored by us. The site stays static.
 - Anyone who has the link can read the mission and the place. The editor says so.
-- Links are long (about 550 characters for a full mission). Chat apps handle that fine, but they're ugly if seen.
+- Links are long: about 550 characters for a full mission, about 3,000 with the photo. WhatsApp, iMessage, Telegram, Messenger, Slack and email handle that; Discord's 2,000-character message limit doesn't, so leave the photo out there.
 - A link can't be changed or deleted after it's sent. Editing the mission makes a new link.
 - Link previews in chat apps show the site's general title, because the mission is after the `#` and preview robots don't see it.
 - RSVP stays in phase 2 and will need its own decision record and a backend.
