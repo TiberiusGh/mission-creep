@@ -8,22 +8,25 @@ import {
 	tagIcons,
 	type Mission
 } from './mission';
+import { concatenated } from '../lib/bytes';
+import { imageTypeOf } from '../lib/imageBytes';
 import type { Place } from './places';
 
 export type Invite = Omit<Mission, 'format' | 'place'> & { place: Place; photo: string | null };
 
 const inviteVersion = 1;
 const maxPhotoBytes = 8000;
+const maxMissionBytes = 4000;
 const placeNameLimit = 120;
 const coordinateDecimals = 5;
 const accentColours = accentPresets.map((preset) => preset.hex);
 
-export function inviteLinkFor(
+export async function inviteLinkFor(
 	mission: Mission,
 	place: Place,
 	pageUrl: string,
 	photo: Uint8Array | null
-): string {
+): Promise<string> {
 	const contents = {
 		version: inviteVersion,
 		title: mission.title,
@@ -42,7 +45,9 @@ export function inviteLinkFor(
 			longitude: roundedCoordinate(place.longitude)
 		}
 	};
-	const parameters = new URLSearchParams({ invite: base64UrlOfText(JSON.stringify(contents)) });
+	const parameters = new URLSearchParams({
+		invite: base64UrlOf(await compressed(JSON.stringify(contents)))
+	});
 	if (photo !== null) parameters.set('photo', base64UrlOf(photo));
 	const link = new URL('/', pageUrl);
 	link.hash = parameters.toString();
@@ -53,12 +58,13 @@ export function isInviteHash(hash: string): boolean {
 	return hashParameters(hash).has('invite');
 }
 
-export function inviteFromHash(hash: string): Invite | null {
+export async function inviteFromHash(hash: string): Promise<Invite | null> {
 	const parameters = hashParameters(hash);
 	const encodedInvite = parameters.get('invite');
 	if (encodedInvite === null) return null;
 	try {
-		const invite = inviteFromContents(JSON.parse(textOfBase64Url(encodedInvite)));
+		const json = await decompressedText(bytesOfBase64Url(encodedInvite));
+		const invite = inviteFromContents(JSON.parse(json));
 		if (invite === null) return null;
 		return { ...invite, photo: photoFrom(parameters.get('photo')) };
 	} catch {
@@ -111,13 +117,6 @@ function photoFrom(encoded: string | null): string | null {
 	}
 }
 
-function imageTypeOf(bytes: Uint8Array): 'image/jpeg' | 'image/webp' | null {
-	const header = binaryOf(bytes.subarray(0, 12));
-	if (header.startsWith('\xFF\xD8\xFF')) return 'image/jpeg';
-	if (header.startsWith('RIFF') && header.slice(8, 12) === 'WEBP') return 'image/webp';
-	return null;
-}
-
 function placeFrom(value: unknown): Place | null {
 	if (!isRecord(value)) return null;
 	const { name, latitude, longitude } = value;
@@ -147,19 +146,34 @@ function roundedCoordinate(value: number): number {
 	return Number(value.toFixed(coordinateDecimals));
 }
 
-function base64UrlOfText(text: string): string {
-	return base64UrlOf(new TextEncoder().encode(text));
+async function compressed(text: string): Promise<Uint8Array> {
+	const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+	return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-function textOfBase64Url(encoded: string): string {
-	return new TextDecoder('utf-8', { fatal: true }).decode(bytesOfBase64Url(encoded));
+async function decompressedText(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
+	const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+	const reader = stream.getReader();
+	const parts: Uint8Array[] = [];
+	let total = 0;
+	while (true) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		total += value.length;
+		if (total > maxMissionBytes) {
+			await reader.cancel();
+			throw new Error('The invite is longer than any mission can be.');
+		}
+		parts.push(value);
+	}
+	return new TextDecoder('utf-8', { fatal: true }).decode(concatenated(parts));
 }
 
 function base64UrlOf(bytes: Uint8Array): string {
 	return btoa(binaryOf(bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 }
 
-function bytesOfBase64Url(encoded: string): Uint8Array {
+function bytesOfBase64Url(encoded: string): Uint8Array<ArrayBuffer> {
 	const binary = atob(encoded.replaceAll('-', '+').replaceAll('_', '/'));
 	return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }

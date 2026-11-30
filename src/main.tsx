@@ -9,7 +9,7 @@ const rootElement = document.getElementById('root');
 if (rootElement === null) throw new Error('Missing #root element in index.html');
 
 const hash = window.location.hash;
-const page = isInviteHash(hash) ? <InvitePage invite={inviteFromHash(hash)} /> : <App />;
+const page = isInviteHash(hash) ? <InvitePage invite={await inviteFromHash(hash)} /> : <App />;
 
 window.addEventListener('hashchange', () => window.location.reload());
 
