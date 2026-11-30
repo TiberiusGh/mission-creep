@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { contactEmail } from '../config';
 import { inviteMissionOf } from '../mission/invite';
 import { saveInvite, type SavedInvite } from '../mission/inviteRequests';
 import type { Mission } from '../mission/mission';
@@ -98,13 +97,6 @@ export function InviteLinkButton({ mission, photo }: InviteLinkButtonProps) {
 			{creation !== null && creation.state !== 'saving' && (
 				<p className="note" role="status">
 					{creationProblem(creation.state)}
-				</p>
-			)}
-			{creation === null && (
-				<p className="note">
-					The mission{photo === null ? '' : ', your photo'} and the place are saved so the link
-					works. To have an invite deleted, email{' '}
-					<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
 				</p>
 			)}
 		</div>
