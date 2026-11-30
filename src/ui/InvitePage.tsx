@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
-import { authorProfileUrl } from '../config';
+import { authorProfileUrl, contactEmail } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
 import { directionsUrl, type Invite } from '../mission/invite';
 import { loadInvite, type LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
+import { invitePinPosition } from '../render/invitePin';
 import './App.css';
+import { BrandIcon } from './BrandIcon';
+import { ButtonGlyph } from './ButtonGlyph';
 import { IconGlyph } from './IconGlyph';
 import './InvitePage.css';
 import { InviteMap } from './InviteMap';
@@ -18,6 +21,8 @@ type DistanceLookup =
 
 type InviteLoad = { state: 'loading' } | LoadedInvite;
 
+const cardGapFromPin = 34;
+
 export function InvitePage({ code }: { code: string | null }) {
 	const load = useInviteLoad(code);
 
@@ -28,32 +33,13 @@ export function InvitePage({ code }: { code: string | null }) {
 
 	return (
 		<div className="invite-backdrop">
-			<InviteContent load={load} />
-			<footer className="invite-status-bar">
-				<a className="invite-status-bar-link" href="/">
-					New mission? Make one
-					<svg
-						width="10"
-						height="10"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2.6"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M5 12h14M13 6l6 6-6 6" />
-					</svg>
+			<header className="invite-top-bar">
+				<a className="invite-brand" href="/">
+					<BrandIcon size={22} />
+					<span className="invite-brand-name">Mission Creep</span>
 				</a>
-				<p className="invite-status-bar-small-print">
-					Made by{' '}
-					<a href={authorProfileUrl} target="_blank" rel="noreferrer">
-						Tiberius
-					</a>{' '}
-					· Not affiliated with Rockstar Games or Take-Two Interactive.
-				</p>
-			</footer>
+			</header>
+			<InviteContent load={load} />
 		</div>
 	);
 }
@@ -79,7 +65,7 @@ function InviteContent({ load }: { load: InviteLoad }) {
 	if (load.state === 'found') return <InviteDetails invite={load.invite} />;
 	if (load.state === 'loading') {
 		return (
-			<main className="invite invite-message">
+			<main className="invite-message">
 				<p className="invite-briefing" role="status">
 					Loading the mission…
 				</p>
@@ -104,6 +90,7 @@ function InviteContent({ load }: { load: InviteLoad }) {
 
 function InviteDetails({ invite }: { invite: Invite }) {
 	const [distance, setDistance] = useState<DistanceLookup>({ state: 'idle' });
+	const [aboutOpen, setAboutOpen] = useState(false);
 	const pinLabel = distance.state === 'found' ? distance.label : invite.pinLabel;
 
 	function locate() {
@@ -117,83 +104,129 @@ function InviteDetails({ invite }: { invite: Invite }) {
 
 	return (
 		<main className="invite">
-			<div className="invite-map-area">
+			<div className="invite-square">
 				<InviteMap invite={invite} pinLabel={pinLabel} />
-			</div>
-
-			<section className="invite-sheet">
-				<div className="invite-head">
-					<InvitePortrait invite={invite} />
-					<div>
-						<h1 className="invite-title">{invite.title}</h1>
-						{invite.tagLine !== '' && (
-							<p className="invite-tag">
-								<IconGlyph name={invite.tagIcon} size={15} />
-								{invite.tagLine}
-							</p>
-						)}
-					</div>
-				</div>
-				{invite.briefing !== '' && <p className="invite-briefing">{invite.briefing}</p>}
-
-				<ul className="invite-details">
-					{invite.pinLabel !== '' && (
-						<li>
-							<IconGlyph name="clock" size={18} />
-							{invite.pinLabel}
-						</li>
-					)}
-					<li>
-						<IconGlyph name="place" size={18} />
-						<div>
-							{invite.place.name}
-							<DistanceFromYou distance={distance} onLocate={locate} />
-						</div>
-					</li>
-				</ul>
-
-				<a
-					className="primary-button invite-go"
-					href={directionsUrl(invite.place)}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<svg
-						width="18"
-						height="18"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2.2"
-						strokeLinejoin="round"
-						aria-hidden="true"
+				<MissionCard invite={invite} />
+				<nav aria-label="Map actions" className="map-prompts">
+					<button
+						type="button"
+						className="map-prompt"
+						aria-expanded={aboutOpen}
+						aria-controls="invite-about"
+						onClick={() => setAboutOpen(true)}
 					>
-						<path d="M3 11l18-8-8 18-2-8z" />
-					</svg>
-					Set destination
-				</a>
-			</section>
+						About
+						<ButtonGlyph button="circle" />
+					</button>
+					<a className="map-prompt" href="/">
+						New mission
+						<ButtonGlyph button="triangle" />
+					</a>
+					<button
+						type="button"
+						className="map-prompt"
+						disabled={distance.state === 'locating'}
+						onClick={locate}
+					>
+						{distancePrompt(distance)}
+						<ButtonGlyph button="square" />
+					</button>
+					<a
+						className="map-prompt"
+						href={directionsUrl(invite.place)}
+						target="_blank"
+						rel="noreferrer"
+					>
+						Set destination
+						<ButtonGlyph button="cross" />
+					</a>
+				</nav>
+				{aboutOpen && <InviteAbout accent={invite.accent} onClose={() => setAboutOpen(false)} />}
+			</div>
 		</main>
 	);
 }
 
-function DistanceFromYou({
-	distance,
-	onLocate
-}: {
-	distance: DistanceLookup;
-	onLocate: () => void;
-}) {
-	if (distance.state === 'found') return <span className="invite-distance">{distance.label}</span>;
-	if (distance.state === 'locating') return <span className="invite-distance">Finding you…</span>;
+function MissionCard({ invite }: { invite: Invite }) {
+	const position = {
+		left: `calc(${invitePinPosition.x * 100}% + ${cardGapFromPin}px)`,
+		top: `${invitePinPosition.y * 100}%`
+	};
 	return (
-		<span className="invite-distance">
-			{distance.state === 'failed' && "Couldn't get your location. "}
-			<button type="button" className="text-button" onClick={onLocate}>
-				{distance.state === 'failed' ? 'Try again' : 'How far is it?'}
-			</button>
-			<small>Your location stays on this device.</small>
-		</span>
+		<section className="invite-card" style={position} aria-label="Mission">
+			<div className="invite-card-bar" style={{ background: invite.accent }} />
+			<div className="invite-card-body">
+				<div className="invite-card-head">
+					<InvitePortrait invite={invite} />
+					<h1 className="invite-card-title">{invite.title}</h1>
+				</div>
+				{invite.tagLine !== '' && (
+					<p className="invite-card-tag">
+						<IconGlyph name={invite.tagIcon} size={13} />
+						{invite.tagLine}
+					</p>
+				)}
+				{invite.briefing !== '' && <p className="invite-card-briefing">{invite.briefing}</p>}
+			</div>
+		</section>
+	);
+}
+
+function InviteAbout({ accent, onClose }: { accent: string; onClose: () => void }) {
+	return (
+		<section id="invite-about" className="invite-about" aria-labelledby="invite-about-title">
+			<div className="invite-card-bar" style={{ background: accent }} />
+			<div className="invite-about-body">
+				<div className="invite-about-head">
+					<h2 id="invite-about-title" className="invite-about-title">
+						About
+					</h2>
+					<button type="button" className="map-prompt" autoFocus onClick={onClose}>
+						Back
+						<ButtonGlyph button="circle" />
+					</button>
+				</div>
+				<h3 className="about-heading">What this is</h3>
+				<p>
+					Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a
+					mission card on a map. Share it as an image, or as an invite link with directions. Made by{' '}
+					<a href={authorProfileUrl} target="_blank" rel="noreferrer">
+						Tiberius
+					</a>
+					.
+				</p>
+				<h3 className="about-heading">Privacy</h3>
+				<p>
+					This invite's mission, place and photo are saved on Cloudflare so the link works. Anyone
+					with the link can see them. To have it deleted, email{' '}
+					<a href={`mailto:${contactEmail}`}>{contactEmail}</a> with its link.
+				</p>
+				<p>"How far is it?" uses your location on this device only. It's never sent anywhere.</p>
+				<h3 className="about-heading">Credits</h3>
+				<p>
+					Maps:{' '}
+					<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
+						OpenFreeMap
+					</a>{' '}
+					<a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
+						© OpenMapTiles
+					</a>
+					, data{' '}
+					<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+						© OpenStreetMap contributors
+					</a>
+					. Button symbols:{' '}
+					<a href="https://kenney.nl/assets/input-prompts" target="_blank" rel="noreferrer">
+						Input Prompts by Kenney
+					</a>{' '}
+					(CC0).
+				</p>
+				<p className="invite-about-small-print">
+					Not affiliated with Rockstar Games, Take-Two Interactive or Sony Interactive
+					Entertainment.
+				</p>
+			</div>
+		</section>
 	);
 }
 
@@ -211,12 +244,12 @@ function PortraitContent({ invite }: { invite: Invite }) {
 		return <img className="invite-portrait-photo" src={invite.photoUrl} alt="" />;
 	}
 	if (invite.pinStyle === 'initials') return invite.pinInitials;
-	return <IconGlyph name={invite.pinIcon} size={28} />;
+	return <IconGlyph name={invite.pinIcon} size={20} />;
 }
 
 function MessagePage({ title, text }: { title: string; text: string }) {
 	return (
-		<main className="invite invite-message">
+		<main className="invite-message">
 			<h1 className="invite-title">{title}</h1>
 			<p className="invite-briefing">{text}</p>
 			<a className="primary-button invite-go" href="/">
@@ -224,6 +257,12 @@ function MessagePage({ title, text }: { title: string; text: string }) {
 			</a>
 		</main>
 	);
+}
+
+function distancePrompt(distance: DistanceLookup): string {
+	if (distance.state === 'locating') return 'Finding you…';
+	if (distance.state === 'failed') return 'Try again';
+	return 'How far is it?';
 }
 
 function distanceTo(place: Place, position: GeolocationPosition): string {
