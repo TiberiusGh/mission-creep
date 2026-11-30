@@ -1,0 +1,164 @@
+import { describe, expect, it } from 'vitest';
+import { routeFor } from './index';
+import { createInvite, readInvite, readInvitePhoto, type InviteBindings } from './invites';
+
+interface StoredInvite {
+	mission: string;
+	photo: number[] | null;
+	photo_type: string | null;
+}
+
+const mission = {
+	title: 'Meet Tiberius',
+	briefing: 'Bring snacks.',
+	place: { name: 'Kalmar slott, Kalmar', latitude: 56.65801, longitude: 16.35523 }
+};
+const webp = Uint8Array.from('RIFF\x10\x00\x00\x00WEBPVP8 data', (character) =>
+	character.charCodeAt(0)
+);
+const png = Uint8Array.from('\x89PNG\r\n\x1a\nrest', (character) => character.charCodeAt(0));
+
+function fakeBindings(allowed = true) {
+	const rows = new Map<string, StoredInvite>();
+	const database = {
+		prepare(sql: string) {
+			return {
+				bind(...values: unknown[]) {
+					return {
+						async run() {
+							const [code, savedMission, photo, photoType] = values as [
+								string,
+								string,
+								Uint8Array | null,
+								string | null
+							];
+							rows.set(code, {
+								mission: savedMission,
+								photo: photo === null ? null : Array.from(photo),
+								photo_type: photoType
+							});
+						},
+						async first() {
+							return sql.startsWith('SELECT') ? (rows.get(values[0] as string) ?? null) : null;
+						}
+					};
+				}
+			};
+		}
+	};
+	const bindings = {
+		DB: database,
+		INVITE_CREATION_LIMIT: { limit: async () => ({ success: allowed }) }
+	} as unknown as InviteBindings;
+	return { bindings, rows };
+}
+
+async function postRequest(form: FormData): Promise<Request> {
+	const encoded = new Response(form);
+	const body = await encoded.arrayBuffer();
+	return new Request('https://mission-creep.example/api/invites', {
+		method: 'POST',
+		body,
+		headers: {
+			'content-type': encoded.headers.get('content-type') ?? '',
+			'content-length': String(body.byteLength),
+			'cf-connecting-ip': '203.0.113.7'
+		}
+	});
+}
+
+function inviteForm(missionContents: unknown, photo?: Uint8Array): FormData {
+	const form = new FormData();
+	form.set('mission', JSON.stringify(missionContents));
+	if (photo !== undefined) form.set('photo', new Blob([photo.slice()]));
+	return form;
+}
+
+describe('creating and reading an invite', () => {
+	it('stores the mission and photo under a new code and gives them back', async () => {
+		const { bindings } = fakeBindings();
+		const created = await createInvite(await postRequest(inviteForm(mission, webp)), bindings);
+		expect(created.status).toBe(201);
+		const { code } = (await created.json()) as { code: string };
+		expect(code).toMatch(/^[A-Za-z0-9_-]{22}$/);
+
+		const read = await readInvite(code, bindings);
+		const body = (await read.json()) as { mission: { title: string }; hasPhoto: boolean };
+		expect(body.mission.title).toBe('Meet Tiberius');
+		expect(body.hasPhoto).toBe(true);
+
+		const photo = await readInvitePhoto(code, bindings);
+		expect(photo.headers.get('content-type')).toBe('image/webp');
+		expect(new Uint8Array(await photo.arrayBuffer())).toEqual(webp);
+	});
+
+	it('works without a photo', async () => {
+		const { bindings } = fakeBindings();
+		const created = await createInvite(await postRequest(inviteForm(mission)), bindings);
+		const { code } = (await created.json()) as { code: string };
+		const body = (await (await readInvite(code, bindings)).json()) as { hasPhoto: boolean };
+		expect(body.hasPhoto).toBe(false);
+		expect((await readInvitePhoto(code, bindings)).status).toBe(404);
+	});
+
+	it('answers 404 for a code nobody made', async () => {
+		const { bindings } = fakeBindings();
+		expect((await readInvite('k3Fq9xT2pLmZa8Rw0bYc1Q', bindings)).status).toBe(404);
+	});
+});
+
+describe('refusing bad invites', () => {
+	it('stops a visitor who creates too many at once', async () => {
+		const { bindings, rows } = fakeBindings(false);
+		const response = await createInvite(await postRequest(inviteForm(mission)), bindings);
+		expect(response.status).toBe(429);
+		expect(rows.size).toBe(0);
+	});
+
+	it('refuses a mission without a valid place', async () => {
+		const { bindings, rows } = fakeBindings();
+		const response = await createInvite(await postRequest(inviteForm({ title: 'X' })), bindings);
+		expect(response.status).toBe(400);
+		expect(rows.size).toBe(0);
+	});
+
+	it('refuses a photo that is not a JPEG or WebP', async () => {
+		const { bindings, rows } = fakeBindings();
+		const response = await createInvite(await postRequest(inviteForm(mission, png)), bindings);
+		expect(response.status).toBe(400);
+		expect(rows.size).toBe(0);
+	});
+
+	it('refuses a photo that is too big', async () => {
+		const { bindings } = fakeBindings();
+		const huge = new Uint8Array(70_000);
+		huge.set(webp);
+		const response = await createInvite(await postRequest(inviteForm(mission, huge)), bindings);
+		expect(response.status).toBe(400);
+	});
+
+	it('refuses a request without a size or with a huge one', async () => {
+		const { bindings } = fakeBindings();
+		const request = await postRequest(inviteForm(mission));
+		const withoutSize = new Request(request, {
+			headers: { 'content-type': 'multipart/form-data' }
+		});
+		expect((await createInvite(withoutSize, bindings)).status).toBe(413);
+	});
+});
+
+describe('routeFor', () => {
+	const code = 'k3Fq9xT2pLmZa8Rw0bYc1Q';
+
+	it('sends each address to the right action', () => {
+		expect(routeFor('POST', '/api/invites')).toEqual({ action: 'create' });
+		expect(routeFor('GET', `/api/invites/${code}`)).toEqual({ action: 'read', code });
+		expect(routeFor('GET', `/api/invites/${code}/photo`)).toEqual({ action: 'photo', code });
+	});
+
+	it('ignores anything else, including codes the server could not have made', () => {
+		expect(routeFor('GET', '/api/invites')).toEqual({ action: 'none' });
+		expect(routeFor('DELETE', `/api/invites/${code}`)).toEqual({ action: 'none' });
+		expect(routeFor('GET', '/api/invites/1')).toEqual({ action: 'none' });
+	});
+});

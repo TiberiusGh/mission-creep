@@ -12,7 +12,10 @@
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"test": "vitest run",
-		"test:watch": "vitest"
+		"test:watch": "vitest",
+		"types:worker": "wrangler types",
+		"db:migrate:local": "wrangler d1 migrations apply mission-creep --local",
+		"db:migrate:remote": "wrangler d1 migrations apply mission-creep --remote"
 	},
 	"dependencies": {
 		"maplibre-gl": "^6.20.0",
@@ -20,6 +23,7 @@
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
+		"@cloudflare/vite-plugin": "^1.70.2",
 		"@eslint/js": "^10.0.1",
 		"@types/node": "^26.6.6",
 		"@types/react": "^19.3.0",

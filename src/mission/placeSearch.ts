@@ -1,3 +1,4 @@
+import { isRecord } from '../lib/isRecord';
 import type { Place } from './places';
 
 const photonUrl = 'https://photon.komoot.io/api/';
@@ -77,10 +78,6 @@ function placeFromFeature(feature: unknown): Place | null {
 	const name = placeName(feature.properties);
 	if (name === '') return null;
 	return { name, latitude, longitude };
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-	return typeof value === 'object' && value !== null;
 }
 
 function textOf(value: unknown): string {

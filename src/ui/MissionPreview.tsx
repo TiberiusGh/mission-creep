@@ -1,3 +1,4 @@
+import { contactEmail } from '../config';
 import { useEffect, useState, type RefObject } from 'react';
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
 import type { Place } from '../mission/places';
@@ -68,11 +69,11 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 			)}
 			<details className="disclosure">
 				<summary>Privacy and credits</summary>
-				<p>Your photo stays on this device. It's never uploaded.</p>
 				<p>
-					An invite link carries the mission and its place inside the link itself, so nothing is
-					stored on a server. Anyone you send it to can read them. If you include your photo, a
-					small copy of it goes in the link too.
+					Your photo stays on this device, unless you create an invite link. Then the mission, its
+					place and your photo are saved on Cloudflare so the link can open on your friends' phones.
+					Anyone with the link can see them. To have an invite deleted, email{' '}
+					<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
 				</p>
 				<p>
 					While you type in the place search, your text goes to{' '}

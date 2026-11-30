@@ -1,7 +1,7 @@
 # 0010. Invite links without a server
 
 - **Date:** 2026-11-30
-- **Status:** Accepted. Moves invite links from phase 2 into phase 1, without RSVP. Builds on [0003](0003-no-backend-in-phase-1.md): still no backend.
+- **Status:** Superseded by [0011](0011-invites-stored-in-cloudflare-d1.md): invites are stored in Cloudflare D1 and links are short. Moved invite links from phase 2 into phase 1, without RSVP.
 
 ## Context
 
