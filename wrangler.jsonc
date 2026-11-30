@@ -13,7 +13,7 @@
 		{
 			"binding": "DB",
 			"database_name": "mission-creep",
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "ba72a2ce-0dc6-4bf3-a0f2-f79971ebdcb5",
 			"migrations_dir": "migrations"
 		}
 	],
