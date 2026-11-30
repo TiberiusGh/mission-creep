@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { authorProfileUrl } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
@@ -79,7 +79,7 @@ function InviteContent({ load }: { load: InviteLoad }) {
 	if (load.state === 'found') return <InviteDetails invite={load.invite} />;
 	if (load.state === 'loading') {
 		return (
-			<main className="invite invite-message">
+			<main className="invite-message">
 				<p className="invite-briefing" role="status">
 					Loading the mission…
 				</p>
@@ -104,6 +104,7 @@ function InviteContent({ load }: { load: InviteLoad }) {
 
 function InviteDetails({ invite }: { invite: Invite }) {
 	const [distance, setDistance] = useState<DistanceLookup>({ state: 'idle' });
+	const cardRef = useRef<HTMLElement>(null);
 	const pinLabel = distance.state === 'found' ? distance.label : invite.pinLabel;
 
 	function locate() {
@@ -118,60 +119,63 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	return (
 		<main className="invite">
 			<div className="invite-map-area">
-				<InviteMap invite={invite} pinLabel={pinLabel} />
+				<InviteMap invite={invite} pinLabel={pinLabel} cardRef={cardRef} />
 			</div>
 
-			<section className="invite-sheet">
-				<div className="invite-head">
-					<InvitePortrait invite={invite} />
-					<div>
-						<h1 className="invite-title">{invite.title}</h1>
-						{invite.tagLine !== '' && (
-							<p className="invite-tag">
-								<IconGlyph name={invite.tagIcon} size={15} />
-								{invite.tagLine}
-							</p>
-						)}
-					</div>
-				</div>
-				{invite.briefing !== '' && <p className="invite-briefing">{invite.briefing}</p>}
-
-				<ul className="invite-details">
-					{invite.pinLabel !== '' && (
-						<li>
-							<IconGlyph name="clock" size={18} />
-							{invite.pinLabel}
-						</li>
-					)}
-					<li>
-						<IconGlyph name="place" size={18} />
+			<section className="invite-card" ref={cardRef}>
+				<div className="invite-card-bar" style={{ background: invite.accent }} />
+				<div className="invite-card-body">
+					<div className="invite-head">
+						<InvitePortrait invite={invite} />
 						<div>
-							{invite.place.name}
-							<DistanceFromYou distance={distance} onLocate={locate} />
+							<h1 className="invite-title">{invite.title}</h1>
+							{invite.tagLine !== '' && (
+								<p className="invite-tag">
+									<IconGlyph name={invite.tagIcon} size={15} />
+									{invite.tagLine}
+								</p>
+							)}
 						</div>
-					</li>
-				</ul>
+					</div>
+					{invite.briefing !== '' && <p className="invite-briefing">{invite.briefing}</p>}
 
-				<a
-					className="primary-button invite-go"
-					href={directionsUrl(invite.place)}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<svg
-						width="18"
-						height="18"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2.2"
-						strokeLinejoin="round"
-						aria-hidden="true"
+					<ul className="invite-details">
+						{invite.pinLabel !== '' && (
+							<li>
+								<IconGlyph name="clock" size={18} />
+								{invite.pinLabel}
+							</li>
+						)}
+						<li>
+							<IconGlyph name="place" size={18} />
+							<div>
+								{invite.place.name}
+								<DistanceFromYou distance={distance} onLocate={locate} />
+							</div>
+						</li>
+					</ul>
+
+					<a
+						className="primary-button invite-go"
+						href={directionsUrl(invite.place)}
+						target="_blank"
+						rel="noreferrer"
 					>
-						<path d="M3 11l18-8-8 18-2-8z" />
-					</svg>
-					Set destination
-				</a>
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="2.2"
+							strokeLinejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M3 11l18-8-8 18-2-8z" />
+						</svg>
+						Set destination
+					</a>
+				</div>
 			</section>
 		</main>
 	);
@@ -216,7 +220,7 @@ function PortraitContent({ invite }: { invite: Invite }) {
 
 function MessagePage({ title, text }: { title: string; text: string }) {
 	return (
-		<main className="invite invite-message">
+		<main className="invite-message">
 			<h1 className="invite-title">{title}</h1>
 			<p className="invite-briefing">{text}</p>
 			<a className="primary-button invite-go" href="/">

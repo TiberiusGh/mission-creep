@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { textColorOnAccent } from '../lib/contrast';
 import type { Invite } from '../mission/invite';
 import { iconPaths } from '../render/icons';
+import type { InviteMapHandle } from '../render/inviteMap';
 
 const pinRadius = 18;
 const pinTipY = 24;
@@ -14,9 +15,10 @@ const ringSegmentAngle = Math.PI / 2 - ringGapAngle;
 interface InviteMapProps {
 	invite: Invite;
 	pinLabel: string;
+	cardRef: RefObject<HTMLElement | null>;
 }
 
-export function InviteMap({ invite, pinLabel }: InviteMapProps) {
+export function InviteMap({ invite, pinLabel, cardRef }: InviteMapProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [pinElement] = useState(pinHolder);
 	const [failed, setFailed] = useState(false);
@@ -24,20 +26,27 @@ export function InviteMap({ invite, pinLabel }: InviteMapProps) {
 
 	useEffect(() => {
 		const container = containerRef.current;
+		const card = cardRef.current;
 		if (container === null) return;
-		let removeMap: (() => void) | null = null;
+		let map: InviteMapHandle | null = null;
 		let cancelled = false;
+		const keepPinAboveCard = () => map?.coverBottom(heightCoveredBy(card));
+		const cardWatcher = new ResizeObserver(keepPinAboveCard);
+		if (card !== null) cardWatcher.observe(card);
+		window.addEventListener('resize', keepPinAboveCard);
 		import('../render/inviteMap')
 			.then(({ showInviteMap }) => {
 				if (cancelled) return;
-				removeMap = showInviteMap(container, pinElement, place, mapTheme);
+				map = showInviteMap(container, pinElement, place, mapTheme, heightCoveredBy(card));
 			})
 			.catch(() => setFailed(true));
 		return () => {
 			cancelled = true;
-			if (removeMap !== null) removeMap();
+			cardWatcher.disconnect();
+			window.removeEventListener('resize', keepPinAboveCard);
+			map?.remove();
 		};
-	}, [place, mapTheme, pinElement]);
+	}, [place, mapTheme, pinElement, cardRef]);
 
 	return (
 		<>
@@ -46,6 +55,12 @@ export function InviteMap({ invite, pinLabel }: InviteMapProps) {
 			{createPortal(<InvitePin invite={invite} label={pinLabel} />, pinElement)}
 		</>
 	);
+}
+
+function heightCoveredBy(card: HTMLElement | null): number {
+	if (card === null) return 0;
+	const cardTop = card.getBoundingClientRect().top + window.scrollY;
+	return Math.max(0, window.innerHeight - cardTop);
 }
 
 function pinHolder(): HTMLDivElement {
