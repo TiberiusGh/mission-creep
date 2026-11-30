@@ -11,7 +11,7 @@ A short link needs the invite stored somewhere. The owner prefers to start small
 
 ## Decision
 
-**A Cloudflare Worker in front of the static site, with a D1 database.** Invites are saved when the creator taps "Create invite link", and the link is `/i/<code>`.
+**A Cloudflare Worker in front of the static site, with a D1 database** created with `--jurisdiction eu`, so invites and photos are stored only in EU data centres. Invites are saved when the creator taps "Create invite link", and the link is `/i/<code>`.
 
 - **Code:** 16 random bytes from `crypto.getRandomValues`, written as 22 URL-safe characters. Counting IDs (1, 2, 3…) would let anyone walk through every invite, because the link is the only key. There's no endpoint that lists invites.
 - **Endpoints:** `POST /api/invites` (create), `GET /api/invites/<code>` (the mission), `GET /api/invites/<code>/photo` (the photo). The Worker only runs for `/api/*`. Everything else is static files, and `/i/<code>` gets the app's page, which reads the code from the address.
