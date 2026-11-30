@@ -9,7 +9,9 @@ import {
 } from '../mission/mission';
 import { normalisedQuery, suggestPlaces } from '../mission/placeSearch';
 import { randomPlaceOtherThan, type Place } from '../mission/places';
-import { iconPaths, type IconName } from '../render/icons';
+import type { IconName } from '../render/icons';
+import { IconGlyph } from './IconGlyph';
+import { InviteLinkButton } from './InviteLinkButton';
 
 type EditableMission = Pick<
 	Mission,
@@ -31,6 +33,7 @@ interface MissionFormProps {
 	mission: EditableMission;
 	animateReveals: boolean;
 	hasPortrait: boolean;
+	invitePhoto: Uint8Array | null;
 	onChange: (changes: Partial<EditableMission>) => void;
 	onPortraitChosen: (file: File) => void;
 	canShare: boolean;
@@ -75,6 +78,7 @@ export function MissionForm({
 	mission,
 	animateReveals,
 	hasPortrait,
+	invitePhoto,
 	onChange,
 	onPortraitChosen,
 	canShare,
@@ -274,6 +278,7 @@ export function MissionForm({
 			</fieldset>
 
 			<ExportButtons canShare={canShare} onShare={onShare} onDownload={onDownload} />
+			<InviteLinkButton mission={mission} photo={invitePhoto} />
 		</form>
 	);
 }
@@ -363,24 +368,6 @@ function IconChoices<Name extends IconName>({
 				))}
 			</div>
 		</fieldset>
-	);
-}
-
-function IconGlyph({ name }: { name: IconName }) {
-	return (
-		<svg
-			width="20"
-			height="20"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="2"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			aria-hidden="true"
-		>
-			<path d={iconPaths[name]} />
-		</svg>
 	);
 }
 

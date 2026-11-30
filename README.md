@@ -17,20 +17,20 @@ People already edit game screenshots by hand to make joke missions ("BUY AN ESP3
 | File | What it shows |
 |---|---|
 | [`design/image-maker.html`](design/image-maker.html) | Phase 1: the image maker. Open it in a browser. It's interactive: type in the form, add a photo, switch formats. |
-| [`design/invite-page.html`](design/invite-page.html) | Phase 2: the invite page a friend opens on their phone. |
+| [`design/invite-page.html`](design/invite-page.html) | The invite page a friend opens on their phone. Built in phase 1 without RSVP; RSVP is phase 2. |
 
 The live design canvas (private to the owner) is at https://claude.ai/artifact/1pc3M7TsAeufbUyfyqrLRh
 
 The files in `design/` are visual references for layout, spacing, colours and tone. They are not production code. Match their look; don't copy their structure.
 
-Not in the mockups yet, but in scope for phase 1: icon pins, tag-line icons, the night map theme and example missions (see the scope below).
+Not in the mockups yet, but in scope for phase 1: icon pins, tag-line icons and the night map theme (see the scope below).
 
 ---
 
 ## Phases
 
-1. **Phase 1, image maker (MVP).** Everything runs in the browser. Make a mission, download or share a PNG. No backend.
-2. **Phase 2, invite links (later).** The same mission plus a real place. The link opens a page with a real map, a **Set destination** button (Google Maps directions) and RSVP buttons. Needs a backend.
+1. **Phase 1, image maker (MVP).** Everything runs in the browser. Make a mission, download or share a PNG, or copy an invite link. No backend: the invite link carries the mission inside itself ([ADR 0010](docs/adr/0010-invite-links-without-a-server.md)).
+2. **Phase 2, RSVP (later).** "I'm in" or "Can't make it" on the invite page, with the answers shown to the creator. Needs a backend.
 
 Only phase 1 is being built now.
 
@@ -52,13 +52,12 @@ Only phase 1 is being built now.
 - [ ] **Map themes:** Day and Night (original illustrations)
 - [ ] **Real map:** a real place in our own GTA VI-like style, found by address with suggestions while typing (komoot's Photon: after 3 letters and a short pause, stale requests cancelled, results remembered) or picked with Random place; "© OpenStreetMap contributors" on every image that uses it
 - [ ] **Accent colour:** 3 presets, the game's mission colours
-- [ ] **Example missions:** one tap fills the form (see the list below)
 - [ ] **Download PNG.** File name is the title as a slug, e.g. `meet-tiberius.png`
 - [ ] **Share** via the Web Share API with the image file when `navigator.canShare({ files })` is true; otherwise download
+- [ ] **Invite link:** once a real place is picked, "Copy invite link" makes a link that carries the mission and the place after the `#` (never sent to a server), plus a small copy of the photo (96 px) unless "Include a small copy of my photo" is unticked. The mission is compressed, so a link is about 400 characters without the photo and about 2,800 with it (too long for a Discord message; a better answer comes later). It opens the invite page: the real map with the pin and scattered map icons and squares (on land only, pinned to real spots), the mission details, "How far is it?" (worked out on the friend's device), **Set destination** (Google Maps driving directions) and "Make your own mission". A damaged link shows a friendly page.
 - [ ] **Watermark** in the bottom-right corner of every image: `made at <domain>` (one config constant)
 - [ ] **Footer:** "Not affiliated with Rockstar Games or Take-Two Interactive."
-- [ ] **Mobile first.** Works in iOS Safari and Android Chrome. Touch targets ≥ 44 px.
-- [ ] **Private by design.** No backend, no accounts, no uploads. Photos never leave the device. The address box sends the typed text to komoot's Photon search while typing (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this on the page, and credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever a real map shows.
+- [ ] **Private by design.** No backend, no accounts, no uploads. Photos are never uploaded. An invite link carries the mission, its place and (unless unticked) a small copy of the photo inside the link itself, readable by anyone who has it. The address box sends the typed text to komoot's Photon search while typing (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this on the page, and credit OpenFreeMap, OpenMapTiles and OpenStreetMap wherever a real map shows.
 
 ### Nice to have (only after the must-haves ship)
 
@@ -68,24 +67,7 @@ Only phase 1 is being built now.
 
 ### Out of scope for phase 1
 
-Accounts, saving missions on a server, invite links, public galleries or feeds. (Real maps moved into phase 1: see [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).)
-
----
-
-## Example missions
-
-These ship as one-tap examples.
-
-| Title | Tag line | Briefing | Pin |
-|---|---|---|---|
-| BUY AN ESP32 BOARD | ♥ Future you will appreciate this | Order a development board before the weekend project loses momentum. | bolt |
-| GET GROCERIES | 🕑 Before 18:00 | The fridge is empty and the crew is hungry. Get in, get the milk, get out. | cart |
-| MEET TIBERIUS | ⓘ Bring snacks | Having secured a grill and two bags of charcoal, meet Tiberius in the backyard before the burgers burn. | T |
-| TAKE OUT THE TRASH | ♥ The household will appreciate this | The bin is full and the neighbours are starting to notice. Handle it quietly. | heart |
-| THE FIKA HEIST | $ Six cinnamon buns | Infiltrate the bakery before closing and secure the goods. No witnesses. | coffee |
-| RETURN THE DRILL | ⓘ Overdue since spring | The neighbour has asked twice. Return the drill before it becomes a diplomatic incident. | wrench |
-
-(The symbols stand for the app's own tag-line icons; don't render emoji.)
+Accounts, saving missions on a server, RSVP, public galleries or feeds. (Real maps moved into phase 1: see [ADR 0008](docs/adr/0008-real-maps-in-phase-1-from-openstreetmap.md).)
 
 ---
 
@@ -181,7 +163,7 @@ pnpm exec wrangler dev  # serve dist/ the way Cloudflare will
 
 ```
 src/
-  mission/   model, defaults, example missions, validation
+  mission/   model, defaults, invite links, validation
   render/    layout.ts (pure), draw.ts (canvas), maps/ (day.svg, night.svg), icons/
   ui/        form, preview, format picker, export and share
   lib/       slug.ts, contrast.ts, wrapText.ts
@@ -197,23 +179,20 @@ docs/adr/    decision records (see docs/adr/README.md)
 A suggested order, not a contract. Work happens one GitHub issue at a time, written when the owner asks for it. The must-have checklist above says when phase 1 is done.
 
 1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts. Deploy to Cloudflare on every push. (Done.)
-2. Mission model, defaults and example missions, with tests.
+2. Mission model and defaults, with tests.
 3. `layout.ts` and `wrapText.ts` for all three formats, with tests.
 4. Canvas renderer: day map → pin → info box → watermark. Preview scaled with CSS.
 5. Form wired to state, with a live preview.
 6. Export PNG and Web Share.
-7. Night theme, icon pins, tag-line icons, accent presets, example missions.
-8. Mobile polish, an accessibility pass and the footer disclaimer.
+7. Night theme, icon pins, tag-line icons, accent presets.
+8. An accessibility pass and the footer disclaimer.
 
 ---
 
-## Phase 2: invite links (later, not now)
+## Phase 2: RSVP (later, not now)
 
-- A mission plus a real place (lat/lng and an address), stored server-side and opened through an unguessable link.
-- Page: a real map (MapLibre GL + OpenStreetMap vector tiles with a custom style), the pin, the info box, **Set destination** and RSVP.
-- Set destination opens Google Maps directions:
-  `https://www.google.com/maps/dir/?api=1&destination=LAT,LNG&travelmode=driving`
-- Needs: a backend and database, link-only missions by default, a delete link for the creator, abuse reporting, GDPR handling (addresses and photos are personal data), and the OpenStreetMap attribution.
+- "I'm in" and "Can't make it" on the invite page, and the creator sees the answers.
+- Needs: a backend and database, links that only work for people who have them, a delete link for the creator, abuse reporting, and GDPR handling (answers, addresses and photos are personal data). That will be a new decision record.
 
 ---
 

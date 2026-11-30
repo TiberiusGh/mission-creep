@@ -10,6 +10,8 @@ type Filter = NonNullable<FillLayer['filter']>;
 
 const source = 'openmaptiles';
 
+export const waterLayerIds = ['water', 'waterway'];
+
 export interface MapPalette {
 	land: string;
 	grass: string;
