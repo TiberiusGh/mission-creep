@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { inviteLinkFor } from '../mission/invite';
 import type { Mission } from '../mission/mission';
 
+const noPhotos: readonly Uint8Array[] = [];
+
 interface CopyAttempt {
 	link: string;
 	copied: boolean;
@@ -9,13 +11,13 @@ interface CopyAttempt {
 
 interface InviteLinkButtonProps {
 	mission: Mission;
-	photo: Uint8Array | null;
+	photos: readonly Uint8Array[];
 }
 
-export function InviteLinkButton({ mission, photo }: InviteLinkButtonProps) {
+export function InviteLinkButton({ mission, photos }: InviteLinkButtonProps) {
 	const [attempt, setAttempt] = useState<CopyAttempt | null>(null);
 	const [includePhoto, setIncludePhoto] = useState(true);
-	const link = useInviteLink(mission, includePhoto ? photo : null);
+	const link = useInviteLink(mission, includePhoto ? photos : noPhotos);
 
 	if (mission.place === null) {
 		return (
@@ -45,7 +47,7 @@ export function InviteLinkButton({ mission, photo }: InviteLinkButtonProps) {
 
 	return (
 		<div className="field-group">
-			{photo !== null && (
+			{photos.length > 0 && (
 				<label className="check-row">
 					<input
 						type="checkbox"
@@ -72,18 +74,18 @@ export function InviteLinkButton({ mission, photo }: InviteLinkButtonProps) {
 	);
 }
 
-function useInviteLink(mission: Mission, photo: Uint8Array | null): string | null {
+function useInviteLink(mission: Mission, photos: readonly Uint8Array[]): string | null {
 	const [link, setLink] = useState<string | null>(null);
 	useEffect(() => {
 		const place = mission.place;
 		if (place === null) return;
 		let cancelled = false;
-		inviteLinkFor(mission, place, window.location.href, photo).then((made) => {
+		inviteLinkFor(mission, place, window.location.href, photos).then((made) => {
 			if (!cancelled) setLink(made);
 		});
 		return () => {
 			cancelled = true;
 		};
-	}, [mission, photo]);
+	}, [mission, photos]);
 	return mission.place === null ? null : link;
 }

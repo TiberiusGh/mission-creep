@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { slug } from '../lib/slug';
 import { defaultMission, type Mission } from '../mission/mission';
-import { portraitThumbnail } from '../render/portraitThumbnail';
+import { portraitThumbnails } from '../render/portraitThumbnail';
 import './App.css';
 import { MissionForm } from './MissionForm';
 import { MissionPreview } from './MissionPreview';
@@ -10,7 +10,7 @@ export function App() {
 	const [mission, setMission] = useState<Mission>(defaultMission);
 	const [hasEdited, setHasEdited] = useState(false);
 	const [portrait, setPortrait] = useState<ImageBitmap | null>(null);
-	const [invitePhoto, setInvitePhoto] = useState<Uint8Array | null>(null);
+	const [invitePhotos, setInvitePhotos] = useState<readonly Uint8Array[]>([]);
 	const [canShareFiles] = useState(browserCanShareFiles);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -22,7 +22,7 @@ export function App() {
 	async function choosePortrait(file: File) {
 		const image = await createImageBitmap(file);
 		setPortrait(image);
-		setInvitePhoto(await portraitThumbnail(image));
+		setInvitePhotos(await portraitThumbnails(image));
 	}
 
 	async function currentImage(): Promise<File | null> {
@@ -68,7 +68,7 @@ export function App() {
 					animateReveals={hasEdited}
 					mission={mission}
 					hasPortrait={portrait !== null}
-					invitePhoto={invitePhoto}
+					invitePhotos={invitePhotos}
 					onChange={updateMission}
 					onPortraitChosen={choosePortrait}
 					canShare={canShareFiles}

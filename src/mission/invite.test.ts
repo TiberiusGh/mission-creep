@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { directionsUrl, inviteFromHash, inviteLinkFor, isInviteHash } from './invite';
+import {
+	directionsUrl,
+	inviteFromHash,
+	inviteLinkFor,
+	isInviteHash,
+	maxLinkLength,
+	photoThatFits
+} from './invite';
 import { defaultMission, type Mission } from './mission';
 
 const kalmarCastle = {
@@ -33,7 +40,7 @@ const validContents = {
 
 describe('inviteLinkFor', () => {
 	it('links to the front page with the invite after the #', async () => {
-		const link = await inviteLinkFor(mission, kalmarCastle, pageUrl, null);
+		const link = await inviteLinkFor(mission, kalmarCastle, pageUrl, []);
 		expect(link.startsWith('https://mission-creep.example/#invite=')).toBe(true);
 	});
 
@@ -46,12 +53,12 @@ describe('inviteLinkFor', () => {
 				.repeat(3)
 				.slice(0, 160)
 		};
-		const link = await inviteLinkFor(longest, kalmarCastle, pageUrl, null);
+		const link = await inviteLinkFor(longest, kalmarCastle, pageUrl, []);
 		expect(link.length).toBeLessThan(500);
 	});
 
 	it('uses only characters that survive being pasted into a chat', async () => {
-		const link = await inviteLinkFor(mission, kalmarCastle, pageUrl, null);
+		const link = await inviteLinkFor(mission, kalmarCastle, pageUrl, []);
 		expect(hashOf(link).slice('#invite='.length)).toMatch(/^[A-Za-z0-9_-]+$/);
 	});
 });
@@ -59,7 +66,7 @@ describe('inviteLinkFor', () => {
 describe('inviteFromHash', () => {
 	it('reads back the mission, without the format', async () => {
 		const invite = await inviteFromHash(
-			hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, null))
+			hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, []))
 		);
 		expect(invite).toMatchObject({
 			title: 'Fika på slottet',
@@ -78,7 +85,7 @@ describe('inviteFromHash', () => {
 
 	it('keeps the place to about a metre', async () => {
 		const invite = await inviteFromHash(
-			hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, null))
+			hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, []))
 		);
 		expect(invite?.place).toEqual({
 			name: 'Kalmar slott, Kalmar',
@@ -89,17 +96,17 @@ describe('inviteFromHash', () => {
 
 	it('has no photo unless one was added', async () => {
 		const invite = await inviteFromHash(
-			hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, null))
+			hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, []))
 		);
 		expect(invite?.photo).toBeNull();
 	});
 
 	it('carries a small JPEG or WebP photo as an image the page can show', async () => {
-		const link = await inviteLinkFor(mission, kalmarCastle, pageUrl, tinyJpeg);
+		const link = await inviteLinkFor(mission, kalmarCastle, pageUrl, [tinyJpeg]);
 		expect((await inviteFromHash(hashOf(link)))?.photo).toBe(
 			`data:image/jpeg;base64,${btoa('\xFF\xD8\xFF\xE0rest')}`
 		);
-		const webpLink = await inviteLinkFor(mission, kalmarCastle, pageUrl, tinyWebp);
+		const webpLink = await inviteLinkFor(mission, kalmarCastle, pageUrl, [tinyWebp]);
 		expect(
 			(await inviteFromHash(hashOf(webpLink)))?.photo?.startsWith('data:image/webp;base64,')
 		).toBe(true);
@@ -108,14 +115,14 @@ describe('inviteFromHash', () => {
 	it('drops a photo that is not a JPEG or WebP, or is too big, but keeps the mission', async () => {
 		const svg = new TextEncoder().encode('<svg onload="alert(1)"/>');
 		const svgInvite = await inviteFromHash(
-			hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, svg))
+			hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, [svg]))
 		);
 		expect(svgInvite?.title).toBe('Fika på slottet');
 		expect(svgInvite?.photo).toBeNull();
 		const huge = new Uint8Array(20000);
 		huge.set(tinyJpeg);
 		expect(
-			(await inviteFromHash(hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, huge))))
+			(await inviteFromHash(hashOf(await inviteLinkFor(mission, kalmarCastle, pageUrl, [huge]))))
 				?.photo
 		).toBeNull();
 	});
@@ -162,6 +169,33 @@ describe('inviteFromHash', () => {
 		expect(invite?.accent).toBe(defaultMission.accent);
 		expect(invite?.mapTheme).toBe('day');
 		expect(invite?.briefing).toBe('');
+	});
+});
+
+describe('photo choices', () => {
+	function photoOfLength(length: number): Uint8Array {
+		const photo = new Uint8Array(length);
+		photo.set(tinyJpeg);
+		return photo;
+	}
+
+	it('takes the best photo that still fits', () => {
+		const choices = [photoOfLength(1500), photoOfLength(1100), photoOfLength(700)];
+		expect(photoThatFits(choices, 1500)).toBe(choices[1]);
+	});
+
+	it('takes the smallest photo when none fits, and nothing when there is none', () => {
+		const choices = [photoOfLength(1500), photoOfLength(1100)];
+		expect(photoThatFits(choices, 100)).toBe(choices[1]);
+		expect(photoThatFits([], 1000)).toBeNull();
+	});
+
+	it(`keeps a link with a photo within ${maxLinkLength} characters`, async () => {
+		const choices = [1800, 1500, 1300, 1150, 1000, 850, 700].map(photoOfLength);
+		const link = await inviteLinkFor(mission, kalmarCastle, pageUrl, choices);
+		expect(link.length).toBeLessThanOrEqual(maxLinkLength);
+		expect(link.length).toBeGreaterThan(maxLinkLength - 250);
+		expect((await inviteFromHash(hashOf(link)))?.photo).not.toBeNull();
 	});
 });
 

@@ -33,7 +33,7 @@ interface MissionFormProps {
 	mission: EditableMission;
 	animateReveals: boolean;
 	hasPortrait: boolean;
-	invitePhoto: Uint8Array | null;
+	invitePhotos: readonly Uint8Array[];
 	onChange: (changes: Partial<EditableMission>) => void;
 	onPortraitChosen: (file: File) => void;
 	canShare: boolean;
@@ -78,7 +78,7 @@ export function MissionForm({
 	mission,
 	animateReveals,
 	hasPortrait,
-	invitePhoto,
+	invitePhotos,
 	onChange,
 	onPortraitChosen,
 	canShare,
@@ -278,7 +278,7 @@ export function MissionForm({
 			</fieldset>
 
 			<ExportButtons canShare={canShare} onShare={onShare} onDownload={onDownload} />
-			<InviteLinkButton mission={mission} photo={invitePhoto} />
+			<InviteLinkButton mission={mission} photos={invitePhotos} />
 		</form>
 	);
 }
