@@ -46,10 +46,6 @@ function InviteDetails({ invite }: { invite: Invite }) {
 		<main className="invite">
 			<div className="invite-map-area">
 				<InviteMap invite={invite} pinLabel={pinLabel} />
-				<p className="invite-banner">
-					<span className="invite-banner-dot" />
-					You've been sent a mission
-				</p>
 			</div>
 
 			<section className="invite-sheet">
@@ -135,13 +131,16 @@ function InvitePortrait({ invite }: { invite: Invite }) {
 	const color = textColorOnAccent(invite.accent);
 	return (
 		<div className="invite-portrait" style={{ background: invite.accent, color }}>
-			{invite.pinStyle === 'initials' ? (
-				invite.pinInitials
-			) : (
-				<IconGlyph name={invite.pinIcon} size={28} />
-			)}
+			<PortraitContent invite={invite} />
 		</div>
 	);
+}
+
+function PortraitContent({ invite }: { invite: Invite }) {
+	if (invite.photo !== null)
+		return <img className="invite-portrait-photo" src={invite.photo} alt="" />;
+	if (invite.pinStyle === 'initials') return invite.pinInitials;
+	return <IconGlyph name={invite.pinIcon} size={28} />;
 }
 
 function BrokenInvite() {

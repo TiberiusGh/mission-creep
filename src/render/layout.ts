@@ -129,7 +129,7 @@ const watermarkClearance = 12 + 23 + 8;
 export const mapSourceSize = 800;
 
 const mapIconSize = 24;
-const mapIconColors = {
+export const mapIconColors = {
 	yellow: '#F6D278',
 	teal: '#5CC8B8',
 	lavender: '#C6A2F0',
@@ -332,13 +332,13 @@ function mapDot(x: number, y: number, colourRoll: number): MapDot {
 	};
 }
 
-function squareColour(roll: number): string {
+export function squareColour(roll: number): string {
 	if (roll < 0.7) return mapDotColors.peach;
 	if (roll < 0.9) return mapDotColors.green;
 	return mapDotColors.blue;
 }
 
-function seededRandom(seed: number): () => number {
+export function seededRandom(seed: number): () => number {
 	let state = seed;
 	return () => {
 		state = (state + 0x6d2b79f5) | 0;

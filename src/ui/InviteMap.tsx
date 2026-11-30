@@ -18,7 +18,7 @@ interface InviteMapProps {
 
 export function InviteMap({ invite, pinLabel }: InviteMapProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
-	const [pinElement] = useState(() => document.createElement('div'));
+	const [pinElement] = useState(pinHolder);
 	const [failed, setFailed] = useState(false);
 	const { place, mapTheme } = invite;
 
@@ -46,6 +46,12 @@ export function InviteMap({ invite, pinLabel }: InviteMapProps) {
 			{createPortal(<InvitePin invite={invite} label={pinLabel} />, pinElement)}
 		</>
 	);
+}
+
+function pinHolder(): HTMLDivElement {
+	const element = document.createElement('div');
+	element.className = 'invite-pin-holder';
+	return element;
 }
 
 function InvitePin({ invite, label }: { invite: Invite; label: string }) {
