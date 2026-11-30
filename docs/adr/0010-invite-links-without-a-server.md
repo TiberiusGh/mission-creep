@@ -14,7 +14,7 @@ The owner wants a shareable link: a friend opens it on their phone and sees the 
 - **The photo, small:** a full photo is far too big for a link, so a small copy goes after `&photo=`, unless the creator unticks "Include a small copy of my photo". The PNG the creator shares already shows the photo, so this shares nothing new.
   - WebP, or JPEG where the browser can't make WebP. Images are already compressed, so deflate wouldn't help; the copy is made smaller instead.
   - Chrome adds a 456-byte colour profile to every WebP it saves, saying "these are normal sRGB colours", which browsers assume anyway. It's stripped (and Exif and colour profiles from JPEGs), which often halves the photo.
-  - The editor makes copies from sharpest to smallest: 96×96 at quality 0.8 down to 0.2, then 80 and 64 px. The link takes the sharpest copy that keeps the whole link within **1,950 characters**, under Discord's 2,000-character message limit with room for a few words. A short mission leaves more room, so the photo gets better quality. If no copy fits, the smallest is used.
+  - The copy is 96×96 at quality 0.8, about 1.8 KB. The owner compared smaller copies that kept links under Discord's 2,000-character message limit and preferred the sharper photo: photo quality first, Discord later.
   - The invite page only shows it if it really is a JPEG or WebP under 8 KB.
 - **What's left out:** the format (the invite page has its own layout).
 - **Untrusted input:** anyone can edit a link, so every value is checked when the page opens. A link that would unpack into more than 4 KB is refused. Text is cut to the form's limits, unknown icons, colours and themes fall back to the defaults, and a bad place or a damaged link shows a "This invite link is broken" page. Nothing from the link is ever written into the page as HTML.
@@ -33,7 +33,7 @@ The owner wants a shareable link: a friend opens it on their phone and sees the 
 
 - No server, no database and no personal data stored by us. The site stays static.
 - Anyone who has the link can read the mission and the place. The editor says so.
-- Links are long: about 400 characters without the photo, and up to 1,950 with it (1,906 measured with a real photo, which got the 96-px copy). Only a mission with every field at its limit and a very busy photo could go over, because the smallest photo is then used anyway.
+- Links are long: about 400 characters without the photo and about 2,800 with it (2,775 measured with a real photo). That's fine for WhatsApp, iMessage, Telegram, Messenger, Slack and email, but too long for a Discord message (2,000 characters), where the photo has to be unticked for now. A better answer, such as short links stored on a server, is left for later.
 - A link can't be changed or deleted after it's sent. Editing the mission makes a new link.
 - Link previews in chat apps show the site's general title, because the mission is after the `#` and preview robots don't see it.
 - RSVP stays in phase 2 and will need its own decision record and a backend.
