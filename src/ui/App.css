@@ -52,14 +52,13 @@ body {
 
 .workspace {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: flex-start;
 	gap: 32px;
 	padding: 32px;
 }
 
 .mission-form {
-	flex: 1 1 340px;
+	flex: 1 0 340px;
 	max-width: 420px;
 	display: flex;
 	flex-direction: column;
@@ -675,15 +674,20 @@ button:focus-visible,
 	}
 }
 
-@media (max-width: 720px) {
+@media (max-width: 799px) {
 	.app {
+		--top-bar-height: 64px;
 		padding-bottom: calc(72px + env(safe-area-inset-bottom));
 	}
 
+	.top-bar {
+		height: var(--top-bar-height);
+		padding-block: 0;
+	}
+
 	.workspace {
-		--strip-height: 240px;
+		--strip-height: max(200px, calc(50svh - var(--top-bar-height)));
 		flex-direction: column;
-		flex-wrap: nowrap;
 		align-items: stretch;
 		gap: 0;
 		padding: 0;

@@ -9,12 +9,12 @@ Most people will make missions on a phone. On a phone the editor was one long fo
 
 ## Decision
 
-- **The picture stays in view.** On screens up to 720 px wide, the live preview is a full-width strip, 240 px tall, stuck to the top while the page scrolls. The strip is cut so the pin and the card sit in its middle (`stripImageTop`, tested); an image shorter than the strip is centred in it.
+- **The picture stays in view.** On screens narrower than 800 px, where the form and the picture don't fit side by side, the live preview is a full-width strip stuck to the top while the page scrolls. The logo bar and the strip take half the screen; the fields get the other half. The strip is cut so the pin and the card sit in its middle (`stripImageTop`, tested); an image shorter than the strip is centred in it.
 - **Pulling the handle down shows the whole picture**, scaled to fit the screen. Pulling it up, tapping it, or choosing a tab goes back to editing.
 - **Three tabs: Card, Map, Style.** Card holds what the card shows (title, tag line, briefing, photo). Map holds the place and the pin, because the pin lives on the map. Style holds the colour, day or night, and the format. The editor opens on Card.
 - **One bar at the bottom:** Share, Save (a download icon) and Invite link. Where the browser can't share files, the bar shows "Save image" and Invite link.
 - **Invite link opens a native `<dialog>`,** a bottom sheet on phones and a centred panel on big screens. The browser gives the dimmed backdrop, Esc to close and focus handling. Making the link starts when the panel opens.
-- **One page for both sizes.** The same form is laid out by CSS: on big screens the tab buttons are hidden and all three groups show in order, beside the picture as before.
+- **One page for both sizes.** The same form is laid out by CSS: from 800 px the tab buttons are hidden and all three groups show in order, beside the picture as before. Side by side never wraps; the picture shrinks first, so there's no in-between layout with the form above the picture.
 
 ## Alternatives
 
@@ -27,5 +27,5 @@ Most people will make missions on a phone. On a phone the editor was one long fo
 ## Consequences
 
 - Each change shows in the strip while you type, on any phone.
-- The strip height (240 px) and the space the whole picture leaves for the bars are numbers in the CSS; changing the header or the bar means checking them.
+- The logo bar's height (64 px) and the space the whole picture leaves for the bars are numbers in the CSS; changing the header or the bar means checking them.
 - On big screens the tabs are hidden, so the panels keep their tab roles with no visible tabs. Screen readers still read each group's name.
