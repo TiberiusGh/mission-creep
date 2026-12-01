@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+	useEffect,
+	useRef,
+	useState,
+	type Dispatch,
+	type ReactNode,
+	type SetStateAction
+} from 'react';
 import { createPortal } from 'react-dom';
 import { textColorOnAccent } from '../lib/contrast';
 import type { Invite } from '../mission/invite';
@@ -15,9 +22,11 @@ interface InviteMapProps {
 	invite: Invite;
 	pinLabel: string;
 	card: ReactNode;
+	cardShown: boolean;
+	setCardShown: Dispatch<SetStateAction<boolean>>;
 }
 
-export function InviteMap({ invite, pinLabel, card }: InviteMapProps) {
+export function InviteMap({ invite, pinLabel, card, cardShown, setCardShown }: InviteMapProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [pinElement] = useState(pinHolder);
 	const [cardElement] = useState(cardHolder);
@@ -32,20 +41,30 @@ export function InviteMap({ invite, pinLabel, card }: InviteMapProps) {
 		import('../render/inviteMap')
 			.then(({ showInviteMap }) => {
 				if (cancelled) return;
-				removeMap = showInviteMap(container, pinElement, cardElement, place, mapTheme);
+				removeMap = showInviteMap(container, pinElement, cardElement, place, mapTheme, () =>
+					setCardShown(false)
+				);
 			})
 			.catch(() => setFailed(true));
 		return () => {
 			cancelled = true;
 			if (removeMap !== null) removeMap();
 		};
-	}, [place, mapTheme, pinElement, cardElement]);
+	}, [place, mapTheme, pinElement, cardElement, setCardShown]);
 
 	return (
 		<>
 			<div ref={containerRef} className="invite-map" />
 			{failed && <p className="invite-map-failed">The map couldn't load.</p>}
-			{createPortal(<InvitePin invite={invite} label={pinLabel} />, pinElement)}
+			{createPortal(
+				<InvitePin
+					invite={invite}
+					label={pinLabel}
+					cardShown={cardShown}
+					onTap={() => setCardShown((shown) => !shown)}
+				/>,
+				pinElement
+			)}
 			{createPortal(card, cardElement)}
 		</>
 	);
@@ -63,10 +82,24 @@ function pinHolder(): HTMLDivElement {
 	return element;
 }
 
-function InvitePin({ invite, label }: { invite: Invite; label: string }) {
+interface InvitePinProps {
+	invite: Invite;
+	label: string;
+	cardShown: boolean;
+	onTap: () => void;
+}
+
+function InvitePin({ invite, label, cardShown, onTap }: InvitePinProps) {
 	const markColor = textColorOnAccent(invite.accent);
 	return (
-		<div className="invite-pin">
+		<button
+			type="button"
+			className="invite-pin"
+			aria-label={cardShown ? 'Hide the mission card' : 'Show the mission card'}
+			aria-expanded={cardShown}
+			aria-controls="invite-mission-card"
+			onClick={onTap}
+		>
 			<svg width="56" height="56" viewBox="-28 -28 56 56" aria-hidden="true">
 				<path className="invite-pin-marker" d={pinMarkerPath()} fill={invite.accent} />
 				<BrokenRing color="rgba(14, 16, 22, 0.35)" width={3.5} />
@@ -93,7 +126,7 @@ function InvitePin({ invite, label }: { invite: Invite; label: string }) {
 				)}
 			</svg>
 			{label !== '' && <span className="invite-pin-label">{label}</span>}
-		</div>
+		</button>
 	);
 }
 

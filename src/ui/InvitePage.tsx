@@ -88,6 +88,7 @@ function InviteContent({ load }: { load: InviteLoad }) {
 function InviteDetails({ invite }: { invite: Invite }) {
 	const [distance, setDistance] = useState<DistanceLookup>({ state: 'idle' });
 	const [aboutOpen, setAboutOpen] = useState(false);
+	const [cardShown, setCardShown] = useState(true);
 	const pinLabel = distance.state === 'found' ? distance.label : invite.pinLabel;
 
 	function locate() {
@@ -102,7 +103,13 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	return (
 		<main className="invite">
 			<div className="invite-map-screen">
-				<InviteMap invite={invite} pinLabel={pinLabel} card={<MissionCard invite={invite} />} />
+				<InviteMap
+					invite={invite}
+					pinLabel={pinLabel}
+					card={<MissionCard invite={invite} shown={cardShown} />}
+					cardShown={cardShown}
+					setCardShown={setCardShown}
+				/>
 				<nav aria-label="Map actions" className="map-prompts">
 					<button
 						type="button"
@@ -120,7 +127,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 					</a>
 					<button
 						type="button"
-						className="map-prompt"
+						className={promptClass(cardShown)}
 						disabled={distance.state === 'locating'}
 						onClick={locate}
 					>
@@ -128,7 +135,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 						<ButtonGlyph button="square" />
 					</button>
 					<a
-						className="map-prompt"
+						className={promptClass(cardShown)}
 						href={directionsUrl(invite.place)}
 						target="_blank"
 						rel="noreferrer"
@@ -143,9 +150,13 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	);
 }
 
-function MissionCard({ invite }: { invite: Invite }) {
+function MissionCard({ invite, shown }: { invite: Invite; shown: boolean }) {
 	return (
-		<section className="invite-card" aria-label="Mission">
+		<section
+			id="invite-mission-card"
+			className={shown ? 'invite-card' : 'invite-card invite-card-hidden'}
+			aria-label="Mission"
+		>
 			<div className="invite-card-bar" style={{ background: invite.accent }} />
 			<div className="invite-card-body">
 				<div className="invite-card-head">
@@ -249,6 +260,10 @@ function MessagePage({ title, text }: { title: string; text: string }) {
 			</a>
 		</main>
 	);
+}
+
+function promptClass(cardShown: boolean): string {
+	return cardShown ? 'map-prompt' : 'map-prompt map-prompt-hidden';
 }
 
 function distancePrompt(distance: DistanceLookup): string {
