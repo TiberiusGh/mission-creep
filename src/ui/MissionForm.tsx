@@ -200,7 +200,6 @@ export function MissionForm({
 					</label>
 					<span className="note">{portraitNote(hasPortrait, mission.pinStyle)}</span>
 				</div>
-				<p className="note">Your photo stays on this device unless you create an invite link.</p>
 			</div>
 
 			<fieldset className="field">

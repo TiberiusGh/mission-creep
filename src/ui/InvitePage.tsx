@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { contactEmail } from '../config';
+import { authorProfileUrl } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
 import { directionsUrl, type Invite } from '../mission/invite';
@@ -29,14 +29,30 @@ export function InvitePage({ code }: { code: string | null }) {
 	return (
 		<div className="invite-backdrop">
 			<InviteContent load={load} />
-			<footer className="site-footer">
-				{load.state === 'found' && (
-					<p>
-						To have this invite deleted, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>{' '}
-						with its link.
-					</p>
-				)}
-				Not affiliated with Rockstar Games or Take-Two Interactive.
+			<footer className="invite-status-bar">
+				<a className="invite-status-bar-link" href="/">
+					New mission? Make one
+					<svg
+						width="10"
+						height="10"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2.6"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14M13 6l6 6-6 6" />
+					</svg>
+				</a>
+				<p className="invite-status-bar-small-print">
+					Made by{' '}
+					<a href={authorProfileUrl} target="_blank" rel="noreferrer">
+						Tiberius
+					</a>{' '}
+					· Not affiliated with Rockstar Games or Take-Two Interactive.
+				</p>
 			</footer>
 		</div>
 	);
@@ -155,9 +171,6 @@ function InviteDetails({ invite }: { invite: Invite }) {
 						<path d="M3 11l18-8-8 18-2-8z" />
 					</svg>
 					Set destination
-				</a>
-				<a className="invite-own" href="/">
-					Make your own mission →
 				</a>
 			</section>
 		</main>
