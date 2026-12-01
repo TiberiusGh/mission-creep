@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode, type RefObject } from 'react';
 import {
 	accentPresets,
 	missionLimits,
@@ -70,6 +70,8 @@ const formatOptions: { format: MissionFormat; label: string; ratio: string }[] =
 ];
 
 const swipeDistance = 24;
+const pullDownDistance = 48;
+const phoneLayout = '(max-width: 799px)';
 
 export function MissionForm({
 	mission,
@@ -86,6 +88,8 @@ export function MissionForm({
 	onDownload
 }: MissionFormProps) {
 	const [activeTab, setActiveTab] = useState<EditorTab>('card');
+	const formRef = useRef<HTMLFormElement>(null);
+	usePullDown(formRef, !pictureExpanded, () => onPictureExpandedChange(true));
 
 	function openTab(tab: EditorTab) {
 		setActiveTab(tab);
@@ -94,6 +98,7 @@ export function MissionForm({
 
 	return (
 		<form
+			ref={formRef}
 			className={pictureExpanded ? 'mission-form is-picture-expanded' : 'mission-form'}
 			onSubmit={(event) => event.preventDefault()}
 		>
@@ -315,6 +320,46 @@ export function MissionForm({
 			/>
 		</form>
 	);
+}
+
+function usePullDown(
+	panelRef: RefObject<HTMLElement | null>,
+	active: boolean,
+	onPullDown: () => void
+) {
+	const pulledDown = useEffectEvent(onPullDown);
+
+	useEffect(() => {
+		const panel = panelRef.current;
+		if (panel === null || !active) return;
+		let startY: number | null = null;
+		const onTouchStart = (event: TouchEvent) => {
+			startY = canPullDown() ? event.touches[0].clientY : null;
+		};
+		const onTouchMove = (event: TouchEvent) => {
+			if (startY === null) return;
+			if (event.touches[0].clientY - startY < pullDownDistance) return;
+			startY = null;
+			pulledDown();
+		};
+		panel.addEventListener('touchstart', onTouchStart, { passive: true });
+		panel.addEventListener('touchmove', onTouchMove, { passive: true });
+		return () => {
+			panel.removeEventListener('touchstart', onTouchStart);
+			panel.removeEventListener('touchmove', onTouchMove);
+		};
+	}, [panelRef, active]);
+}
+
+function canPullDown(): boolean {
+	if (!window.matchMedia(phoneLayout).matches) return false;
+	if (window.scrollY > 0) return false;
+	return !isTypingInAField();
+}
+
+function isTypingInAField(): boolean {
+	const focused = document.activeElement;
+	return focused instanceof HTMLInputElement || focused instanceof HTMLTextAreaElement;
 }
 
 interface FormPanelProps {

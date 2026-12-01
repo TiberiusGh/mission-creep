@@ -17,6 +17,10 @@
 	box-sizing: border-box;
 }
 
+html {
+	overscroll-behavior-y: contain;
+}
+
 body {
 	margin: 0;
 	background: var(--background);
@@ -119,11 +123,11 @@ fieldset.field > .field-label {
 
 .text-input {
 	min-height: 44px;
-	font: 500 15px var(--body-font);
+	font: 500 16px var(--body-font);
 }
 
 .text-area {
-	font: 400 14px/1.45 var(--body-font);
+	font: 400 16px/1.45 var(--body-font);
 	resize: vertical;
 }
 
