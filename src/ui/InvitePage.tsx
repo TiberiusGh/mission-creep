@@ -247,7 +247,8 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 				<h3 className="about-heading">What this is</h3>
 				<p>
 					Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a
-					mission card on a map. Share it as an image, or as an invite link with directions. Made by{' '}
+					mission card on a map. Share it as an image, or as an invite link with directions. Crafted
+					by{' '}
 					<a href={authorProfileUrl} target="_blank" rel="noreferrer">
 						Tiberius
 					</a>

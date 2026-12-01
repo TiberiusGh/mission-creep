@@ -6,7 +6,7 @@ export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3'
 			<Heading className="about-heading">What this is</Heading>
 			<p>
 				Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a mission
-				card on a map. Share it as an image, or as an invite link with directions. Made by{' '}
+				card on a map. Share it as an image, or as an invite link with directions. Crafted by{' '}
 				<a href={authorProfileUrl} target="_blank" rel="noreferrer">
 					Tiberius
 				</a>
