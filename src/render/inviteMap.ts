@@ -17,7 +17,6 @@ const inviteZoom = 15;
 const furthestZoomOut = 3;
 const cardGapFromPin = 34;
 const cardEdgeMargin = 8;
-const maxCardWidth = 300;
 const marksHiddenBelowZoom = 14;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
@@ -41,7 +40,7 @@ export function showInviteMap(
 	});
 	const fitToSquare = () => {
 		map.setPadding(paddingThatPlacesPin(container.clientWidth, container.clientHeight));
-		card.style.width = `${cardWidthFor(container.clientWidth)}px`;
+		card.style.width = `${roomRightOfPin(container.clientWidth)}px`;
 	};
 	fitToSquare();
 	map.on('resize', fitToSquare);
@@ -58,9 +57,8 @@ export function showInviteMap(
 	return () => map.remove();
 }
 
-function cardWidthFor(squareWidth: number): number {
-	const roomRightOfPin = squareWidth * (1 - invitePinPosition.x) - cardGapFromPin - cardEdgeMargin;
-	return Math.min(maxCardWidth, roomRightOfPin);
+function roomRightOfPin(mapWidth: number): number {
+	return mapWidth * (1 - invitePinPosition.x) - cardGapFromPin - cardEdgeMargin;
 }
 
 function addScatteredMarks(map: MapLibreMap, place: Place) {
@@ -86,7 +84,7 @@ function keepOutZones(width: number, height: number): Rectangle[] {
 	const pinY = height * invitePinPosition.y;
 	const pin = { x: pinX - 40, y: pinY - 40, width: 80, height: 100 };
 	const card = { x: pinX + 30, y: pinY - 100, width: width - pinX - 30, height: 200 };
-	const prompts = { x: width - 180, y: height - 140, width: 180, height: 140 };
+	const prompts = { x: width - 260, y: height - 230, width: 260, height: 230 };
 	const zoomButtons = { x: width - 50, y: 0, width: 50, height: 80 };
 	const credit = { x: 0, y: 0, width, height: 24 };
 	return [pin, card, prompts, zoomButtons, credit];

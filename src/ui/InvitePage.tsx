@@ -101,7 +101,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 
 	return (
 		<main className="invite">
-			<div className="invite-square">
+			<div className="invite-map-screen">
 				<InviteMap invite={invite} pinLabel={pinLabel} card={<MissionCard invite={invite} />} />
 				<nav aria-label="Map actions" className="map-prompts">
 					<button

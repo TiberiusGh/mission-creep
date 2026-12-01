@@ -1,7 +1,7 @@
 .invite-backdrop {
 	display: flex;
 	flex-direction: column;
-	min-height: 100dvh;
+	height: 100dvh;
 	background: #05060a;
 }
 
@@ -31,16 +31,13 @@
 
 .invite {
 	flex: 1;
+	min-height: 0;
 	display: flex;
-	align-items: center;
-	justify-content: center;
 }
 
-.invite-square {
+.invite-map-screen {
 	position: relative;
-	width: 100%;
-	max-width: 560px;
-	aspect-ratio: 1 / 1;
+	flex: 1;
 	overflow: hidden;
 	background: var(--panel);
 }
@@ -124,6 +121,7 @@
 
 .invite-card-holder {
 	z-index: 2;
+	max-width: 300px;
 	pointer-events: none;
 }
 
@@ -197,8 +195,8 @@
 
 .map-prompts {
 	position: absolute;
-	right: 10px;
-	bottom: 4px;
+	right: 12px;
+	bottom: 18px;
 	z-index: 3;
 	display: flex;
 	flex-direction: column;
@@ -208,13 +206,13 @@
 .map-prompt {
 	display: flex;
 	align-items: center;
-	gap: 6px;
-	min-height: 32px;
+	gap: 8px;
+	min-height: 42px;
 	padding: 0;
 	background: none;
 	border: 0;
 	color: #ffffff;
-	font: 700 16px var(--display-font);
+	font: 700 19px var(--display-font);
 	letter-spacing: 0.4px;
 	text-transform: uppercase;
 	text-decoration: none;
@@ -235,9 +233,16 @@
 	cursor: progress;
 }
 
+.button-glyph {
+	width: 26px;
+	height: 26px;
+}
+
 .invite-about {
 	position: absolute;
 	inset: 8px;
+	max-width: 520px;
+	margin: 0 auto;
 	z-index: 4;
 	overflow: auto;
 	background: rgba(26, 29, 38, 0.95);
@@ -322,4 +327,43 @@
 	margin: 0 auto;
 	padding: 48px 20px;
 	box-sizing: border-box;
+}
+
+@media (min-width: 700px) {
+	.invite-card-holder {
+		max-width: 340px;
+	}
+
+	.invite-portrait {
+		width: 44px;
+		height: 44px;
+		font-size: 23px;
+	}
+
+	.invite-card-title {
+		font-size: 27px;
+	}
+
+	.invite-card-tag {
+		font-size: 15px;
+	}
+
+	.invite-card-briefing {
+		font-size: 14px;
+	}
+
+	.map-prompts {
+		right: 28px;
+		bottom: 26px;
+	}
+
+	.map-prompt {
+		min-height: 46px;
+		font-size: 22px;
+	}
+
+	.button-glyph {
+		width: 30px;
+		height: 30px;
+	}
 }
