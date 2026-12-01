@@ -26,7 +26,8 @@ export function showInviteMap(
 	pin: HTMLElement,
 	card: HTMLElement,
 	place: Place,
-	theme: MapTheme
+	theme: MapTheme,
+	onMapTap: () => void
 ): () => void {
 	const spot: [number, number] = [place.longitude, place.latitude];
 	const map = new MapLibreMap({
@@ -50,11 +51,18 @@ export function showInviteMap(
 	new Marker({ element: card, anchor: 'left', offset: [cardGapFromPin, 0] })
 		.setLngLat(spot)
 		.addTo(map);
+	map.on('click', (event) => {
+		if (!isOnMarker(event.originalEvent.target)) onMapTap();
+	});
 	map.once('idle', () => addScatteredMarks(map, place));
 	map.on('zoom', () => {
 		container.classList.toggle('invite-map-far', map.getZoom() < marksHiddenBelowZoom);
 	});
 	return () => map.remove();
+}
+
+function isOnMarker(target: EventTarget | null): boolean {
+	return target instanceof Element && target.closest('.maplibregl-marker') !== null;
 }
 
 function roomRightOfPin(mapWidth: number): number {

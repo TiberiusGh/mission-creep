@@ -90,8 +90,19 @@
 
 .invite-pin {
 	position: relative;
+	display: block;
 	width: 56px;
 	height: 56px;
+	padding: 0;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.invite-pin:focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: 2px;
+	border-radius: 50%;
 }
 
 .invite-pin-marker {
@@ -126,6 +137,10 @@
 }
 
 .invite-card {
+	transition:
+		opacity 0.18s ease,
+		transform 0.18s ease,
+		visibility 0.18s;
 	overflow: hidden;
 	background: linear-gradient(to right, rgba(26, 29, 38, 0.92), rgba(26, 29, 38, 0.62));
 	border-radius: 2px;
@@ -223,6 +238,26 @@
 		1px 1px 0 #0e1016,
 		0 0 3px rgba(14, 16, 22, 0.8);
 	cursor: pointer;
+	transition:
+		opacity 0.18s ease,
+		visibility 0.18s;
+}
+
+.invite-card-hidden,
+.map-prompt-hidden {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.invite-card-hidden {
+	transform: translateX(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.invite-card,
+	.map-prompt {
+		transition: none;
+	}
 }
 
 .map-prompt:hover {
