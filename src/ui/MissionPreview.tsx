@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
 import type { Place } from '../mission/places';
 import { pinHeightFraction, previewWidth } from '../render/layout';
-import { stripImageTop } from '../render/previewStrip';
+import { partlyHiddenStripImageTop } from '../render/previewStrip';
 import { loadMapAndFonts, paintMission } from '../render/renderMission';
 
 interface PaintedImage {
@@ -20,7 +20,7 @@ interface MissionPreviewProps {
 export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewProps) {
 	const fontLoads = useFontLoadCount();
 	const frameRef = useRef<HTMLDivElement>(null);
-	const frameSize = useSizeOf(frameRef);
+	const frameView = useFrameView(frameRef);
 	const [paintedImage, setPaintedImage] = useState<PaintedImage>(() => ({
 		format: mission.format,
 		placeName: null,
@@ -47,7 +47,7 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 	const exportSize = formatSizes[mission.format];
 	const shownSize = formatSizes[paintedImage.format];
 	const mapNote = mapNoteFor(mission, paintedImage);
-	const frameStyle = previewFrameStyle(paintedImage.format, frameSize);
+	const frameStyle = previewFrameStyle(paintedImage.format, frameView);
 
 	return (
 		<section className="preview-pane" aria-label="Live preview">
@@ -73,33 +73,55 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 	);
 }
 
-interface Size {
+interface FrameView {
 	width: number;
 	height: number;
+	visibleHeight: number;
 }
 
-function previewFrameStyle(format: MissionFormat, frame: Size): CSSProperties {
+function previewFrameStyle(format: MissionFormat, frame: FrameView): CSSProperties {
 	const { width, height } = formatSizes[format];
 	const imageHeight = (frame.width * height) / width;
 	const pinHeight = imageHeight * pinHeightFraction(format);
+	const top = partlyHiddenStripImageTop(imageHeight, pinHeight, frame.height, frame.visibleHeight);
 	return {
 		'--preview-width': `${previewWidth(format)}px`,
-		'--strip-top': `${stripImageTop(imageHeight, pinHeight, frame.height)}px`
+		'--strip-top': `${top}px`
 	} as CSSProperties;
 }
 
-function useSizeOf(ref: RefObject<HTMLElement | null>): Size {
-	const [size, setSize] = useState<Size>({ width: 0, height: 0 });
+function useFrameView(ref: RefObject<HTMLElement | null>): FrameView {
+	const [view, setView] = useState<FrameView>({ width: 0, height: 0, visibleHeight: 0 });
 	useEffect(() => {
 		const element = ref.current;
 		if (element === null) return;
-		const observer = new ResizeObserver(([entry]) => {
-			setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
-		});
+		const measure = () => {
+			const next = frameViewOf(element);
+			setView((current) => (isSameView(current, next) ? current : next));
+		};
+		const observer = new ResizeObserver(measure);
 		observer.observe(element);
-		return () => observer.disconnect();
+		window.addEventListener('scroll', measure, { passive: true });
+		return () => {
+			observer.disconnect();
+			window.removeEventListener('scroll', measure);
+		};
 	}, [ref]);
-	return size;
+	return view;
+}
+
+function frameViewOf(element: HTMLElement): FrameView {
+	const { width, height, top } = element.getBoundingClientRect();
+	const hiddenAbove = Math.min(height, Math.max(0, -top));
+	return { width, height, visibleHeight: height - hiddenAbove };
+}
+
+function isSameView(first: FrameView, second: FrameView): boolean {
+	return (
+		first.width === second.width &&
+		first.height === second.height &&
+		first.visibleHeight === second.visibleHeight
+	);
 }
 
 function useFontLoadCount(): number {

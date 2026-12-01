@@ -304,8 +304,7 @@ button:focus-visible,
 		animation: none;
 	}
 
-	.preview-frame,
-	.preview-canvas {
+	.preview-frame {
 		transition: none;
 	}
 }
@@ -719,6 +718,7 @@ button:focus-visible,
 
 	.workspace {
 		--strip-height: max(200px, calc(50svh - var(--top-bar-height)));
+		--strip-min-height: min(180px, var(--strip-height));
 		flex-direction: column;
 		align-items: stretch;
 		gap: 0;
@@ -728,7 +728,7 @@ button:focus-visible,
 	.preview-pane {
 		order: -1;
 		position: sticky;
-		top: 0;
+		top: calc(var(--strip-min-height) - var(--strip-height));
 		z-index: 2;
 		flex: none;
 		gap: 0;
@@ -751,7 +751,6 @@ button:focus-visible,
 		border-radius: 0;
 		box-shadow: none;
 		translate: 0 var(--strip-top);
-		transition: translate 250ms ease-out;
 	}
 
 	.map-note {
@@ -781,7 +780,7 @@ button:focus-visible,
 
 	.sheet-head {
 		position: sticky;
-		top: var(--strip-height);
+		top: var(--strip-min-height);
 		z-index: 1;
 		display: flex;
 		flex-direction: column;

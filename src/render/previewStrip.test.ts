@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pinHeightFraction } from './layout';
-import { stripImageTop } from './previewStrip';
+import { partlyHiddenStripImageTop, stripImageTop } from './previewStrip';
 
 describe('stripImageTop', () => {
 	it('moves a tall image up so the pin sits in the middle of the strip', () => {
@@ -29,5 +29,21 @@ describe('pinHeightFraction', () => {
 			expect(pinHeightFraction(format)).toBeGreaterThan(0.4);
 			expect(pinHeightFraction(format)).toBeLessThan(0.5);
 		}
+	});
+});
+
+describe('partlyHiddenStripImageTop', () => {
+	it('keeps the pin in the middle of the part of the strip still on screen', () => {
+		const imageHeight = 693;
+		const pinHeight = 325;
+		const stripHeight = 358;
+		const visibleHeight = 180;
+		const top = partlyHiddenStripImageTop(imageHeight, pinHeight, stripHeight, visibleHeight);
+		const hiddenAbove = stripHeight - visibleHeight;
+		expect(top + pinHeight).toBe(hiddenAbove + visibleHeight / 2);
+	});
+
+	it('matches the whole strip when none of it is hidden', () => {
+		expect(partlyHiddenStripImageTop(693, 325, 358, 358)).toBe(stripImageTop(693, 325, 358));
 	});
 });
