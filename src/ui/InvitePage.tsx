@@ -234,6 +234,10 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 					</a>
 					.
 				</p>
+				<p>
+					Ideas to make it better are very welcome: email{' '}
+					<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+				</p>
 				<h3 className="about-heading">Privacy</h3>
 				<p>
 					This invite's mission, place and photo are saved on Cloudflare so the link works. Anyone

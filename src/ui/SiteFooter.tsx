@@ -63,6 +63,10 @@ function AboutText() {
 				Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a mission
 				card on a map. Share it as an image, or as an invite link with directions.
 			</p>
+			<p>
+				Ideas to make it better are very welcome: email{' '}
+				<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+			</p>
 			<h2 className="about-heading">Privacy</h2>
 			<p>
 				Your photo stays on this device unless you create an invite link. Then the mission, its

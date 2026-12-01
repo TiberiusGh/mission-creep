@@ -207,6 +207,11 @@ export function previewWidth(format: MissionFormat): number {
 	return formatFrames[format].width;
 }
 
+export function pinHeightFraction(format: MissionFormat): number {
+	const frame = formatFrames[format];
+	return frame.pinY / frame.height;
+}
+
 export function mapPlacement(format: MissionFormat): MapPlacement {
 	const frame = formatFrames[format];
 	return {

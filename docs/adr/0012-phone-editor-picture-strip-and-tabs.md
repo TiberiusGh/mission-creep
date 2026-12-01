@@ -1,0 +1,31 @@
+# 0012. Phone editor: a picture strip, three tabs and a bottom bar
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+
+## Context
+
+Most people will make missions on a phone. On a phone the editor was one long form with the picture under it, so every change meant scrolling down to see it and back up to edit. The owner chose the direction on the design canvas from a few mock-ups.
+
+## Decision
+
+- **The picture stays in view.** On screens up to 720 px wide, the live preview is a full-width strip, 240 px tall, stuck to the top while the page scrolls. The strip is cut so the pin and the card sit in its middle (`stripImageTop`, tested); an image shorter than the strip is centred in it.
+- **Pulling the handle down shows the whole picture**, scaled to fit the screen. Pulling it up, tapping it, or choosing a tab goes back to editing.
+- **Three tabs: Card, Map, Style.** Card holds what the card shows (title, tag line, briefing, photo). Map holds the place and the pin, because the pin lives on the map. Style holds the colour, day or night, and the format. The editor opens on Card.
+- **One bar at the bottom:** Share, Save (a download icon) and Invite link. Where the browser can't share files, the bar shows "Save image" and Invite link.
+- **Invite link opens a native `<dialog>`,** a bottom sheet on phones and a centred panel on big screens. The browser gives the dimmed backdrop, Esc to close and focus handling. Making the link starts when the panel opens.
+- **One page for both sizes.** The same form is laid out by CSS: on big screens the tab buttons are hidden and all three groups show in order, beside the picture as before.
+
+## Alternatives
+
+- **The picture in a drawer** that opens over the form. It hides the picture while editing, which is the problem we're solving.
+- **A Full screen button** on the strip. Pulling the handle down does the same without another button.
+- **Four tabs, with Pin on its own.** The Pin tab held only three fields, and the pin is part of the map.
+- **A separate phone component tree.** Two forms to keep in step; CSS alone can move the same fields.
+- **A scrolling panel inside a fixed-height page.** Page scrolling copes better with phone keyboards and browser bars.
+
+## Consequences
+
+- Each change shows in the strip while you type, on any phone.
+- The strip height (240 px) and the space the whole picture leaves for the bars are numbers in the CSS; changing the header or the bar means checking them.
+- On big screens the tabs are hidden, so the panels keep their tab roles with no visible tabs. Screen readers still read each group's name.

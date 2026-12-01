@@ -1,7 +1,8 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
 import type { Place } from '../mission/places';
-import { previewWidth } from '../render/layout';
+import { pinHeightFraction, previewWidth } from '../render/layout';
+import { stripImageTop } from '../render/previewStrip';
 import { loadMapAndFonts, paintMission } from '../render/renderMission';
 
 interface PaintedImage {
@@ -18,6 +19,8 @@ interface MissionPreviewProps {
 
 export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewProps) {
 	const fontLoads = useFontLoadCount();
+	const frameRef = useRef<HTMLDivElement>(null);
+	const frameSize = useSizeOf(frameRef);
 	const [paintedImage, setPaintedImage] = useState<PaintedImage>(() => ({
 		format: mission.format,
 		placeName: null,
@@ -44,11 +47,12 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 	const exportSize = formatSizes[mission.format];
 	const shownSize = formatSizes[paintedImage.format];
 	const mapNote = mapNoteFor(mission, paintedImage);
+	const frameStyle = previewFrameStyle(paintedImage.format, frameSize);
 
 	return (
 		<section className="preview-pane" aria-label="Live preview">
-			<div className="field-label">Live preview</div>
-			<div className="preview-frame" style={{ width: previewWidth(paintedImage.format) }}>
+			<div className="field-label preview-label">Live preview</div>
+			<div className="preview-frame" ref={frameRef} style={frameStyle}>
 				<canvas
 					ref={canvasRef}
 					className="preview-canvas"
@@ -57,16 +61,46 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 					aria-label={`Mission image: ${mission.title}`}
 				/>
 			</div>
-			<p className="note">
+			<p className="note export-size">
 				Exports at {exportSize.width} × {exportSize.height} px
 			</p>
 			{mapNote !== null && (
-				<p className="note" role="status">
+				<p className="note map-note" role="status">
 					{mapNote}
 				</p>
 			)}
 		</section>
 	);
+}
+
+interface Size {
+	width: number;
+	height: number;
+}
+
+function previewFrameStyle(format: MissionFormat, frame: Size): CSSProperties {
+	const { width, height } = formatSizes[format];
+	const imageHeight = (frame.width * height) / width;
+	const pinHeight = imageHeight * pinHeightFraction(format);
+	return {
+		'--preview-width': `${previewWidth(format)}px`,
+		'--image-ratio': width / height,
+		'--strip-top': `${stripImageTop(imageHeight, pinHeight, frame.height)}px`
+	} as CSSProperties;
+}
+
+function useSizeOf(ref: RefObject<HTMLElement | null>): Size {
+	const [size, setSize] = useState<Size>({ width: 0, height: 0 });
+	useEffect(() => {
+		const element = ref.current;
+		if (element === null) return;
+		const observer = new ResizeObserver(([entry]) => {
+			setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
+		});
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, [ref]);
+	return size;
 }
 
 function useFontLoadCount(): number {

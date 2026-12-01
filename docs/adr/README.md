@@ -15,6 +15,7 @@ Each file here records one decision that shapes the project: what we chose, what
 | [0009](0009-address-suggestions-with-photon.md) | Address suggestions with Photon | 2026-11-30 |
 | [0010](0010-invite-links-without-a-server.md) | Invite links without a server | 2026-11-30 |
 | [0011](0011-invites-stored-in-cloudflare-d1.md) | Invites stored in Cloudflare D1 | 2026-11-30 |
+| [0012](0012-phone-editor-picture-strip-and-tabs.md) | Phone editor: a picture strip, three tabs and a bottom bar | 2026-12-01 |
 
 ## Adding a record
 
