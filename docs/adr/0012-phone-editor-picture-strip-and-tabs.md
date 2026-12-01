@@ -10,7 +10,7 @@ Most people will make missions on a phone. On a phone the editor was one long fo
 ## Decision
 
 - **The picture stays in view.** On screens narrower than 800 px, where the form and the picture don't fit side by side, the live preview is a full-width strip stuck to the top while the page scrolls. The logo bar and the strip take half the screen; the fields get the other half. The strip is cut so the pin and the card sit in its middle (`stripImageTop`, tested); an image shorter than the strip is centred in it.
-- **Pulling the handle down shows the whole picture** at the full width of the screen, with no bars at the sides; a tall Story picture scrolls. Pulling it up, tapping it, or choosing a tab goes back to editing.
+- **Pulling the handle down makes the strip as tall as the screen allows,** keeping the tabs and the bottom bar on screen. The picture always fills the width, with no bars at the sides; a Story picture taller than the space is cut at the top and bottom, centred on the pin like the strip. Pulling it up, tapping it, choosing a tab, or scrolling down (a swipe up, or the mouse wheel) goes back to editing.
 - **Three tabs: Card, Map, Style.** Card holds what the card shows (title, tag line, briefing, photo). Map holds the place and the pin, because the pin lives on the map. Style holds the colour, day or night, and the format. The editor opens on Card.
 - **One bar at the bottom:** Share, Save (a download icon) and Invite link. Where the browser can't share files, the bar shows "Save image" and Invite link.
 - **No footer on phones.** The status bar would sit wherever a tab's fields end, floating above the bottom bar. About moves to the logo bar and opens as a sheet with everything the footer had: the credit, Made by Tiberius and the small print. Big screens keep the status bar.
@@ -30,5 +30,5 @@ Most people will make missions on a phone. On a phone the editor was one long fo
 ## Consequences
 
 - Each change shows in the strip while you type, on any phone.
-- The logo bar's height (64 px) is a number in the CSS that the strip's height depends on; changing the header means checking it.
+- The logo bar's height (64 px) and the room kept for the tabs and the bottom bar (160 px) are numbers in the CSS; changing the header, the tabs or the bar means checking them.
 - On big screens the tabs are hidden, so the panels keep their tab roles with no visible tabs. Screen readers still read each group's name.

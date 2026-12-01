@@ -815,10 +815,11 @@ button:focus-visible,
 
 	.is-picture-expanded .preview-frame {
 		height: auto;
+		max-height: calc(100svh - var(--top-bar-height) - 160px - env(safe-area-inset-bottom));
 	}
 
-	.is-picture-expanded .preview-canvas {
-		translate: none;
+	.is-picture-expanded .mission-form {
+		padding-bottom: 0;
 	}
 
 	.is-picture-expanded .form-panel {

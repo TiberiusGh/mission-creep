@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { slug } from '../lib/slug';
 import { defaultMission, type Mission } from '../mission/mission';
 import { portraitThumbnail } from '../render/portraitThumbnail';
@@ -22,6 +22,7 @@ export function App() {
 	const [pictureExpanded, setPictureExpanded] = useState(false);
 	const [canShareFiles] = useState(browserCanShareFiles);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	useOnScrollDown(pictureExpanded, () => changePictureExpanded(false));
 
 	function updateMission(changes: Partial<Mission>) {
 		setMission((current) => ({ ...current, ...changes }));
@@ -97,6 +98,37 @@ export function App() {
 			<SiteFooter />
 		</div>
 	);
+}
+
+const swipeDistance = 24;
+
+function useOnScrollDown(active: boolean, onScrollDown: () => void) {
+	const scrolledDown = useEffectEvent(onScrollDown);
+
+	useEffect(() => {
+		if (!active) return;
+		let touchStartY: number | null = null;
+		const onWheel = (event: WheelEvent) => {
+			if (event.deltaY > 0) scrolledDown();
+		};
+		const onTouchStart = (event: TouchEvent) => {
+			touchStartY = event.touches[0].clientY;
+		};
+		const onTouchMove = (event: TouchEvent) => {
+			if (touchStartY === null) return;
+			if (touchStartY - event.touches[0].clientY < swipeDistance) return;
+			touchStartY = null;
+			scrolledDown();
+		};
+		window.addEventListener('wheel', onWheel, { passive: true });
+		window.addEventListener('touchstart', onTouchStart, { passive: true });
+		window.addEventListener('touchmove', onTouchMove, { passive: true });
+		return () => {
+			window.removeEventListener('wheel', onWheel);
+			window.removeEventListener('touchstart', onTouchStart);
+			window.removeEventListener('touchmove', onTouchMove);
+		};
+	}, [active]);
 }
 
 function browserCanShareFiles(): boolean {
