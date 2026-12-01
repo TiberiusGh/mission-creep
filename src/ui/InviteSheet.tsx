@@ -1,5 +1,6 @@
-import { useState, type MouseEvent, type RefObject } from 'react';
+import { useState, type RefObject } from 'react';
 import type { Place } from '../mission/places';
+import { ModalSheet } from './ModalSheet';
 import type { Creation } from './useInviteLink';
 
 interface InviteSheetProps {
@@ -21,52 +22,25 @@ export function InviteSheet({
 	onRetry,
 	onPickPlace
 }: InviteSheetProps) {
-	function close() {
-		dialogRef.current?.close();
-	}
-
 	return (
-		<dialog
-			ref={dialogRef}
-			className="invite-sheet"
-			aria-labelledby="invite-sheet-title"
-			onClick={closeOnBackdropClick}
-		>
-			<div className="invite-sheet-body">
-				<div className="invite-sheet-head">
-					<h2 id="invite-sheet-title" className="invite-sheet-title">
-						Invite link
-					</h2>
-					<button type="button" className="invite-sheet-close" aria-label="Close" onClick={close}>
-						<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-							<path
-								d="M6 6l12 12 M18 6L6 18"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2.2"
-								strokeLinecap="round"
-							/>
-						</svg>
-					</button>
-				</div>
-				{place === null ? (
-					<PlaceNeeded
-						onPickPlace={() => {
-							close();
-							onPickPlace();
-						}}
-					/>
-				) : (
-					<>
-						<p className="note">
-							Anyone with this link sees the mission, the map{hasPhoto ? ', your photo' : ''} and
-							directions to {place.name}.
-						</p>
-						<CreationResult creation={creation} missionTitle={missionTitle} onRetry={onRetry} />
-					</>
-				)}
-			</div>
-		</dialog>
+		<ModalSheet dialogRef={dialogRef} title="Invite link">
+			{place === null ? (
+				<PlaceNeeded
+					onPickPlace={() => {
+						dialogRef.current?.close();
+						onPickPlace();
+					}}
+				/>
+			) : (
+				<>
+					<p className="note">
+						Anyone with this link sees the mission, the map{hasPhoto ? ', your photo' : ''} and
+						directions to {place.name}.
+					</p>
+					<CreationResult creation={creation} missionTitle={missionTitle} onRetry={onRetry} />
+				</>
+			)}
+		</ModalSheet>
 	);
 }
 
@@ -162,10 +136,6 @@ function SavedLink({ link, missionTitle }: { link: string; missionTitle: string 
 			</div>
 		</>
 	);
-}
-
-function closeOnBackdropClick(event: MouseEvent<HTMLDialogElement>) {
-	if (event.target === event.currentTarget) event.currentTarget.close();
 }
 
 function browserCanShareLinks(): boolean {

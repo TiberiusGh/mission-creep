@@ -114,9 +114,9 @@ interface FormatFrame {
 }
 
 const formatFrames: Record<MissionFormat, FormatFrame> = {
-	story: { width: 360, height: 640, pinX: 44, pinY: 300 },
-	post: { width: 560, height: 560, pinX: 150, pinY: 270 },
-	wide: { width: 640, height: 360, pinX: 200, pinY: 170 }
+	story: { width: 414, height: 736, pinX: 51, pinY: 345 },
+	post: { width: 644, height: 644, pinX: 173, pinY: 311 },
+	wide: { width: 736, height: 414, pinX: 230, pinY: 195 }
 };
 
 const pinRadius = 14;
@@ -152,40 +152,40 @@ interface MapIconSpot {
 
 const mapIconSpots: Record<MissionFormat, MapIconSpot[]> = {
 	story: [
-		{ name: 'food', x: 40, y: 60, color: mapIconColors.yellow },
-		{ name: 'car', x: 150, y: 120, color: mapIconColors.lavender },
-		{ name: 'shop', x: 300, y: 70, color: mapIconColors.yellow },
-		{ name: 'gym', x: 40, y: 190, color: mapIconColors.teal },
-		{ name: 'gym', x: 230, y: 160, color: mapIconColors.green },
-		{ name: 'food', x: 320, y: 160, color: mapIconColors.pink },
-		{ name: 'cash', x: 60, y: 470, color: mapIconColors.green },
-		{ name: 'clothes', x: 150, y: 520, color: mapIconColors.teal },
-		{ name: 'coffee', x: 300, y: 500, color: mapIconColors.yellow },
-		{ name: 'wrench', x: 40, y: 600, color: mapIconColors.lavender }
+		{ name: 'food', x: 46, y: 69, color: mapIconColors.yellow },
+		{ name: 'car', x: 173, y: 138, color: mapIconColors.lavender },
+		{ name: 'shop', x: 345, y: 81, color: mapIconColors.yellow },
+		{ name: 'gym', x: 46, y: 218, color: mapIconColors.teal },
+		{ name: 'gym', x: 265, y: 184, color: mapIconColors.green },
+		{ name: 'food', x: 368, y: 184, color: mapIconColors.pink },
+		{ name: 'cash', x: 69, y: 541, color: mapIconColors.green },
+		{ name: 'clothes', x: 173, y: 598, color: mapIconColors.teal },
+		{ name: 'coffee', x: 345, y: 575, color: mapIconColors.yellow },
+		{ name: 'wrench', x: 46, y: 690, color: mapIconColors.lavender }
 	],
 	post: [
-		{ name: 'food', x: 40, y: 40, color: mapIconColors.yellow },
-		{ name: 'car', x: 200, y: 60, color: mapIconColors.lavender },
-		{ name: 'shop', x: 400, y: 50, color: mapIconColors.yellow },
-		{ name: 'gym', x: 360, y: 140, color: mapIconColors.green },
-		{ name: 'gym', x: 50, y: 170, color: mapIconColors.teal },
-		{ name: 'food', x: 130, y: 200, color: mapIconColors.pink },
-		{ name: 'cash', x: 60, y: 400, color: mapIconColors.green },
-		{ name: 'clothes', x: 200, y: 470, color: mapIconColors.teal },
-		{ name: 'coffee', x: 330, y: 480, color: mapIconColors.yellow },
-		{ name: 'wrench', x: 40, y: 520, color: mapIconColors.lavender }
+		{ name: 'food', x: 46, y: 46, color: mapIconColors.yellow },
+		{ name: 'car', x: 230, y: 69, color: mapIconColors.lavender },
+		{ name: 'shop', x: 460, y: 57, color: mapIconColors.yellow },
+		{ name: 'gym', x: 414, y: 161, color: mapIconColors.green },
+		{ name: 'gym', x: 57, y: 195, color: mapIconColors.teal },
+		{ name: 'food', x: 150, y: 230, color: mapIconColors.pink },
+		{ name: 'cash', x: 69, y: 460, color: mapIconColors.green },
+		{ name: 'clothes', x: 230, y: 541, color: mapIconColors.teal },
+		{ name: 'coffee', x: 379, y: 552, color: mapIconColors.yellow },
+		{ name: 'wrench', x: 46, y: 598, color: mapIconColors.lavender }
 	],
 	wide: [
-		{ name: 'food', x: 40, y: 40, color: mapIconColors.yellow },
-		{ name: 'car', x: 125, y: 58, color: mapIconColors.lavender },
-		{ name: 'gym', x: 290, y: 40, color: mapIconColors.green },
-		{ name: 'shop', x: 450, y: 40, color: mapIconColors.yellow },
-		{ name: 'gym', x: 60, y: 135, color: mapIconColors.teal },
-		{ name: 'food', x: 100, y: 95, color: mapIconColors.pink },
-		{ name: 'cash', x: 130, y: 250, color: mapIconColors.green },
-		{ name: 'clothes', x: 45, y: 315, color: mapIconColors.teal },
-		{ name: 'coffee', x: 250, y: 322, color: mapIconColors.yellow },
-		{ name: 'wrench', x: 430, y: 334, color: mapIconColors.lavender }
+		{ name: 'food', x: 46, y: 46, color: mapIconColors.yellow },
+		{ name: 'car', x: 144, y: 67, color: mapIconColors.lavender },
+		{ name: 'gym', x: 334, y: 46, color: mapIconColors.green },
+		{ name: 'shop', x: 518, y: 46, color: mapIconColors.yellow },
+		{ name: 'gym', x: 69, y: 155, color: mapIconColors.teal },
+		{ name: 'food', x: 115, y: 109, color: mapIconColors.pink },
+		{ name: 'cash', x: 150, y: 288, color: mapIconColors.green },
+		{ name: 'clothes', x: 52, y: 362, color: mapIconColors.teal },
+		{ name: 'coffee', x: 288, y: 370, color: mapIconColors.yellow },
+		{ name: 'wrench', x: 494, y: 384, color: mapIconColors.lavender }
 	]
 };
 
@@ -204,7 +204,8 @@ const maxTagLines = 2;
 const maxBriefingLines = 6;
 
 export function previewWidth(format: MissionFormat): number {
-	return formatFrames[format].width;
+	const widths: Record<MissionFormat, number> = { story: 360, post: 560, wide: 640 };
+	return widths[format];
 }
 
 export function pinHeightFraction(format: MissionFormat): number {

@@ -300,7 +300,7 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
 	.reveal,
 	.reveal > *,
-	.invite-sheet {
+	.modal-sheet {
 		animation: none;
 	}
 
@@ -483,7 +483,7 @@ button:focus-visible,
 	place-items: center;
 }
 
-.invite-sheet {
+.modal-sheet {
 	width: min(440px, calc(100% - 32px));
 	padding: 0;
 	background: var(--panel);
@@ -493,24 +493,24 @@ button:focus-visible,
 	color: var(--text);
 }
 
-.invite-sheet::backdrop {
+.modal-sheet::backdrop {
 	background: rgba(5, 6, 10, 0.62);
 }
 
-.invite-sheet-body {
+.modal-sheet-body {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 	padding: 12px 16px 20px;
 }
 
-.invite-sheet-head {
+.modal-sheet-head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 }
 
-.invite-sheet-title {
+.modal-sheet-title {
 	margin: 0;
 	color: #ffffff;
 	font: 700 26px/1 var(--display-font);
@@ -518,7 +518,7 @@ button:focus-visible,
 	text-transform: uppercase;
 }
 
-.invite-sheet-close {
+.modal-sheet-close {
 	display: grid;
 	place-items: center;
 	width: 44px;
@@ -630,6 +630,29 @@ button:focus-visible,
 	color: #ffffff;
 }
 
+.top-bar-about {
+	display: none;
+	align-items: center;
+	min-height: 44px;
+	padding: 0;
+	background: none;
+	border: 0;
+	color: #c9ceda;
+	font: 700 15px var(--display-font);
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.top-bar-about:hover {
+	color: #ffffff;
+}
+
+.about-small-print {
+	margin: 12px 0 0;
+	font-size: 11px;
+}
+
 .status-bar-small-print {
 	margin: 2px 0 0;
 	color: var(--muted);
@@ -681,8 +704,17 @@ button:focus-visible,
 	}
 
 	.top-bar {
+		justify-content: space-between;
 		height: var(--top-bar-height);
 		padding-block: 0;
+	}
+
+	.top-bar-about {
+		display: flex;
+	}
+
+	.status-bar {
+		display: none;
 	}
 
 	.workspace {
@@ -795,16 +827,17 @@ button:focus-visible,
 		display: none;
 	}
 
-	.invite-sheet {
+	.modal-sheet {
 		width: 100%;
 		max-width: none;
+		max-height: 85dvh;
 		margin: auto 0 0;
 		border: 0;
 		border-radius: 16px 16px 0 0;
 		animation: slide-up 220ms ease-out;
 	}
 
-	.invite-sheet-body {
+	.modal-sheet-body {
 		padding-bottom: calc(22px + env(safe-area-inset-bottom));
 	}
 }

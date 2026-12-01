@@ -3,6 +3,7 @@ import { slug } from '../lib/slug';
 import { defaultMission, type Mission } from '../mission/mission';
 import { portraitThumbnail } from '../render/portraitThumbnail';
 import './App.css';
+import { AboutButton } from './AboutButton';
 import { BrandIcon } from './BrandIcon';
 import { MissionForm } from './MissionForm';
 import { MissionPreview } from './MissionPreview';
@@ -68,6 +69,7 @@ export function App() {
 					<BrandIcon size={26} />
 					<span className="brand-name">Mission Creep</span>
 				</div>
+				<AboutButton />
 			</header>
 
 			<main className={pictureExpanded ? 'workspace is-picture-expanded' : 'workspace'}>
