@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { invitePinPosition, paddingThatPlacesPin } from './invitePin';
+import { boxAround, fitsInside, invitePinPosition, paddingThatPlacesPin } from './invitePin';
 
 describe('paddingThatPlacesPin', () => {
 	it.each([390, 560])('centres a %i px wide map on the pin position', (side) => {
@@ -8,5 +8,28 @@ describe('paddingThatPlacesPin', () => {
 		const centreY = padding.top + (side - padding.top - padding.bottom) / 2;
 		expect(centreX).toBeCloseTo(side * invitePinPosition.x);
 		expect(centreY).toBeCloseTo(side * invitePinPosition.y);
+	});
+});
+
+describe('fitsInside', () => {
+	const screen = { left: 0, top: 52, right: 390, bottom: 844 };
+
+	it('accepts content that keeps the margin on every side', () => {
+		expect(fitsInside({ left: 80, top: 300, right: 380, bottom: 460 }, screen, 8)).toBe(true);
+	});
+
+	it('rejects content that runs off any side or into the margin', () => {
+		expect(fitsInside({ left: 200, top: 300, right: 520, bottom: 460 }, screen, 8)).toBe(false);
+		expect(fitsInside({ left: -40, top: 300, right: 260, bottom: 460 }, screen, 8)).toBe(false);
+		expect(fitsInside({ left: 80, top: 20, right: 380, bottom: 180 }, screen, 8)).toBe(false);
+		expect(fitsInside({ left: 80, top: 300, right: 386, bottom: 460 }, screen, 8)).toBe(false);
+	});
+});
+
+describe('boxAround', () => {
+	it('covers both the pin and the card', () => {
+		const pin = { left: 77, top: 372, right: 133, bottom: 428 };
+		const card = { left: 139, top: 326, right: 382, bottom: 473 };
+		expect(boxAround(pin, card)).toEqual({ left: 77, top: 326, right: 382, bottom: 473 });
 	});
 });

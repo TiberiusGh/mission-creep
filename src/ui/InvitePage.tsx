@@ -139,6 +139,24 @@ function InviteDetails({ invite }: { invite: Invite }) {
 					setCardShown={setCardShown}
 				/>
 				<nav aria-label="Map actions" className="map-prompts">
+					<a
+						className={promptClass(cardShown)}
+						href={directionsUrl(invite.place)}
+						target="_blank"
+						rel="noreferrer"
+					>
+						Set destination
+						<ButtonGlyph button="bottom" layout={layout} />
+					</a>
+					<button
+						type="button"
+						className={promptClass(cardShown)}
+						disabled={distance.state === 'locating'}
+						onClick={locate}
+					>
+						{distancePrompt(distance)}
+						<ButtonGlyph button="left" layout={layout} />
+					</button>
 					<button
 						type="button"
 						className="map-prompt"
@@ -152,24 +170,6 @@ function InviteDetails({ invite }: { invite: Invite }) {
 					<a className="map-prompt" href="/">
 						New mission
 						<ButtonGlyph button="top" layout={layout} />
-					</a>
-					<button
-						type="button"
-						className={promptClass(cardShown)}
-						disabled={distance.state === 'locating'}
-						onClick={locate}
-					>
-						{distancePrompt(distance)}
-						<ButtonGlyph button="left" layout={layout} />
-					</button>
-					<a
-						className={promptClass(cardShown)}
-						href={directionsUrl(invite.place)}
-						target="_blank"
-						rel="noreferrer"
-					>
-						Set destination
-						<ButtonGlyph button="bottom" layout={layout} />
 					</a>
 				</nav>
 				{aboutOpen && (

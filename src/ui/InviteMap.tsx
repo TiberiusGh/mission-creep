@@ -10,6 +10,7 @@ import { createPortal } from 'react-dom';
 import { textColorOnAccent } from '../lib/contrast';
 import type { Invite } from '../mission/invite';
 import { iconPaths } from '../render/icons';
+import type { InviteMapHandle } from '../render/inviteMap';
 
 const pinRadius = 18;
 const pinTipY = 24;
@@ -31,26 +32,31 @@ export function InviteMap({ invite, pinLabel, card, cardShown, setCardShown }: I
 	const [pinElement] = useState(pinHolder);
 	const [cardElement] = useState(cardHolder);
 	const [failed, setFailed] = useState(false);
+	const mapHandle = useRef<InviteMapHandle | null>(null);
 	const { place, mapTheme } = invite;
 
 	useEffect(() => {
 		const container = containerRef.current;
 		if (container === null) return;
-		let removeMap: (() => void) | null = null;
 		let cancelled = false;
 		import('../render/inviteMap')
 			.then(({ showInviteMap }) => {
 				if (cancelled) return;
-				removeMap = showInviteMap(container, pinElement, cardElement, place, mapTheme, () =>
+				mapHandle.current = showInviteMap(container, pinElement, cardElement, place, mapTheme, () =>
 					setCardShown(false)
 				);
 			})
 			.catch(() => setFailed(true));
 		return () => {
 			cancelled = true;
-			if (removeMap !== null) removeMap();
+			mapHandle.current?.remove();
+			mapHandle.current = null;
 		};
 	}, [place, mapTheme, pinElement, cardElement, setCardShown]);
+
+	useEffect(() => {
+		if (cardShown) mapHandle.current?.bringCardIntoView();
+	}, [cardShown]);
 
 	return (
 		<>
