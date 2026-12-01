@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { textColorOnAccent } from '../lib/contrast';
 import type { Invite } from '../mission/invite';
@@ -14,11 +14,13 @@ const ringSegmentAngle = Math.PI / 2 - ringGapAngle;
 interface InviteMapProps {
 	invite: Invite;
 	pinLabel: string;
+	card: ReactNode;
 }
 
-export function InviteMap({ invite, pinLabel }: InviteMapProps) {
+export function InviteMap({ invite, pinLabel, card }: InviteMapProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [pinElement] = useState(pinHolder);
+	const [cardElement] = useState(cardHolder);
 	const [failed, setFailed] = useState(false);
 	const { place, mapTheme } = invite;
 
@@ -30,22 +32,29 @@ export function InviteMap({ invite, pinLabel }: InviteMapProps) {
 		import('../render/inviteMap')
 			.then(({ showInviteMap }) => {
 				if (cancelled) return;
-				removeMap = showInviteMap(container, pinElement, place, mapTheme);
+				removeMap = showInviteMap(container, pinElement, cardElement, place, mapTheme);
 			})
 			.catch(() => setFailed(true));
 		return () => {
 			cancelled = true;
 			if (removeMap !== null) removeMap();
 		};
-	}, [place, mapTheme, pinElement]);
+	}, [place, mapTheme, pinElement, cardElement]);
 
 	return (
 		<>
 			<div ref={containerRef} className="invite-map" />
 			{failed && <p className="invite-map-failed">The map couldn't load.</p>}
 			{createPortal(<InvitePin invite={invite} label={pinLabel} />, pinElement)}
+			{createPortal(card, cardElement)}
 		</>
 	);
+}
+
+function cardHolder(): HTMLDivElement {
+	const element = document.createElement('div');
+	element.className = 'invite-card-holder';
+	return element;
 }
 
 function pinHolder(): HTMLDivElement {

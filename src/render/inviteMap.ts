@@ -9,10 +9,14 @@ import {
 	type InviteMapSquare
 } from './inviteMapMarks';
 import type { Rectangle } from './layout';
-import { MapLibreMap, Marker, NavigationControl } from './mapLibre';
+import { invitePinPosition, paddingThatPlacesPin } from './invitePin';
+import { AttributionControl, MapLibreMap, Marker, NavigationControl } from './mapLibre';
 import { mapStyleFor, waterLayerIds } from './mapStyle';
 
 const inviteZoom = 15;
+const furthestZoomOut = 3;
+const cardGapFromPin = 34;
+const cardEdgeMargin = 8;
 const marksHiddenBelowZoom = 14;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
@@ -20,6 +24,7 @@ const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
 export function showInviteMap(
 	container: HTMLElement,
 	pin: HTMLElement,
+	card: HTMLElement,
 	place: Place,
 	theme: MapTheme
 ): () => void {
@@ -29,16 +34,31 @@ export function showInviteMap(
 		style: mapStyleFor(theme),
 		center: spot,
 		zoom: inviteZoom,
+		minZoom: furthestZoomOut,
 		cooperativeGestures: true,
-		attributionControl: { compact: false }
+		attributionControl: false
 	});
+	const fitToSquare = () => {
+		map.setPadding(paddingThatPlacesPin(container.clientWidth, container.clientHeight));
+		card.style.width = `${roomRightOfPin(container.clientWidth)}px`;
+	};
+	fitToSquare();
+	map.on('resize', fitToSquare);
+	map.addControl(new AttributionControl({ compact: false }), 'top-left');
 	map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
 	new Marker({ element: pin }).setLngLat(spot).addTo(map);
+	new Marker({ element: card, anchor: 'left', offset: [cardGapFromPin, 0] })
+		.setLngLat(spot)
+		.addTo(map);
 	map.once('idle', () => addScatteredMarks(map, place));
 	map.on('zoom', () => {
 		container.classList.toggle('invite-map-far', map.getZoom() < marksHiddenBelowZoom);
 	});
 	return () => map.remove();
+}
+
+function roomRightOfPin(mapWidth: number): number {
+	return mapWidth * (1 - invitePinPosition.x) - cardGapFromPin - cardEdgeMargin;
 }
 
 function addScatteredMarks(map: MapLibreMap, place: Place) {
@@ -60,10 +80,14 @@ function addMark(map: MapLibreMap, spot: { x: number; y: number }, element: HTML
 }
 
 function keepOutZones(width: number, height: number): Rectangle[] {
-	const pinZone = { x: width / 2 - 50, y: height / 2 - 40, width: 100, height: 90 };
+	const pinX = width * invitePinPosition.x;
+	const pinY = height * invitePinPosition.y;
+	const pin = { x: pinX - 40, y: pinY - 40, width: 80, height: 100 };
+	const card = { x: pinX + 30, y: pinY - 100, width: width - pinX - 30, height: 200 };
+	const prompts = { x: width - 260, y: height - 230, width: 260, height: 230 };
 	const zoomButtons = { x: width - 50, y: 0, width: 50, height: 80 };
-	const creditAndSheet = { x: 0, y: height - 50, width, height: 50 };
-	return [pinZone, zoomButtons, creditAndSheet];
+	const credit = { x: 0, y: 0, width, height: 24 };
+	return [pin, card, prompts, zoomButtons, credit];
 }
 
 function seedFor(place: Place): number {
