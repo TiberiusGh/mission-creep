@@ -1,0 +1,53 @@
+import { useEffect, useEffectEvent, useState } from 'react';
+import {
+	controllerLayoutOf,
+	newlyPressed,
+	pressedFaceButtons,
+	type ControllerLayout,
+	type FaceButton
+} from '../lib/gamepad';
+
+export function useGamepad(onPress: (button: FaceButton) => void): ControllerLayout {
+	const [layout, setLayout] = useState<ControllerLayout>('playstation');
+	const press = useEffectEvent(onPress);
+
+	useEffect(() => {
+		let frame: number | null = null;
+		let held = new Set<FaceButton>();
+
+		function poll() {
+			const gamepad = connectedGamepad();
+			if (gamepad === null) {
+				setLayout('playstation');
+				frame = null;
+				return;
+			}
+			setLayout(controllerLayoutOf(gamepad.id));
+			const pressed = pressedFaceButtons(gamepad.buttons);
+			for (const button of newlyPressed(held, pressed)) press(button);
+			held = pressed;
+			frame = requestAnimationFrame(poll);
+		}
+
+		function startPolling() {
+			if (frame === null) frame = requestAnimationFrame(poll);
+		}
+
+		window.addEventListener('gamepadconnected', startPolling);
+		startPolling();
+		return () => {
+			window.removeEventListener('gamepadconnected', startPolling);
+			if (frame !== null) cancelAnimationFrame(frame);
+		};
+	}, []);
+
+	return layout;
+}
+
+function connectedGamepad(): Gamepad | null {
+	return (
+		navigator
+			.getGamepads()
+			.find((gamepad): gamepad is Gamepad => gamepad !== null && gamepad.connected) ?? null
+	);
+}

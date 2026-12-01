@@ -7,10 +7,12 @@ import { loadInvite, type LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
 import './App.css';
 import { BrandIcon } from './BrandIcon';
+import type { ControllerLayout, FaceButton } from '../lib/gamepad';
 import { ButtonGlyph } from './ButtonGlyph';
 import { IconGlyph } from './IconGlyph';
 import './InvitePage.css';
 import { InviteMap } from './InviteMap';
+import { useGamepad } from './useGamepad';
 
 type DistanceLookup =
 	| { state: 'idle' }
@@ -100,6 +102,32 @@ function InviteDetails({ invite }: { invite: Invite }) {
 		);
 	}
 
+	function pressButton(button: FaceButton) {
+		if (aboutOpen) {
+			if (button === 'right') setAboutOpen(false);
+			return;
+		}
+		if (button === 'right') {
+			setAboutOpen(true);
+			return;
+		}
+		if (button === 'top') {
+			window.location.assign('/');
+			return;
+		}
+		if (!cardShown) {
+			setCardShown(true);
+			return;
+		}
+		if (button === 'bottom') {
+			window.location.assign(directionsUrl(invite.place));
+			return;
+		}
+		locate();
+	}
+
+	const layout = useGamepad(pressButton);
+
 	return (
 		<main className="invite">
 			<div className="invite-map-screen">
@@ -119,11 +147,11 @@ function InviteDetails({ invite }: { invite: Invite }) {
 						onClick={() => setAboutOpen(true)}
 					>
 						About
-						<ButtonGlyph button="circle" />
+						<ButtonGlyph button="right" layout={layout} />
 					</button>
 					<a className="map-prompt" href="/">
 						New mission
-						<ButtonGlyph button="triangle" />
+						<ButtonGlyph button="top" layout={layout} />
 					</a>
 					<button
 						type="button"
@@ -132,7 +160,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 						onClick={locate}
 					>
 						{distancePrompt(distance)}
-						<ButtonGlyph button="square" />
+						<ButtonGlyph button="left" layout={layout} />
 					</button>
 					<a
 						className={promptClass(cardShown)}
@@ -141,10 +169,12 @@ function InviteDetails({ invite }: { invite: Invite }) {
 						rel="noreferrer"
 					>
 						Set destination
-						<ButtonGlyph button="cross" />
+						<ButtonGlyph button="bottom" layout={layout} />
 					</a>
 				</nav>
-				{aboutOpen && <InviteAbout accent={invite.accent} onClose={() => setAboutOpen(false)} />}
+				{aboutOpen && (
+					<InviteAbout accent={invite.accent} layout={layout} onClose={() => setAboutOpen(false)} />
+				)}
 			</div>
 		</main>
 	);
@@ -175,7 +205,13 @@ function MissionCard({ invite, shown }: { invite: Invite; shown: boolean }) {
 	);
 }
 
-function InviteAbout({ accent, onClose }: { accent: string; onClose: () => void }) {
+interface InviteAboutProps {
+	accent: string;
+	layout: ControllerLayout;
+	onClose: () => void;
+}
+
+function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 	return (
 		<section id="invite-about" className="invite-about" aria-labelledby="invite-about-title">
 			<div className="invite-card-bar" style={{ background: accent }} />
@@ -186,7 +222,7 @@ function InviteAbout({ accent, onClose }: { accent: string; onClose: () => void 
 					</h2>
 					<button type="button" className="map-prompt" autoFocus onClick={onClose}>
 						Back
-						<ButtonGlyph button="circle" />
+						<ButtonGlyph button="right" layout={layout} />
 					</button>
 				</div>
 				<h3 className="about-heading">What this is</h3>
@@ -222,7 +258,7 @@ function InviteAbout({ accent, onClose }: { accent: string; onClose: () => void 
 					<a href="https://kenney.nl/assets/input-prompts" target="_blank" rel="noreferrer">
 						Input Prompts by Kenney
 					</a>{' '}
-					(CC0).
+					(CC0; they match your controller).
 				</p>
 				<p className="invite-about-small-print">
 					Not affiliated with Rockstar Games, Take-Two Interactive or Sony Interactive
