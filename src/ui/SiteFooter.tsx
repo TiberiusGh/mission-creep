@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { authorProfileUrl, contactEmail } from '../config';
+import { authorProfileUrl } from '../config';
+import { AboutText, NotAffiliated } from './AboutText';
 import { BrandIcon } from './BrandIcon';
 
 export function SiteFooter() {
@@ -46,52 +47,9 @@ export function SiteFooter() {
 				</nav>
 			</div>
 			<section id="about" className="about" ref={aboutRef} hidden={!aboutOpen}>
-				<AboutText />
+				<AboutText headingLevel="h2" />
 			</section>
-			<p className="status-bar-small-print">
-				Not affiliated with Rockstar Games or Take-Two Interactive.
-			</p>
+			<NotAffiliated className="status-bar-small-print" />
 		</footer>
-	);
-}
-
-function AboutText() {
-	return (
-		<>
-			<h2 className="about-heading">What this is</h2>
-			<p>
-				Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a mission
-				card on a map. Share it as an image, or as an invite link with directions.
-			</p>
-			<h2 className="about-heading">Privacy</h2>
-			<p>
-				Your photo stays on this device unless you create an invite link. Then the mission, its
-				place and your photo are saved on Cloudflare so the link can open on your friends' phones.
-				Anyone with the link can see them. To have an invite deleted, email{' '}
-				<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
-			</p>
-			<p>
-				While you type in the place search, your text goes to{' '}
-				<a href="https://photon.komoot.io" target="_blank" rel="noreferrer">
-					komoot's Photon search
-				</a>{' '}
-				(OpenStreetMap data), so a nearby landmark or street works better than your home address.
-			</p>
-			<h2 className="about-heading">Credits</h2>
-			<p>
-				The drawn map is an original illustration. Real maps:{' '}
-				<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
-					OpenFreeMap
-				</a>{' '}
-				<a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
-					© OpenMapTiles
-				</a>
-				, data{' '}
-				<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-					© OpenStreetMap contributors
-				</a>
-				.
-			</p>
-		</>
 	);
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
 	accentPresets,
 	missionLimits,
@@ -10,36 +10,31 @@ import {
 import { normalisedQuery, suggestPlaces } from '../mission/placeSearch';
 import { randomPlaceOtherThan, type Place } from '../mission/places';
 import type { IconName } from '../render/icons';
+import { ActionBar } from './ActionBar';
 import { IconGlyph } from './IconGlyph';
-import { InviteLinkButton } from './InviteLinkButton';
 
-type EditableMission = Pick<
-	Mission,
-	| 'title'
-	| 'tagIcon'
-	| 'tagLine'
-	| 'briefing'
-	| 'pinStyle'
-	| 'pinInitials'
-	| 'pinIcon'
-	| 'pinLabel'
-	| 'format'
-	| 'accent'
-	| 'mapTheme'
-	| 'place'
->;
+type EditorTab = 'card' | 'map' | 'style';
 
 interface MissionFormProps {
-	mission: EditableMission;
+	mission: Mission;
 	animateReveals: boolean;
-	hasPortrait: boolean;
+	portraitUrl: string | null;
 	invitePhoto: Uint8Array | null;
-	onChange: (changes: Partial<EditableMission>) => void;
+	pictureExpanded: boolean;
+	onPictureExpandedChange: (expanded: boolean) => void;
+	onChange: (changes: Partial<Mission>) => void;
 	onPortraitChosen: (file: File) => void;
+	onPortraitRemoved: () => void;
 	canShare: boolean;
 	onShare: () => void;
 	onDownload: () => void;
 }
+
+const editorTabs: { tab: EditorTab; label: string }[] = [
+	{ tab: 'card', label: 'Card' },
+	{ tab: 'map', label: 'Map' },
+	{ tab: 'style', label: 'Style' }
+];
 
 const tagIconOptions: { name: TagIcon; label: string }[] = [
 	{ name: 'info', label: 'Info' },
@@ -74,156 +69,209 @@ const formatOptions: { format: MissionFormat; label: string; ratio: string }[] =
 	{ format: 'wide', label: 'Wide', ratio: '16:9' }
 ];
 
+const swipeDistance = 24;
+
 export function MissionForm({
 	mission,
 	animateReveals,
-	hasPortrait,
+	portraitUrl,
 	invitePhoto,
+	pictureExpanded,
+	onPictureExpandedChange,
 	onChange,
 	onPortraitChosen,
+	onPortraitRemoved,
 	canShare,
 	onShare,
 	onDownload
 }: MissionFormProps) {
+	const [activeTab, setActiveTab] = useState<EditorTab>('card');
+
+	function openTab(tab: EditorTab) {
+		setActiveTab(tab);
+		onPictureExpandedChange(false);
+	}
+
 	return (
-		<form className="mission-form" onSubmit={(event) => event.preventDefault()}>
-			<div>
+		<form
+			className={pictureExpanded ? 'mission-form is-picture-expanded' : 'mission-form'}
+			onSubmit={(event) => event.preventDefault()}
+		>
+			<div className="form-intro">
 				<h1 className="form-heading">Create a mission</h1>
 				<p className="form-subheading">Turn anything into a mission and share it.</p>
 			</div>
 
-			<TextField
-				id="mission-title"
-				label="Mission title"
-				value={mission.title}
-				maxLength={missionLimits.title}
-				onChange={(title) => onChange({ title })}
-			/>
-			<div className="field-group">
-				<TextField
-					id="mission-tag-line"
-					label="Tag line"
-					value={mission.tagLine}
-					maxLength={missionLimits.tagLine}
-					onChange={(tagLine) => onChange({ tagLine })}
-				/>
-				{mission.tagLine.trim() !== '' && (
-					<div className={revealClass(animateReveals)}>
-						<IconChoices
-							legend="Tag line icon"
-							options={tagIconOptions}
-							selected={mission.tagIcon}
-							onSelect={(tagIcon) => onChange({ tagIcon })}
-						/>
-					</div>
-				)}
-			</div>
-
-			<div className="field">
-				<label className="field-label" htmlFor="mission-briefing">
-					Briefing
-				</label>
-				<textarea
-					id="mission-briefing"
-					className="text-area"
-					rows={4}
-					value={mission.briefing}
-					maxLength={missionLimits.briefing}
-					onChange={(event) => onChange({ briefing: event.target.value })}
-				/>
-				<div className="character-count">
-					{mission.briefing.length} / {missionLimits.briefing}
+			<div className="sheet-head">
+				<SheetHandle expanded={pictureExpanded} onExpandedChange={onPictureExpandedChange} />
+				<div role="tablist" aria-label="Edit the mission" className="form-tabs">
+					{editorTabs.map(({ tab, label }) => (
+						<button
+							key={tab}
+							id={`form-tab-${tab}`}
+							type="button"
+							role="tab"
+							className="form-tab"
+							aria-selected={tab === activeTab}
+							aria-controls={`form-panel-${tab}`}
+							onClick={() => openTab(tab)}
+						>
+							{label}
+						</button>
+					))}
 				</div>
 			</div>
 
-			<fieldset className="field">
-				<legend className="field-label">Pin</legend>
+			<FormPanel tab="card" activeTab={activeTab}>
+				<TextField
+					id="mission-title"
+					label="Mission title"
+					value={mission.title}
+					maxLength={missionLimits.title}
+					onChange={(title) => onChange({ title })}
+				/>
 				<div className="field-group">
-					<div className="two-columns">
-						{pinStyleOptions.map((option) => (
+					<TextField
+						id="mission-tag-line"
+						label="Tag line"
+						value={mission.tagLine}
+						maxLength={missionLimits.tagLine}
+						onChange={(tagLine) => onChange({ tagLine })}
+					/>
+					{mission.tagLine.trim() !== '' && (
+						<div className={revealClass(animateReveals)}>
+							<IconChoices
+								legend="Tag line icon"
+								options={tagIconOptions}
+								selected={mission.tagIcon}
+								onSelect={(tagIcon) => onChange({ tagIcon })}
+							/>
+						</div>
+					)}
+				</div>
+				<div className="field">
+					<label className="field-label" htmlFor="mission-briefing">
+						Briefing
+					</label>
+					<textarea
+						id="mission-briefing"
+						className="text-area"
+						rows={4}
+						value={mission.briefing}
+						maxLength={missionLimits.briefing}
+						onChange={(event) => onChange({ briefing: event.target.value })}
+					/>
+					<CharacterCount used={mission.briefing.length} limit={missionLimits.briefing} />
+				</div>
+				<PortraitField
+					portraitUrl={portraitUrl}
+					pinStyle={mission.pinStyle}
+					onChosen={onPortraitChosen}
+					onRemoved={onPortraitRemoved}
+				/>
+			</FormPanel>
+
+			<FormPanel tab="map" activeTab={activeTab}>
+				<fieldset className="field">
+					<legend className="field-label">Place</legend>
+					<div className="field-group">
+						<div className="two-columns">
 							<button
-								key={option.style}
 								type="button"
 								className="option-button"
-								aria-pressed={option.style === mission.pinStyle}
-								onClick={() => onChange({ pinStyle: option.style })}
+								aria-pressed={mission.place === null}
+								onClick={() => onChange({ place: null })}
 							>
-								{option.label}
+								Drawn map
 							</button>
+							<button
+								type="button"
+								className="option-button"
+								onClick={() => onChange({ place: randomPlaceOtherThan(mission.place) })}
+							>
+								Random place
+							</button>
+						</div>
+						<AddressSearch near={mission.place} onFound={(place) => onChange({ place })} />
+						{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
+					</div>
+				</fieldset>
+				<fieldset className="field">
+					<legend className="field-label">The pin shows</legend>
+					<div className="field-group">
+						<div className="two-columns">
+							{pinStyleOptions.map((option) => (
+								<button
+									key={option.style}
+									type="button"
+									className="option-button"
+									aria-pressed={option.style === mission.pinStyle}
+									onClick={() => onChange({ pinStyle: option.style })}
+								>
+									{option.label}
+								</button>
+							))}
+						</div>
+						<div className={revealClass(animateReveals)} key={mission.pinStyle}>
+							{mission.pinStyle === 'initials' ? (
+								<div className="field">
+									<input
+										id="mission-pin-initials"
+										className="text-input"
+										type="text"
+										autoComplete="off"
+										aria-label="Pin initials (one or two characters)"
+										value={mission.pinInitials}
+										maxLength={missionLimits.pinInitials}
+										onChange={(event) =>
+											onChange({ pinInitials: event.target.value.toUpperCase() })
+										}
+									/>
+									<CharacterCount
+										used={mission.pinInitials.length}
+										limit={missionLimits.pinInitials}
+									/>
+								</div>
+							) : (
+								<IconChoices
+									legend="Pin icon"
+									options={pinIconOptions}
+									selected={mission.pinIcon}
+									onSelect={(pinIcon) => onChange({ pinIcon })}
+								/>
+							)}
+						</div>
+					</div>
+				</fieldset>
+				<TextField
+					id="mission-pin-label"
+					label="Under the pin"
+					value={mission.pinLabel}
+					maxLength={missionLimits.pinLabel}
+					onChange={(pinLabel) => onChange({ pinLabel })}
+				/>
+			</FormPanel>
+
+			<FormPanel tab="style" activeTab={activeTab}>
+				<fieldset className="field">
+					<legend className="field-label">Mission colour</legend>
+					<div className="colour-swatches">
+						{accentPresets.map((preset) => (
+							<button
+								key={preset.hex}
+								type="button"
+								className="colour-swatch"
+								aria-label={preset.name}
+								title={preset.name}
+								aria-pressed={preset.hex === mission.accent}
+								style={{ background: preset.hex }}
+								onClick={() => onChange({ accent: preset.hex })}
+							/>
 						))}
 					</div>
-					<div className={revealClass(animateReveals)} key={mission.pinStyle}>
-						{mission.pinStyle === 'initials' ? (
-							<input
-								id="mission-pin-initials"
-								className="text-input"
-								type="text"
-								autoComplete="off"
-								aria-label="Pin initials (one or two characters)"
-								value={mission.pinInitials}
-								maxLength={missionLimits.pinInitials}
-								onChange={(event) => onChange({ pinInitials: event.target.value.toUpperCase() })}
-							/>
-						) : (
-							<IconChoices
-								legend="Pin icon"
-								options={pinIconOptions}
-								selected={mission.pinIcon}
-								onSelect={(pinIcon) => onChange({ pinIcon })}
-							/>
-						)}
-					</div>
-				</div>
-			</fieldset>
-			<TextField
-				id="mission-pin-label"
-				label="Under the pin"
-				value={mission.pinLabel}
-				maxLength={missionLimits.pinLabel}
-				onChange={(pinLabel) => onChange({ pinLabel })}
-			/>
-
-			<div className="field">
-				<span className="field-label">Portrait</span>
-				<div className="photo-row">
-					<label className="file-button">
-						Choose photo
-						<input
-							className="visually-hidden"
-							type="file"
-							accept="image/*"
-							onChange={(event) => {
-								const file = event.target.files?.[0];
-								if (file !== undefined) onPortraitChosen(file);
-							}}
-						/>
-					</label>
-					<span className="note">{portraitNote(hasPortrait, mission.pinStyle)}</span>
-				</div>
-			</div>
-
-			<fieldset className="field">
-				<legend className="field-label">Map</legend>
-				<div className="field-group">
-					<div className="two-columns">
-						<button
-							type="button"
-							className="option-button"
-							aria-pressed={mission.place === null}
-							onClick={() => onChange({ place: null })}
-						>
-							Drawn map
-						</button>
-						<button
-							type="button"
-							className="option-button"
-							onClick={() => onChange({ place: randomPlaceOtherThan(mission.place) })}
-						>
-							Random place
-						</button>
-					</div>
-					<AddressSearch near={mission.place} onFound={(place) => onChange({ place })} />
-					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
+				</fieldset>
+				<fieldset className="field">
+					<legend className="field-label">Time of day</legend>
 					<div className="two-columns">
 						{mapThemeOptions.map((option) => (
 							<button
@@ -237,48 +285,89 @@ export function MissionForm({
 							</button>
 						))}
 					</div>
-				</div>
-			</fieldset>
+				</fieldset>
+				<fieldset className="field">
+					<legend className="field-label">Format</legend>
+					<div className="three-columns">
+						{formatOptions.map((option) => (
+							<button
+								key={option.format}
+								type="button"
+								className="format-button"
+								aria-pressed={option.format === mission.format}
+								onClick={() => onChange({ format: option.format })}
+							>
+								{option.label}
+								<small>{option.ratio}</small>
+							</button>
+						))}
+					</div>
+				</fieldset>
+			</FormPanel>
 
-			<fieldset className="field">
-				<legend className="field-label">Mission colour</legend>
-				<div className="colour-swatches">
-					{accentPresets.map((preset) => (
-						<button
-							key={preset.hex}
-							type="button"
-							className="colour-swatch"
-							aria-label={preset.name}
-							title={preset.name}
-							aria-pressed={preset.hex === mission.accent}
-							style={{ background: preset.hex }}
-							onClick={() => onChange({ accent: preset.hex })}
-						/>
-					))}
-				</div>
-			</fieldset>
-
-			<fieldset className="field">
-				<legend className="field-label">Format</legend>
-				<div className="three-columns">
-					{formatOptions.map((option) => (
-						<button
-							key={option.format}
-							type="button"
-							className="format-button"
-							aria-pressed={option.format === mission.format}
-							onClick={() => onChange({ format: option.format })}
-						>
-							{option.label}
-							<small>{option.ratio}</small>
-						</button>
-					))}
-				</div>
-			</fieldset>
-
-			<ExportButtons canShare={canShare} onShare={onShare} onDownload={onDownload} />
-			<InviteLinkButton mission={mission} photo={invitePhoto} />
+			<ActionBar
+				mission={mission}
+				photo={invitePhoto}
+				canShare={canShare}
+				onShare={onShare}
+				onDownload={onDownload}
+				onNeedPlace={() => openTab('map')}
+			/>
 		</form>
+	);
+}
+
+interface FormPanelProps {
+	tab: EditorTab;
+	activeTab: EditorTab;
+	children: ReactNode;
+}
+
+function FormPanel({ tab, activeTab, children }: FormPanelProps) {
+	return (
+		<section
+			id={`form-panel-${tab}`}
+			role="tabpanel"
+			aria-labelledby={`form-tab-${tab}`}
+			className={tab === activeTab ? 'form-panel is-active' : 'form-panel'}
+		>
+			{children}
+		</section>
+	);
+}
+
+interface SheetHandleProps {
+	expanded: boolean;
+	onExpandedChange: (expanded: boolean) => void;
+}
+
+function SheetHandle({ expanded, onExpandedChange }: SheetHandleProps) {
+	const swipeStart = useRef<number | null>(null);
+	const swiped = useRef(false);
+
+	return (
+		<button
+			type="button"
+			className="sheet-handle"
+			aria-label={expanded ? 'Back to editing' : 'Show the whole picture'}
+			aria-expanded={expanded}
+			onPointerDown={(event) => {
+				swipeStart.current = event.clientY;
+				swiped.current = false;
+				event.currentTarget.setPointerCapture(event.pointerId);
+			}}
+			onPointerUp={(event) => {
+				const distance = event.clientY - (swipeStart.current ?? event.clientY);
+				if (Math.abs(distance) < swipeDistance) return;
+				swiped.current = true;
+				onExpandedChange(distance > 0);
+			}}
+			onClick={() => {
+				if (!swiped.current) onExpandedChange(!expanded);
+			}}
+		>
+			<span className="sheet-handle-bar" />
+		</button>
 	);
 }
 
@@ -305,32 +394,53 @@ function TextField({ id, label, value, maxLength, onChange }: TextFieldProps) {
 				maxLength={maxLength}
 				onChange={(event) => onChange(event.target.value)}
 			/>
+			<CharacterCount used={value.length} limit={maxLength} />
 		</div>
 	);
 }
 
-interface ExportButtonsProps {
-	canShare: boolean;
-	onShare: () => void;
-	onDownload: () => void;
+function CharacterCount({ used, limit }: { used: number; limit: number }) {
+	return (
+		<div className="character-count">
+			{used} / {limit}
+		</div>
+	);
 }
 
-function ExportButtons({ canShare, onShare, onDownload }: ExportButtonsProps) {
-	if (!canShare) {
-		return (
-			<button type="button" className="primary-button" onClick={onDownload}>
-				Download PNG
-			</button>
-		);
-	}
+interface PortraitFieldProps {
+	portraitUrl: string | null;
+	pinStyle: Mission['pinStyle'];
+	onChosen: (file: File) => void;
+	onRemoved: () => void;
+}
+
+function PortraitField({ portraitUrl, pinStyle, onChosen, onRemoved }: PortraitFieldProps) {
 	return (
-		<div className="two-columns">
-			<button type="button" className="primary-button" onClick={onShare}>
-				Share
-			</button>
-			<button type="button" className="secondary-button" onClick={onDownload}>
-				Download PNG
-			</button>
+		<div className="field">
+			<span className="field-label">Portrait</span>
+			<div className="photo-row">
+				{portraitUrl !== null && <img className="photo-thumbnail" src={portraitUrl} alt="" />}
+				<label className="file-button">
+					{portraitUrl === null ? 'Choose photo' : 'Change photo'}
+					<input
+						className="visually-hidden"
+						type="file"
+						accept="image/*"
+						onChange={(event) => {
+							const file = event.target.files?.[0];
+							event.target.value = '';
+							if (file !== undefined) onChosen(file);
+						}}
+					/>
+				</label>
+				{portraitUrl === null ? (
+					<span className="note">{portraitNote(pinStyle)}</span>
+				) : (
+					<button type="button" className="link-button" onClick={onRemoved}>
+						Remove
+					</button>
+				)}
+			</div>
 		</div>
 	);
 }
@@ -370,8 +480,7 @@ function IconChoices<Name extends IconName>({
 	);
 }
 
-function portraitNote(hasPortrait: boolean, pinStyle: Mission['pinStyle']): string {
-	if (hasPortrait) return 'Photo added';
+function portraitNote(pinStyle: Mission['pinStyle']): string {
 	if (pinStyle === 'icon') return 'No photo: the pin icon is used';
 	return 'No photo: the initials are used';
 }
