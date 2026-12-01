@@ -7,7 +7,7 @@ import { loadInvite, type LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
 import './App.css';
 import { BrandIcon } from './BrandIcon';
-import type { ControllerLayout, FaceButton } from '../lib/gamepad';
+import { isFaceButton, type ControllerLayout, type FaceButton } from '../lib/gamepad';
 import { ButtonGlyph } from './ButtonGlyph';
 import { IconGlyph } from './IconGlyph';
 import './InvitePage.css';
@@ -126,7 +126,9 @@ function InviteDetails({ invite }: { invite: Invite }) {
 		locate();
 	}
 
-	const layout = useGamepad(pressButton);
+	const layout = useGamepad((button) => {
+		if (isFaceButton(button)) pressButton(button);
+	});
 
 	return (
 		<main className="invite">

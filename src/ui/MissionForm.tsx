@@ -1,4 +1,13 @@
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode, type RefObject } from 'react';
+import {
+	useEffect,
+	useEffectEvent,
+	useRef,
+	useState,
+	type KeyboardEvent,
+	type ReactNode,
+	type RefObject
+} from 'react';
+import { flushSync } from 'react-dom';
 import {
 	accentPresets,
 	missionLimits,
@@ -12,6 +21,7 @@ import { randomPlaceOtherThan, type Place } from '../mission/places';
 import type { IconName } from '../render/icons';
 import { ActionBar } from './ActionBar';
 import { IconGlyph } from './IconGlyph';
+import { useEditorNavigation } from './useEditorNavigation';
 
 type EditorTab = 'card' | 'map' | 'style';
 
@@ -91,9 +101,35 @@ export function MissionForm({
 	const formRef = useRef<HTMLFormElement>(null);
 	usePullDown(formRef, !pictureExpanded, () => onPictureExpandedChange(true));
 
+	useEditorNavigation({
+		onBack: () => onPictureExpandedChange(false),
+		onPreviousGroup: () => switchGroup(-1),
+		onNextGroup: () => switchGroup(1),
+		onTogglePicture: togglePicture
+	});
+
 	function openTab(tab: EditorTab) {
 		setActiveTab(tab);
 		onPictureExpandedChange(false);
+	}
+
+	function switchGroup(step: number) {
+		const tab = neighbourTab(activeTab, step);
+		flushSync(() => openTab(tab));
+		firstFieldOf(tab)?.focus();
+	}
+
+	function togglePicture() {
+		if (!window.matchMedia(phoneLayout).matches) return;
+		onPictureExpandedChange(!pictureExpanded);
+	}
+
+	function moveBetweenTabs(event: KeyboardEvent<HTMLDivElement>) {
+		const tab = tabForKey(event.key, activeTab);
+		if (tab === null) return;
+		event.preventDefault();
+		openTab(tab);
+		document.getElementById(`form-tab-${tab}`)?.focus();
 	}
 
 	return (
@@ -109,7 +145,12 @@ export function MissionForm({
 
 			<div className="sheet-head">
 				<SheetHandle expanded={pictureExpanded} onExpandedChange={onPictureExpandedChange} />
-				<div role="tablist" aria-label="Edit the mission" className="form-tabs">
+				<div
+					role="tablist"
+					aria-label="Edit the mission"
+					className="form-tabs"
+					onKeyDown={moveBetweenTabs}
+				>
 					{editorTabs.map(({ tab, label }) => (
 						<button
 							key={tab}
@@ -119,6 +160,7 @@ export function MissionForm({
 							className="form-tab"
 							aria-selected={tab === activeTab}
 							aria-controls={`form-panel-${tab}`}
+							tabIndex={tab === activeTab ? 0 : -1}
 							onClick={() => openTab(tab)}
 						>
 							{label}
@@ -320,6 +362,24 @@ export function MissionForm({
 			/>
 		</form>
 	);
+}
+
+function neighbourTab(current: EditorTab, step: number): EditorTab {
+	const index = editorTabs.findIndex(({ tab }) => tab === current);
+	return editorTabs[(index + step + editorTabs.length) % editorTabs.length].tab;
+}
+
+function tabForKey(key: string, current: EditorTab): EditorTab | null {
+	if (key === 'ArrowRight') return neighbourTab(current, 1);
+	if (key === 'ArrowLeft') return neighbourTab(current, -1);
+	if (key === 'Home') return editorTabs[0].tab;
+	if (key === 'End') return editorTabs[editorTabs.length - 1].tab;
+	return null;
+}
+
+function firstFieldOf(tab: EditorTab): HTMLElement | null {
+	const panel = document.getElementById(`form-panel-${tab}`);
+	return panel?.querySelector<HTMLElement>('input, textarea, button') ?? null;
 }
 
 function usePullDown(

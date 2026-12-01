@@ -134,7 +134,8 @@ fieldset.field > .field-label {
 .text-input:focus,
 .text-area:focus,
 button:focus-visible,
-.file-button:focus-within {
+.file-button:focus-within,
+:root[data-input='controller'] :is(button, a):focus {
 	outline: 2px solid var(--accent);
 	outline-offset: 1px;
 }
@@ -702,8 +703,14 @@ button:focus-visible,
 }
 
 @media (max-width: 799px) {
-	.app {
+	:root {
 		--top-bar-height: 64px;
+		--strip-height: max(200px, calc(50svh - var(--top-bar-height)));
+		scroll-padding-top: calc(var(--strip-height) + 96px);
+		scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+	}
+
+	.app {
 		padding-bottom: calc(72px + env(safe-area-inset-bottom));
 	}
 
@@ -722,7 +729,6 @@ button:focus-visible,
 	}
 
 	.workspace {
-		--strip-height: max(200px, calc(50svh - var(--top-bar-height)));
 		flex-direction: column;
 		align-items: stretch;
 		gap: 0;
