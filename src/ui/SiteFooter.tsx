@@ -29,7 +29,7 @@ export function SiteFooter() {
 						About
 					</button>
 					<a className="status-bar-link" href={authorProfileUrl} target="_blank" rel="noreferrer">
-						Made by Tiberius
+						Crafted by Tiberius
 						<svg
 							width="12"
 							height="12"
