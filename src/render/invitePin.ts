@@ -15,3 +15,28 @@ export function paddingThatPlacesPin(width: number, height: number): MapPadding 
 		left: 0
 	};
 }
+
+export interface Box {
+	left: number;
+	top: number;
+	right: number;
+	bottom: number;
+}
+
+export function boxAround(first: Box, second: Box): Box {
+	return {
+		left: Math.min(first.left, second.left),
+		top: Math.min(first.top, second.top),
+		right: Math.max(first.right, second.right),
+		bottom: Math.max(first.bottom, second.bottom)
+	};
+}
+
+export function fitsInside(content: Box, area: Box, margin: number): boolean {
+	return (
+		content.left >= area.left + margin &&
+		content.top >= area.top + margin &&
+		content.right <= area.right - margin &&
+		content.bottom <= area.bottom - margin
+	);
+}

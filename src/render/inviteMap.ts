@@ -9,7 +9,7 @@ import {
 	type InviteMapSquare
 } from './inviteMapMarks';
 import type { Rectangle } from './layout';
-import { invitePinPosition, paddingThatPlacesPin } from './invitePin';
+import { boxAround, fitsInside, invitePinPosition, paddingThatPlacesPin } from './invitePin';
 import { AttributionControl, MapLibreMap, Marker, NavigationControl } from './mapLibre';
 import { mapStyleFor, waterLayerIds } from './mapStyle';
 
@@ -17,9 +17,15 @@ const inviteZoom = 15;
 const furthestZoomOut = 3;
 const cardGapFromPin = 34;
 const cardEdgeMargin = 8;
+const glideDuration = 450;
 const marksHiddenBelowZoom = 14;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
+
+export interface InviteMapHandle {
+	bringCardIntoView: () => void;
+	remove: () => void;
+}
 
 export function showInviteMap(
 	container: HTMLElement,
@@ -28,7 +34,7 @@ export function showInviteMap(
 	place: Place,
 	theme: MapTheme,
 	onMapTap: () => void
-): () => void {
+): InviteMapHandle {
 	const spot: [number, number] = [place.longitude, place.latitude];
 	const map = new MapLibreMap({
 		container,
@@ -58,7 +64,18 @@ export function showInviteMap(
 	map.on('zoom', () => {
 		container.classList.toggle('invite-map-far', map.getZoom() < marksHiddenBelowZoom);
 	});
-	return () => map.remove();
+	return {
+		bringCardIntoView: () => {
+			const content = boxAround(pin.getBoundingClientRect(), card.getBoundingClientRect());
+			if (fitsInside(content, container.getBoundingClientRect(), cardEdgeMargin)) return;
+			map.easeTo({ center: spot, duration: prefersReducedMotion() ? 0 : glideDuration });
+		},
+		remove: () => map.remove()
+	};
+}
+
+function prefersReducedMotion(): boolean {
+	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function isOnMarker(target: EventTarget | null): boolean {

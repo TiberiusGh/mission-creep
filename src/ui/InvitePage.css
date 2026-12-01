@@ -222,7 +222,7 @@
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	min-height: 42px;
+	min-height: 36px;
 	padding: 0;
 	background: none;
 	border: 0;
@@ -393,7 +393,7 @@
 	}
 
 	.map-prompt {
-		min-height: 46px;
+		min-height: 40px;
 		font-size: 22px;
 	}
 
