@@ -126,6 +126,15 @@ function InviteDetails({ invite }: { invite: Invite }) {
 		locate();
 	}
 
+	useEffect(() => {
+		if (!aboutOpen) return;
+		const closeOnEscape = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') setAboutOpen(false);
+		};
+		window.addEventListener('keydown', closeOnEscape);
+		return () => window.removeEventListener('keydown', closeOnEscape);
+	}, [aboutOpen]);
+
 	const layout = useGamepad((button) => {
 		if (isFaceButton(button)) pressButton(button);
 	});
@@ -135,12 +144,13 @@ function InviteDetails({ invite }: { invite: Invite }) {
 			<div className="invite-map-screen">
 				<InviteMap
 					invite={invite}
+					locked={aboutOpen}
 					pinLabel={pinLabel}
 					card={<MissionCard invite={invite} shown={cardShown} />}
 					cardShown={cardShown}
 					setCardShown={setCardShown}
 				/>
-				<nav aria-label="Map actions" className="map-prompts">
+				<nav aria-label="Map actions" className="map-prompts" inert={aboutOpen}>
 					<a
 						className={promptClass(cardShown)}
 						href={directionsUrl(invite.place)}
@@ -175,7 +185,14 @@ function InviteDetails({ invite }: { invite: Invite }) {
 					</a>
 				</nav>
 				{aboutOpen && (
-					<InviteAbout accent={invite.accent} layout={layout} onClose={() => setAboutOpen(false)} />
+					<>
+						<div className="invite-about-backdrop" onClick={() => setAboutOpen(false)} />
+						<InviteAbout
+							accent={invite.accent}
+							layout={layout}
+							onClose={() => setAboutOpen(false)}
+						/>
+					</>
 				)}
 			</div>
 		</main>

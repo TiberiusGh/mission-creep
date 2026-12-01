@@ -21,13 +21,21 @@ const ringSegmentAngle = Math.PI / 2 - ringGapAngle;
 
 interface InviteMapProps {
 	invite: Invite;
+	locked: boolean;
 	pinLabel: string;
 	card: ReactNode;
 	cardShown: boolean;
 	setCardShown: Dispatch<SetStateAction<boolean>>;
 }
 
-export function InviteMap({ invite, pinLabel, card, cardShown, setCardShown }: InviteMapProps) {
+export function InviteMap({
+	invite,
+	locked,
+	pinLabel,
+	card,
+	cardShown,
+	setCardShown
+}: InviteMapProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [pinElement] = useState(pinHolder);
 	const [cardElement] = useState(cardHolder);
@@ -60,7 +68,7 @@ export function InviteMap({ invite, pinLabel, card, cardShown, setCardShown }: I
 
 	return (
 		<>
-			<div ref={containerRef} className="invite-map" />
+			<div ref={containerRef} className="invite-map" inert={locked} />
 			{failed && <p className="invite-map-failed">The map couldn't load.</p>}
 			{createPortal(
 				<InvitePin
