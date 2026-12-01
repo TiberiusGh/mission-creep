@@ -84,7 +84,6 @@ function previewFrameStyle(format: MissionFormat, frame: Size): CSSProperties {
 	const pinHeight = imageHeight * pinHeightFraction(format);
 	return {
 		'--preview-width': `${previewWidth(format)}px`,
-		'--image-ratio': width / height,
 		'--strip-top': `${stripImageTop(imageHeight, pinHeight, frame.height)}px`
 	} as CSSProperties;
 }

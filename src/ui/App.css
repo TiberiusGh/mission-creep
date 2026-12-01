@@ -818,8 +818,6 @@ button:focus-visible,
 	}
 
 	.is-picture-expanded .preview-canvas {
-		width: min(100%, calc((100dvh - 224px) * var(--image-ratio)));
-		margin: 0 auto;
 		translate: none;
 	}
 
