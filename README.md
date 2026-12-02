@@ -21,7 +21,9 @@ People already edit game screenshots by hand to make joke missions ("BUY AN ESP3
 
 The live design canvas (private to the owner) is at https://claude.ai/artifact/1pc3M7TsAeufbUyfyqrLRh
 
-The files in `design/` are visual references for layout, spacing, colours and tone. They are not production code. Match their look; don't copy their structure.
+Screenshots of every design round since, with what was decided, are in [design/history](design/history/README.md).
+
+The HTML files in `design/` are visual references for layout, spacing, colours and tone. They are not production code. Match their look; don't copy their structure. `design/history/` is different: a record of options, many turned down, not a reference to match.
 
 Not in the mockups yet, but in scope for phase 1: icon pins, tag-line icons and the night map theme (see the scope below).
 
