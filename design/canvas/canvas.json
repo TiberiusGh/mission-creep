@@ -1,0 +1,555 @@
+{
+	"v": 3,
+	"createdOnFiles": {
+		"v": 1,
+		"at": "2026-11-29T17:20:00Z"
+	},
+	"title": "Mission Creep – what's next",
+	"launch": {
+		"view": "canvas"
+	},
+	"pages": [],
+	"boards": {
+		"Main.dc.html": {
+			"x": 0,
+			"y": 0,
+			"w": 360,
+			"h": 640,
+			"title": "Story · 1080×1920 · live now",
+			"radius": 12
+		},
+		"Post.dc.html": {
+			"x": 440,
+			"y": 0,
+			"w": 560,
+			"h": 560,
+			"title": "Post · 1080×1080 · live now",
+			"radius": 12
+		},
+		"Wide.dc.html": {
+			"x": 1080,
+			"y": 0,
+			"w": 640,
+			"h": 360,
+			"title": "Wide · 1920×1080 · live now",
+			"radius": 12
+		},
+		"MapStory.dc.html": {
+			"x": 0,
+			"y": 1700,
+			"w": 360,
+			"h": 640,
+			"title": "Draft: Story with the GTA VI-style map",
+			"radius": 12
+		},
+		"MapPost.dc.html": {
+			"x": 440,
+			"y": 1700,
+			"w": 560,
+			"h": 560,
+			"title": "Draft: Post with the GTA VI-style map",
+			"radius": 12
+		},
+		"MapWide.dc.html": {
+			"x": 1080,
+			"y": 1700,
+			"w": 640,
+			"h": 360,
+			"title": "Draft: Wide with the GTA VI-style map",
+			"radius": 12
+		},
+		"FormSections.dc.html": {
+			"x": 0,
+			"y": 2900,
+			"w": 420,
+			"h": 1420,
+			"title": "Option A: Card / Pin / Image sections",
+			"radius": 14
+		},
+		"FormFlat.dc.html": {
+			"x": 500,
+			"y": 2900,
+			"w": 420,
+			"h": 1420,
+			"title": "Option B: flat, sub-fields attached",
+			"radius": 14
+		},
+		"FooterAEditor.dc.html": {
+			"x": 0,
+			"y": 4920,
+			"w": 390,
+			"h": 420,
+			"title": "A · Editor: one quiet line",
+			"radius": 12
+		},
+		"FooterBEditor.dc.html": {
+			"x": 470,
+			"y": 4920,
+			"w": 390,
+			"h": 420,
+			"title": "B · Editor: a real footer",
+			"radius": 12
+		},
+		"FooterCEditor.dc.html": {
+			"x": 940,
+			"y": 4920,
+			"w": 390,
+			"h": 420,
+			"title": "C · Editor: game status bar",
+			"radius": 12
+		},
+		"FooterAInvite.dc.html": {
+			"x": 0,
+			"y": 5460,
+			"w": 390,
+			"h": 420,
+			"title": "A · Invite page: one quiet line",
+			"radius": 12
+		},
+		"FooterBInvite.dc.html": {
+			"x": 470,
+			"y": 5460,
+			"w": 390,
+			"h": 420,
+			"title": "B · Invite page: a real footer",
+			"radius": 12
+		},
+		"FooterCInvite.dc.html": {
+			"x": 940,
+			"y": 5460,
+			"w": 390,
+			"h": 420,
+			"title": "C · Invite page: game status bar",
+			"radius": 12
+		},
+		"InviteCardA.dc.html": {
+			"x": 0,
+			"y": 6480,
+			"w": 390,
+			"h": 844,
+			"title": "Card A: where it is, restyled",
+			"radius": 12
+		},
+		"InviteCardB.dc.html": {
+			"x": 470,
+			"y": 6480,
+			"w": 390,
+			"h": 844,
+			"title": "Card B: slides up over the map",
+			"radius": 12
+		},
+		"InviteCardC.dc.html": {
+			"x": 940,
+			"y": 6480,
+			"w": 390,
+			"h": 844,
+			"title": "Card C: sits on the map, like the image",
+			"radius": 12
+		},
+		"InviteCardD.dc.html": {
+			"x": 1850,
+			"y": 6480,
+			"w": 390,
+			"h": 844,
+			"title": "Card D: square 1:1, like the Post picture",
+			"radius": 12
+		},
+		"InviteCardDAbout.dc.html": {
+			"x": 1850,
+			"y": 7444,
+			"w": 390,
+			"h": 844,
+			"title": "Card D: About open",
+			"radius": 12
+		},
+		"InviteE.dc.html": {
+			"x": 0,
+			"y": 8888,
+			"w": 390,
+			"h": 844,
+			"title": "E: full-screen map (phone)",
+			"radius": 12
+		},
+		"InviteEDesktop.dc.html": {
+			"x": 470,
+			"y": 8888,
+			"w": 1280,
+			"h": 800,
+			"title": "E: full-screen map (big screen)",
+			"radius": 12
+		},
+		"InviteF.dc.html": {
+			"x": 1830,
+			"y": 8888,
+			"w": 390,
+			"h": 844,
+			"title": "F: the shared image and a game menu",
+			"radius": 12
+		},
+		"InviteG.dc.html": {
+			"x": 2300,
+			"y": 8888,
+			"w": 390,
+			"h": 844,
+			"title": "G: square map and a readable briefing",
+			"radius": 12
+		},
+		"EditorStickyTop.dc.html": {
+			"x": 0,
+			"y": 10332,
+			"w": 390,
+			"h": 844,
+			"title": "1 · Picture stays in view (top of the page)",
+			"radius": 12
+		},
+		"EditorStickyMap.dc.html": {
+			"x": 470,
+			"y": 10332,
+			"w": 390,
+			"h": 844,
+			"title": "1 · Picture stays in view (scrolled to Map)",
+			"radius": 12
+		},
+		"EditorDrawerClosed.dc.html": {
+			"x": 940,
+			"y": 10332,
+			"w": 390,
+			"h": 844,
+			"title": "2 · Picture first, drawer closed",
+			"radius": 12
+		},
+		"EditorDrawerMap.dc.html": {
+			"x": 1410,
+			"y": 10332,
+			"w": 390,
+			"h": 844,
+			"title": "2 · Picture first, drawer open on Map",
+			"radius": 12
+		},
+		"EditorRevisedTop.dc.html": {
+			"x": 0,
+			"y": 11500,
+			"w": 390,
+			"h": 844,
+			"title": "1 revised · Top of the page: the whole picture",
+			"radius": 12
+		},
+		"EditorRevisedCard.dc.html": {
+			"x": 470,
+			"y": 11500,
+			"w": 390,
+			"h": 844,
+			"title": "1 revised · Scrolled: full-width strip, Card tab",
+			"radius": 12
+		},
+		"EditorRevisedMap.dc.html": {
+			"x": 940,
+			"y": 11500,
+			"w": 390,
+			"h": 844,
+			"title": "1 revised · Scrolled: full-width strip, Map tab",
+			"radius": 12
+		},
+		"EditorTabCard.dc.html": {
+			"x": 0,
+			"y": 12944,
+			"w": 390,
+			"h": 844,
+			"title": "Opens on Card",
+			"radius": 12
+		},
+		"EditorTabPin.dc.html": {
+			"x": 470,
+			"y": 12944,
+			"w": 390,
+			"h": 844,
+			"title": "Pin tab",
+			"radius": 12
+		},
+		"EditorTabMap.dc.html": {
+			"x": 940,
+			"y": 12944,
+			"w": 390,
+			"h": 844,
+			"title": "Map tab",
+			"radius": 12
+		},
+		"EditorTabStyle.dc.html": {
+			"x": 1410,
+			"y": 12944,
+			"w": 390,
+			"h": 844,
+			"title": "Style tab",
+			"radius": 12
+		},
+		"EditorPulledDown.dc.html": {
+			"x": 1880,
+			"y": 12944,
+			"w": 390,
+			"h": 844,
+			"title": "Menu pulled down: the whole picture",
+			"radius": 12
+		},
+		"EditorInviteSheet.dc.html": {
+			"x": 2350,
+			"y": 12944,
+			"w": 390,
+			"h": 844,
+			"title": "After pressing Invite link",
+			"radius": 12
+		},
+		"EditorThreeCard.dc.html": {
+			"x": 0,
+			"y": 14352,
+			"w": 390,
+			"h": 844,
+			"title": "Three tabs · Card",
+			"radius": 12
+		},
+		"EditorThreeMapInitials.dc.html": {
+			"x": 470,
+			"y": 14352,
+			"w": 390,
+			"h": 844,
+			"title": "Three tabs · Map, pin as initials",
+			"radius": 12
+		},
+		"EditorThreeMapIcon.dc.html": {
+			"x": 940,
+			"y": 14352,
+			"w": 390,
+			"h": 844,
+			"title": "Three tabs · Map, pin as an icon",
+			"radius": 12
+		},
+		"EditorThreeStyle.dc.html": {
+			"x": 1410,
+			"y": 14352,
+			"w": 390,
+			"h": 844,
+			"title": "Three tabs · Style",
+			"radius": 12
+		},
+		"EditorThreeInvite.dc.html": {
+			"x": 1880,
+			"y": 14352,
+			"w": 390,
+			"h": 844,
+			"title": "Invite link panel, clearer note",
+			"radius": 12
+		},
+		"SizeTodayStrip.dc.html": {
+			"x": 0,
+			"y": 15760,
+			"w": 390,
+			"h": 844,
+			"title": "Today · strip at half the screen",
+			"radius": 12
+		},
+		"SizeSmallerStrip.dc.html": {
+			"x": 470,
+			"y": 15760,
+			"w": 390,
+			"h": 844,
+			"title": "Smaller card and pin, map zoomed out · strip",
+			"radius": 12
+		},
+		"SizeTodayWhole.dc.html": {
+			"x": 940,
+			"y": 15760,
+			"w": 390,
+			"h": 844,
+			"title": "Today · whole picture",
+			"radius": 12
+		},
+		"SizeSmallerWhole.dc.html": {
+			"x": 1410,
+			"y": 15760,
+			"w": 390,
+			"h": 844,
+			"title": "Smaller · whole picture",
+			"radius": 12
+		},
+		"FooterPhoneToday.dc.html": {
+			"x": 0,
+			"y": 17168,
+			"w": 390,
+			"h": 844,
+			"title": "Today · footer floats above Share (Style tab)",
+			"radius": 12
+		},
+		"FooterPhoneAStyle.dc.html": {
+			"x": 470,
+			"y": 17168,
+			"w": 390,
+			"h": 844,
+			"title": "A · Footer always under the bar (Style)",
+			"radius": 12
+		},
+		"FooterPhoneACard.dc.html": {
+			"x": 940,
+			"y": 17168,
+			"w": 390,
+			"h": 844,
+			"title": "A · Footer always under the bar (Card)",
+			"radius": 12
+		},
+		"FooterPhoneBStyle.dc.html": {
+			"x": 1410,
+			"y": 17168,
+			"w": 390,
+			"h": 844,
+			"title": "B · No footer: About in the logo bar",
+			"radius": 12
+		},
+		"FooterPhoneBAbout.dc.html": {
+			"x": 1880,
+			"y": 17168,
+			"w": 390,
+			"h": 844,
+			"title": "B · About opened",
+			"radius": 12
+		},
+		"FooterPhoneCStyle.dc.html": {
+			"x": 2350,
+			"y": 17168,
+			"w": 390,
+			"h": 844,
+			"title": "C · Quiet footer at the end of each tab",
+			"radius": 12
+		}
+	},
+	"order": [
+		"Main.dc.html",
+		"Post.dc.html",
+		"Wide.dc.html",
+		"MapStory.dc.html",
+		"MapPost.dc.html",
+		"MapWide.dc.html",
+		"FormSections.dc.html",
+		"FormFlat.dc.html",
+		"FooterAEditor.dc.html",
+		"FooterBEditor.dc.html",
+		"FooterCEditor.dc.html",
+		"FooterAInvite.dc.html",
+		"FooterBInvite.dc.html",
+		"FooterCInvite.dc.html",
+		"InviteCardA.dc.html",
+		"InviteCardB.dc.html",
+		"InviteCardC.dc.html",
+		"InviteCardD.dc.html",
+		"InviteCardDAbout.dc.html",
+		"InviteE.dc.html",
+		"InviteEDesktop.dc.html",
+		"InviteF.dc.html",
+		"InviteG.dc.html",
+		"EditorStickyTop.dc.html",
+		"EditorStickyMap.dc.html",
+		"EditorDrawerClosed.dc.html",
+		"EditorDrawerMap.dc.html",
+		"EditorRevisedTop.dc.html",
+		"EditorRevisedCard.dc.html",
+		"EditorRevisedMap.dc.html",
+		"EditorTabCard.dc.html",
+		"EditorTabPin.dc.html",
+		"EditorTabMap.dc.html",
+		"EditorTabStyle.dc.html",
+		"EditorPulledDown.dc.html",
+		"EditorInviteSheet.dc.html",
+		"EditorThreeCard.dc.html",
+		"EditorThreeMapInitials.dc.html",
+		"EditorThreeMapIcon.dc.html",
+		"EditorThreeStyle.dc.html",
+		"EditorThreeInvite.dc.html",
+		"SizeTodayStrip.dc.html",
+		"SizeSmallerStrip.dc.html",
+		"SizeTodayWhole.dc.html",
+		"SizeSmallerWhole.dc.html",
+		"FooterPhoneToday.dc.html",
+		"FooterPhoneAStyle.dc.html",
+		"FooterPhoneACard.dc.html",
+		"FooterPhoneBStyle.dc.html",
+		"FooterPhoneBAbout.dc.html",
+		"FooterPhoneCStyle.dc.html"
+	],
+	"notes": {
+		"title": {
+			"x": 0,
+			"y": -300,
+			"text": "Mission Creep: what the app makes today",
+			"kind": "title1",
+			"maxW": 1720
+		},
+		"draftTitle": {
+			"x": 0,
+			"y": 1400,
+			"text": "Draft: the map in the GTA VI style (issue #12)",
+			"kind": "title1",
+			"maxW": 1720
+		},
+		"formTitle": {
+			"x": 0,
+			"y": 2600,
+			"text": "The form: how should it be grouped?",
+			"kind": "title1",
+			"maxW": 1360
+		},
+		"footerTitle": {
+			"x": 0,
+			"y": 16904,
+			"text": "The footer on phones",
+			"kind": "title1",
+			"maxW": 2740
+		},
+		"cardTitle": {
+			"x": 0,
+			"y": 6180,
+			"text": "The invite card: which one did you mean?",
+			"kind": "title1",
+			"maxW": 1330
+		},
+		"exploreTitle": {
+			"x": 0,
+			"y": 8588,
+			"text": "The invite page: other directions",
+			"kind": "title1",
+			"maxW": 2690
+		},
+		"editorTitle": {
+			"x": 0,
+			"y": 10032,
+			"text": "The editor on a phone: see the picture while you edit",
+			"kind": "title1",
+			"maxW": 1800
+		},
+		"revisedTitle": {
+			"x": 0,
+			"y": 11236,
+			"text": "Option 1, revised",
+			"kind": "title1",
+			"maxW": 1330
+		},
+		"tabsTitle": {
+			"x": 0,
+			"y": 12644,
+			"text": "Editing on a phone: the tabs, the pull-down and the invite link",
+			"kind": "title1",
+			"maxW": 2740
+		},
+		"threeTitle": {
+			"x": 0,
+			"y": 14088,
+			"text": "Three tabs: Card · Map · Style",
+			"kind": "title1",
+			"maxW": 2270
+		},
+		"sizeTitle": {
+			"x": 0,
+			"y": 15496,
+			"text": "Picture size on phones",
+			"kind": "title1",
+			"maxW": 1800
+		}
+	},
+	"designSystems": []
+}
