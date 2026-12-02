@@ -20,6 +20,33 @@ People already edit game screenshots by hand to make joke missions ("BUY AN ESP3
 
 ---
 
+## How it works
+
+```mermaid
+flowchart LR
+    browser["Browser<br/>editor and invite page"]
+    subgraph cloudflare["Cloudflare"]
+        files["Static files<br/>HTML, JS, CSS, fonts"]
+        worker["Worker<br/>invite API"]
+        database[("D1 database<br/>invites")]
+    end
+    openFreeMap["OpenFreeMap<br/>map tiles"]
+    photon["komoot Photon<br/>address suggestions"]
+
+    browser -- "pages" --> files
+    browser -- "/api/*" --> worker
+    worker --> database
+    browser --> openFreeMap
+    browser --> photon
+```
+
+- **The image is made in the browser.** The form edits a `Mission`; `layout()` (pure and tested) works out where everything goes, and `draw` paints it on a canvas at full export size. The preview is that canvas scaled down, so Save and Share export exactly what you see.
+- **Real maps** are drawn by MapLibre from OpenFreeMap's data, in our own style, and load only when a real place is chosen.
+- **Invite links** go through the Worker: it checks the mission and the 160-px photo, limits each IP to 20 invites a minute, and stores them in D1 under a random code. `/i/<code>` loads them back. Only `/api/*` requests run the Worker; everything else is served as static files.
+- **Deploys:** every push runs lint, tests and the build in GitHub Actions. A push to `main` also applies database migrations and deploys with Wrangler.
+
+---
+
 ## Design reference
 
 | File | What it shows |
