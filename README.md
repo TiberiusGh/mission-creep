@@ -21,7 +21,9 @@ People already edit game screenshots by hand to make joke missions ("BUY AN ESP3
 
 The live design canvas (private to the owner) is at https://claude.ai/artifact/1pc3M7TsAeufbUyfyqrLRh
 
-The files in `design/` are visual references for layout, spacing, colours and tone. They are not production code. Match their look; don't copy their structure.
+The later "what's next" canvas, where most design rounds happened, is copied into [`design/canvas/`](design/canvas/README.md): open its `index.html` in a browser to see every board.
+
+The HTML files at the top of `design/` are visual references for layout, spacing, colours and tone. They are not production code. Match their look; don't copy their structure. `design/canvas/` is different: a record of options, many turned down, not a reference to match.
 
 Not in the mockups yet, but in scope for phase 1: icon pins, tag-line icons and the night map theme (see the scope below).
 

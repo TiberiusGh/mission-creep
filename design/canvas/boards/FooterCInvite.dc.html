@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Footer C on the invite page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C9CEDA}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="width: 390px; height: 420px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; background: #05060A; color: #E8EAF0; font-family: Inter, system-ui, sans-serif">
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 22px; background: #171A23">
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #E6E9F0">Having secured a grill and two bags of charcoal, meet Tiberius in the backyard before the burgers burn.</p>
+<a href="#" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 10px; background: #EA580C; color: #14110F; font: 700 16px Inter, sans-serif; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg>Set destination</a>
+</section>
+<footer style="padding: 0 16px 10px; background: #0B0D12; border-top: 1px solid #EA580C; text-align: center">
+<div style="display: flex; justify-content: center">
+<a href="#" style="display: flex; align-items: center; gap: 4px; min-height: 44px; color: #F27A3A; font: 700 12px 'Barlow Condensed', sans-serif; letter-spacing: 1.4px; text-transform: uppercase; text-decoration: none">New mission? Make one<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<p style="margin: -8px 0 0; font-size: 9px; line-height: 1.5; color: #8A90A0">Made by <a href="https://www.linkedin.com/in/tiberius-gh/">Tiberius</a> · Not affiliated with Rockstar Games or Take-Two Interactive.</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":420}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

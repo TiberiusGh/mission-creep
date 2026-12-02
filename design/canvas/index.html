@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Mission Creep – what&#x27;s next</title>
+		<style>
+			:root {
+				--background: #e7e8ec;
+				--ink: #1c1f27;
+				--muted: #5d6372;
+				color-scheme: light;
+			}
+
+			body {
+				margin: 0;
+				background: var(--background);
+				color: var(--ink);
+				font-family: system-ui, sans-serif;
+			}
+
+			.toolbar {
+				position: sticky;
+				top: 0;
+				left: 0;
+				z-index: 1;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 10px 16px;
+				background: rgba(231, 232, 236, 0.92);
+				border-bottom: 1px solid #c9ccd4;
+			}
+
+			.toolbar h1 {
+				flex: 1;
+				margin: 0;
+				font-size: 16px;
+			}
+
+			.toolbar button {
+				min-width: 40px;
+				min-height: 36px;
+				border: 1px solid #b9bdc8;
+				border-radius: 8px;
+				background: #ffffff;
+				font: 600 14px system-ui, sans-serif;
+				cursor: pointer;
+			}
+
+			.zoom-level {
+				min-width: 48px;
+				color: var(--muted);
+				font-size: 14px;
+				text-align: center;
+			}
+
+			.canvas {
+				position: relative;
+				width: 2900px;
+				height: 18472px;
+				zoom: 0.5;
+			}
+
+			.row-title {
+				position: absolute;
+				margin: 0;
+				font-size: 40px;
+				line-height: 1.15;
+			}
+
+			.board {
+				position: absolute;
+				margin: 0;
+			}
+
+			.board figcaption {
+				height: 28px;
+				color: var(--muted);
+				font-size: 15px;
+				white-space: nowrap;
+			}
+
+			.board iframe {
+				display: block;
+				border: 0;
+				background: #ffffff;
+				box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+			}
+		</style>
+	</head>
+	<body>
+		<header class="toolbar">
+			<h1>Mission Creep – what&#x27;s next</h1>
+			<button type="button" data-zoom-step="-0.1" aria-label="Zoom out">−</button>
+			<span class="zoom-level" aria-live="polite">50%</span>
+			<button type="button" data-zoom-step="0.1" aria-label="Zoom in">+</button>
+			<button type="button" data-zoom-reset>100%</button>
+		</header>
+		<main class="canvas">
+			<h2 class="row-title" style="left: 80px; top: 80px; max-width: 1720px">Mission Creep: what the app makes today</h2>
+			<h2 class="row-title" style="left: 80px; top: 1780px; max-width: 1720px">Draft: the map in the GTA VI style (issue #12)</h2>
+			<h2 class="row-title" style="left: 80px; top: 2980px; max-width: 1360px">The form: how should it be grouped?</h2>
+			<h2 class="row-title" style="left: 80px; top: 6560px; max-width: 1330px">The invite card: which one did you mean?</h2>
+			<h2 class="row-title" style="left: 80px; top: 8968px; max-width: 2690px">The invite page: other directions</h2>
+			<h2 class="row-title" style="left: 80px; top: 10412px; max-width: 1800px">The editor on a phone: see the picture while you edit</h2>
+			<h2 class="row-title" style="left: 80px; top: 11616px; max-width: 1330px">Option 1, revised</h2>
+			<h2 class="row-title" style="left: 80px; top: 13024px; max-width: 2740px">Editing on a phone: the tabs, the pull-down and the invite link</h2>
+			<h2 class="row-title" style="left: 80px; top: 14468px; max-width: 2270px">Three tabs: Card · Map · Style</h2>
+			<h2 class="row-title" style="left: 80px; top: 15876px; max-width: 1800px">Picture size on phones</h2>
+			<h2 class="row-title" style="left: 80px; top: 17284px; max-width: 2740px">The footer on phones</h2>
+			<figure class="board" style="left: 80px; top: 352px; width: 360px">
+				<figcaption>Story · 1080×1920 · live now</figcaption>
+				<iframe src="boards/Main.dc.html" width="360" height="640" loading="lazy" title="Story · 1080×1920 · live now" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 520px; top: 352px; width: 560px">
+				<figcaption>Post · 1080×1080 · live now</figcaption>
+				<iframe src="boards/Post.dc.html" width="560" height="560" loading="lazy" title="Post · 1080×1080 · live now" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1160px; top: 352px; width: 640px">
+				<figcaption>Wide · 1920×1080 · live now</figcaption>
+				<iframe src="boards/Wide.dc.html" width="640" height="360" loading="lazy" title="Wide · 1920×1080 · live now" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 2052px; width: 360px">
+				<figcaption>Draft: Story with the GTA VI-style map</figcaption>
+				<iframe src="boards/MapStory.dc.html" width="360" height="640" loading="lazy" title="Draft: Story with the GTA VI-style map" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 520px; top: 2052px; width: 560px">
+				<figcaption>Draft: Post with the GTA VI-style map</figcaption>
+				<iframe src="boards/MapPost.dc.html" width="560" height="560" loading="lazy" title="Draft: Post with the GTA VI-style map" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1160px; top: 2052px; width: 640px">
+				<figcaption>Draft: Wide with the GTA VI-style map</figcaption>
+				<iframe src="boards/MapWide.dc.html" width="640" height="360" loading="lazy" title="Draft: Wide with the GTA VI-style map" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 3252px; width: 420px">
+				<figcaption>Option A: Card / Pin / Image sections</figcaption>
+				<iframe src="boards/FormSections.dc.html" width="420" height="1420" loading="lazy" title="Option A: Card / Pin / Image sections" style="border-radius: 14px"></iframe>
+			</figure>
+			<figure class="board" style="left: 580px; top: 3252px; width: 420px">
+				<figcaption>Option B: flat, sub-fields attached</figcaption>
+				<iframe src="boards/FormFlat.dc.html" width="420" height="1420" loading="lazy" title="Option B: flat, sub-fields attached" style="border-radius: 14px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 5272px; width: 390px">
+				<figcaption>A · Editor: one quiet line</figcaption>
+				<iframe src="boards/FooterAEditor.dc.html" width="390" height="420" loading="lazy" title="A · Editor: one quiet line" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 5272px; width: 390px">
+				<figcaption>B · Editor: a real footer</figcaption>
+				<iframe src="boards/FooterBEditor.dc.html" width="390" height="420" loading="lazy" title="B · Editor: a real footer" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 5272px; width: 390px">
+				<figcaption>C · Editor: game status bar</figcaption>
+				<iframe src="boards/FooterCEditor.dc.html" width="390" height="420" loading="lazy" title="C · Editor: game status bar" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 5812px; width: 390px">
+				<figcaption>A · Invite page: one quiet line</figcaption>
+				<iframe src="boards/FooterAInvite.dc.html" width="390" height="420" loading="lazy" title="A · Invite page: one quiet line" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 5812px; width: 390px">
+				<figcaption>B · Invite page: a real footer</figcaption>
+				<iframe src="boards/FooterBInvite.dc.html" width="390" height="420" loading="lazy" title="B · Invite page: a real footer" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 5812px; width: 390px">
+				<figcaption>C · Invite page: game status bar</figcaption>
+				<iframe src="boards/FooterCInvite.dc.html" width="390" height="420" loading="lazy" title="C · Invite page: game status bar" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 6832px; width: 390px">
+				<figcaption>Card A: where it is, restyled</figcaption>
+				<iframe src="boards/InviteCardA.dc.html" width="390" height="844" loading="lazy" title="Card A: where it is, restyled" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 6832px; width: 390px">
+				<figcaption>Card B: slides up over the map</figcaption>
+				<iframe src="boards/InviteCardB.dc.html" width="390" height="844" loading="lazy" title="Card B: slides up over the map" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 6832px; width: 390px">
+				<figcaption>Card C: sits on the map, like the image</figcaption>
+				<iframe src="boards/InviteCardC.dc.html" width="390" height="844" loading="lazy" title="Card C: sits on the map, like the image" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1930px; top: 6832px; width: 390px">
+				<figcaption>Card D: square 1:1, like the Post picture</figcaption>
+				<iframe src="boards/InviteCardD.dc.html" width="390" height="844" loading="lazy" title="Card D: square 1:1, like the Post picture" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1930px; top: 7796px; width: 390px">
+				<figcaption>Card D: About open</figcaption>
+				<iframe src="boards/InviteCardDAbout.dc.html" width="390" height="844" loading="lazy" title="Card D: About open" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 9240px; width: 390px">
+				<figcaption>E: full-screen map (phone)</figcaption>
+				<iframe src="boards/InviteE.dc.html" width="390" height="844" loading="lazy" title="E: full-screen map (phone)" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 9240px; width: 1280px">
+				<figcaption>E: full-screen map (big screen)</figcaption>
+				<iframe src="boards/InviteEDesktop.dc.html" width="1280" height="800" loading="lazy" title="E: full-screen map (big screen)" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1910px; top: 9240px; width: 390px">
+				<figcaption>F: the shared image and a game menu</figcaption>
+				<iframe src="boards/InviteF.dc.html" width="390" height="844" loading="lazy" title="F: the shared image and a game menu" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 2380px; top: 9240px; width: 390px">
+				<figcaption>G: square map and a readable briefing</figcaption>
+				<iframe src="boards/InviteG.dc.html" width="390" height="844" loading="lazy" title="G: square map and a readable briefing" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 10684px; width: 390px">
+				<figcaption>1 · Picture stays in view (top of the page)</figcaption>
+				<iframe src="boards/EditorStickyTop.dc.html" width="390" height="844" loading="lazy" title="1 · Picture stays in view (top of the page)" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 10684px; width: 390px">
+				<figcaption>1 · Picture stays in view (scrolled to Map)</figcaption>
+				<iframe src="boards/EditorStickyMap.dc.html" width="390" height="844" loading="lazy" title="1 · Picture stays in view (scrolled to Map)" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 10684px; width: 390px">
+				<figcaption>2 · Picture first, drawer closed</figcaption>
+				<iframe src="boards/EditorDrawerClosed.dc.html" width="390" height="844" loading="lazy" title="2 · Picture first, drawer closed" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1490px; top: 10684px; width: 390px">
+				<figcaption>2 · Picture first, drawer open on Map</figcaption>
+				<iframe src="boards/EditorDrawerMap.dc.html" width="390" height="844" loading="lazy" title="2 · Picture first, drawer open on Map" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 11852px; width: 390px">
+				<figcaption>1 revised · Top of the page: the whole picture</figcaption>
+				<iframe src="boards/EditorRevisedTop.dc.html" width="390" height="844" loading="lazy" title="1 revised · Top of the page: the whole picture" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 11852px; width: 390px">
+				<figcaption>1 revised · Scrolled: full-width strip, Card tab</figcaption>
+				<iframe src="boards/EditorRevisedCard.dc.html" width="390" height="844" loading="lazy" title="1 revised · Scrolled: full-width strip, Card tab" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 11852px; width: 390px">
+				<figcaption>1 revised · Scrolled: full-width strip, Map tab</figcaption>
+				<iframe src="boards/EditorRevisedMap.dc.html" width="390" height="844" loading="lazy" title="1 revised · Scrolled: full-width strip, Map tab" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 13296px; width: 390px">
+				<figcaption>Opens on Card</figcaption>
+				<iframe src="boards/EditorTabCard.dc.html" width="390" height="844" loading="lazy" title="Opens on Card" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 13296px; width: 390px">
+				<figcaption>Pin tab</figcaption>
+				<iframe src="boards/EditorTabPin.dc.html" width="390" height="844" loading="lazy" title="Pin tab" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 13296px; width: 390px">
+				<figcaption>Map tab</figcaption>
+				<iframe src="boards/EditorTabMap.dc.html" width="390" height="844" loading="lazy" title="Map tab" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1490px; top: 13296px; width: 390px">
+				<figcaption>Style tab</figcaption>
+				<iframe src="boards/EditorTabStyle.dc.html" width="390" height="844" loading="lazy" title="Style tab" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1960px; top: 13296px; width: 390px">
+				<figcaption>Menu pulled down: the whole picture</figcaption>
+				<iframe src="boards/EditorPulledDown.dc.html" width="390" height="844" loading="lazy" title="Menu pulled down: the whole picture" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 2430px; top: 13296px; width: 390px">
+				<figcaption>After pressing Invite link</figcaption>
+				<iframe src="boards/EditorInviteSheet.dc.html" width="390" height="844" loading="lazy" title="After pressing Invite link" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 14704px; width: 390px">
+				<figcaption>Three tabs · Card</figcaption>
+				<iframe src="boards/EditorThreeCard.dc.html" width="390" height="844" loading="lazy" title="Three tabs · Card" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 14704px; width: 390px">
+				<figcaption>Three tabs · Map, pin as initials</figcaption>
+				<iframe src="boards/EditorThreeMapInitials.dc.html" width="390" height="844" loading="lazy" title="Three tabs · Map, pin as initials" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 14704px; width: 390px">
+				<figcaption>Three tabs · Map, pin as an icon</figcaption>
+				<iframe src="boards/EditorThreeMapIcon.dc.html" width="390" height="844" loading="lazy" title="Three tabs · Map, pin as an icon" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1490px; top: 14704px; width: 390px">
+				<figcaption>Three tabs · Style</figcaption>
+				<iframe src="boards/EditorThreeStyle.dc.html" width="390" height="844" loading="lazy" title="Three tabs · Style" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1960px; top: 14704px; width: 390px">
+				<figcaption>Invite link panel, clearer note</figcaption>
+				<iframe src="boards/EditorThreeInvite.dc.html" width="390" height="844" loading="lazy" title="Invite link panel, clearer note" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 16112px; width: 390px">
+				<figcaption>Today · strip at half the screen</figcaption>
+				<iframe src="boards/SizeTodayStrip.dc.html" width="390" height="844" loading="lazy" title="Today · strip at half the screen" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 16112px; width: 390px">
+				<figcaption>Smaller card and pin, map zoomed out · strip</figcaption>
+				<iframe src="boards/SizeSmallerStrip.dc.html" width="390" height="844" loading="lazy" title="Smaller card and pin, map zoomed out · strip" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 16112px; width: 390px">
+				<figcaption>Today · whole picture</figcaption>
+				<iframe src="boards/SizeTodayWhole.dc.html" width="390" height="844" loading="lazy" title="Today · whole picture" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1490px; top: 16112px; width: 390px">
+				<figcaption>Smaller · whole picture</figcaption>
+				<iframe src="boards/SizeSmallerWhole.dc.html" width="390" height="844" loading="lazy" title="Smaller · whole picture" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 80px; top: 17520px; width: 390px">
+				<figcaption>Today · footer floats above Share (Style tab)</figcaption>
+				<iframe src="boards/FooterPhoneToday.dc.html" width="390" height="844" loading="lazy" title="Today · footer floats above Share (Style tab)" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 550px; top: 17520px; width: 390px">
+				<figcaption>A · Footer always under the bar (Style)</figcaption>
+				<iframe src="boards/FooterPhoneAStyle.dc.html" width="390" height="844" loading="lazy" title="A · Footer always under the bar (Style)" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1020px; top: 17520px; width: 390px">
+				<figcaption>A · Footer always under the bar (Card)</figcaption>
+				<iframe src="boards/FooterPhoneACard.dc.html" width="390" height="844" loading="lazy" title="A · Footer always under the bar (Card)" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1490px; top: 17520px; width: 390px">
+				<figcaption>B · No footer: About in the logo bar</figcaption>
+				<iframe src="boards/FooterPhoneBStyle.dc.html" width="390" height="844" loading="lazy" title="B · No footer: About in the logo bar" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 1960px; top: 17520px; width: 390px">
+				<figcaption>B · About opened</figcaption>
+				<iframe src="boards/FooterPhoneBAbout.dc.html" width="390" height="844" loading="lazy" title="B · About opened" style="border-radius: 12px"></iframe>
+			</figure>
+			<figure class="board" style="left: 2430px; top: 17520px; width: 390px">
+				<figcaption>C · Quiet footer at the end of each tab</figcaption>
+				<iframe src="boards/FooterPhoneCStyle.dc.html" width="390" height="844" loading="lazy" title="C · Quiet footer at the end of each tab" style="border-radius: 12px"></iframe>
+			</figure>
+		</main>
+		<script>
+			const canvas = document.querySelector('.canvas');
+			const zoomLevel = document.querySelector('.zoom-level');
+			let zoom = 0.5;
+
+			function setZoom(value) {
+				zoom = Math.min(1.5, Math.max(0.2, Math.round(value * 10) / 10));
+				canvas.style.zoom = zoom;
+				zoomLevel.textContent = `${Math.round(zoom * 100)}%`;
+			}
+
+			for (const button of document.querySelectorAll('[data-zoom-step]')) {
+				button.addEventListener('click', () => setZoom(zoom + Number(button.dataset.zoomStep)));
+			}
+			document.querySelector('[data-zoom-reset]').addEventListener('click', () => setZoom(1));
+		</script>
+	</body>
+</html>
