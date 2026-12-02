@@ -2,13 +2,21 @@
 
 > Turn anything into a mission.
 
+**Try it:** https://mission-creep.tiberius-gherac.workers.dev
+
 Mission Creep is a small web app that turns everyday plans, chores, gift hints and inside jokes into a shareable "mission" image, in the style of an open-world game map: a pin on a stylised map and a mission info box with a portrait, a title, a tag line and a short briefing.
 
 People already edit game screenshots by hand to make joke missions ("BUY AN ESP32 BOARD — ♥ Lucia will appreciate this"). Mission Creep makes one in ten seconds and lets you share it straight to Instagram, TikTok, Snapchat or Discord.
 
+![The editor on a big screen: the form on the left, the live preview of a Story image on the right](docs/screenshots/editor.png)
+
+| The editor on a phone | The invite page a friend opens |
+|---|---|
+| <img src="docs/screenshots/editor-phone.png" alt="The editor on a phone: the picture on top, the Card, Map and Style tabs below" width="300"> | <img src="docs/screenshots/invite-phone.png" alt="The invite page on a phone: a night map of Miami Beach with the pin, the mission card and game-style prompts" width="300"> |
+
 - **Working name:** Mission Creep
 - **Domain:** not decided. `missioncreep.com` is taken by an unrelated artists' showcase site. Candidates: `missioncreep.lol`, `missioncreep.app`.
-- **Status:** in development. The scaffold and the Cloudflare deploy are done.
+- **Status:** live, with every phase 1 must-have built (see the [roadmap](#roadmap)).
 
 ---
 
@@ -40,26 +48,26 @@ Only phase 1 is being built now.
 
 ### Must have
 
-- [ ] **Form**, every text field with a character counter
+- [x] **Form**, every text field with a character counter
   - title (max 28 characters, rendered uppercase)
   - tag line (max 40, optional) with an icon: heart, info, cash, clock
   - briefing (max 160)
   - pin: initials (max 2) **or** an icon (the switch shows only the chosen one's field): question mark, bolt, heart, cart, wrench, coffee, star. Without a photo, the card's portrait square shows the same initials or icon
   - label under the pin (max 18, free text, e.g. `0.63 mi` or `Sat 19:00`)
   - portrait photo (optional, with a thumbnail and Remove; falls back to the initials or the icon on an accent square)
-- [ ] **Editor on phones** (and any window too narrow for the form and the picture side by side): the logo and the picture take the top half of the screen, the picture as a full-width strip cut so the pin and the card sit in its middle; pulling the handle down, or dragging down on the editing panel once it's at its top, makes the picture as tall as the screen allows, with the tabs still in view. The fields sit in three tabs, **Card** (title, tag line, briefing, photo), **Map** (place, pin, label under the pin) and **Style** (colour, day or night, format), opening on Card. Share, Save and Invite link stay at the bottom of the screen. There is no footer on phones: About sits in the logo bar and opens as a sheet. On big screens the form and the picture sit side by side and all three groups show in that order ([ADR 0012](docs/adr/0012-phone-editor-picture-strip-and-tabs.md)).
-- [ ] **Keyboard and game controller in the editor.** Tab reaches everything; on the Card · Map · Style tabs the arrow keys, Home and End switch tabs; Esc closes a panel or the big picture. With a controller, the D-pad or left stick moves between fields and buttons (up and down by row, left and right within a row), Cross/A presses, Circle/B goes back, L1/R1 switch tabs and Triangle/Y shows the big picture on phones. The editor shows no button symbols ([ADR 0013](docs/adr/0013-editor-keyboard-and-controller-navigation.md)).
-- [ ] **Live preview** that is pixel-identical to the export
-- [ ] **Formats:** Story 1080×1920, Post 1080×1080, Wide 1920×1080
-- [ ] **Map themes:** Day and Night (original illustrations)
-- [ ] **Real map:** a real place in our own GTA VI-like style, found by address with suggestions while typing (komoot's Photon: after 3 letters and a short pause, stale requests cancelled, results remembered) or picked with Random place; "© OpenStreetMap contributors" on every image that uses it
-- [ ] **Accent colour:** 3 presets, the game's mission colours
-- [ ] **Save the image** as a PNG (the download button beside Share, or "Save image" where the browser can't share files). File name is the title as a slug, e.g. `meet-tiberius.png`
-- [ ] **Share** via the Web Share API with the image file when `navigator.canShare({ files })` is true; otherwise download
-- [ ] **Invite link:** the Invite link button saves the mission, the place and the photo (if added, always included) and opens a panel with a short link, `/i/<code>`: Copy, Share link (where the browser can share) and Open the invite. Pressing it again after a change makes a new link; earlier links keep what they showed. Without a real place, the panel offers to pick one. The invite page is a full-screen real map under the logo bar, in the style of the Post image, on phones and big screens alike: the pin, the mission card beside it (it moves with the pin, and fades from dark by the pin to see-through on the right, like the image's card), and scattered map icons and squares (on land only, pinned to real spots). Under the logo bar there is no footer; game-style text prompts sit at the bottom right of the map: About ○, New mission △, How far is it? □ (worked out on the friend's device) and Set destination ✕ (Google Maps driving directions). The button symbols are PlayStation buttons from Kenney's Input Prompts (CC0), drawn as white circles with black symbols. With a game controller the face buttons do what the prompts say (Gamepad API), and the symbols switch to Xbox or Nintendo when such a controller is detected; PlayStation is the default. While About is open, the map and the prompts are locked; a click beside the panel, Esc or Circle/B closes it. An unknown or damaged link shows a friendly page.
-- [ ] **Watermark** in the bottom-right corner of every image: `made at <domain>` (one config constant)
-- [ ] **Footer:** a game-style status bar (the Mission Creep mark, About, "Crafted by Tiberius" linking to LinkedIn) with "Not affiliated with Rockstar Games or Take-Two Interactive." The invite page has no footer; its About (opened from the map prompts) holds the credits and the small print, including "Not affiliated with … Sony Interactive Entertainment" for the PlayStation symbols.
-- [ ] **Private by design.** No accounts. Photos stay on the device unless an invite link is created; then the mission, its place and a 160-px copy of the photo are stored on Cloudflare, readable by anyone with the link. Nothing about visitors is stored. To have an invite deleted, people email the owner (shown on the page). The address box sends the typed text to komoot's Photon search while typing (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this in the About panel, opened from the footer's status bar on big screens and from About in the logo bar on phones (which have no footer). It also credits OpenFreeMap, OpenMapTiles and OpenStreetMap. Every image with a real map, and the invite page's map, shows "© OpenStreetMap contributors" itself, because a shared image travels without the page.
+- [x] **Editor on phones** (and any window too narrow for the form and the picture side by side): the logo and the picture take the top half of the screen, the picture as a full-width strip cut so the pin and the card sit in its middle; pulling the handle down, or dragging down on the editing panel once it's at its top, makes the picture as tall as the screen allows, with the tabs still in view. The fields sit in three tabs, **Card** (title, tag line, briefing, photo), **Map** (place, pin, label under the pin) and **Style** (colour, day or night, format), opening on Card. Share, Save and Invite link stay at the bottom of the screen. There is no footer on phones: About sits in the logo bar and opens as a sheet. On big screens the form and the picture sit side by side and all three groups show in that order ([ADR 0012](docs/adr/0012-phone-editor-picture-strip-and-tabs.md)).
+- [x] **Keyboard and game controller in the editor.** Tab reaches everything; on the Card · Map · Style tabs the arrow keys, Home and End switch tabs; Esc closes a panel or the big picture. With a controller, the D-pad or left stick moves between fields and buttons (up and down by row, left and right within a row), Cross/A presses, Circle/B goes back, L1/R1 switch tabs and Triangle/Y shows the big picture on phones. The editor shows no button symbols ([ADR 0013](docs/adr/0013-editor-keyboard-and-controller-navigation.md)).
+- [x] **Live preview** that is pixel-identical to the export
+- [x] **Formats:** Story 1080×1920, Post 1080×1080, Wide 1920×1080
+- [x] **Map themes:** Day and Night (original illustrations)
+- [x] **Real map:** a real place in our own GTA VI-like style, found by address with suggestions while typing (komoot's Photon: after 3 letters and a short pause, stale requests cancelled, results remembered) or picked with Random place; "© OpenStreetMap contributors" on every image that uses it
+- [x] **Accent colour:** 3 presets, the game's mission colours
+- [x] **Save the image** as a PNG (the download button beside Share, or "Save image" where the browser can't share files). File name is the title as a slug, e.g. `meet-tiberius.png`
+- [x] **Share** via the Web Share API with the image file when `navigator.canShare({ files })` is true; otherwise download
+- [x] **Invite link:** the Invite link button saves the mission, the place and the photo (if added, always included) and opens a panel with a short link, `/i/<code>`: Copy, Share link (where the browser can share) and Open the invite. Pressing it again after a change makes a new link; earlier links keep what they showed. Without a real place, the panel offers to pick one. The invite page is a full-screen real map under the logo bar, in the style of the Post image, on phones and big screens alike: the pin, the mission card beside it (it moves with the pin, and fades from dark by the pin to see-through on the right, like the image's card), and scattered map icons and squares (on land only, pinned to real spots). Under the logo bar there is no footer; game-style text prompts sit at the bottom right of the map: About ○, New mission △, How far is it? □ (worked out on the friend's device) and Set destination ✕ (Google Maps driving directions). The button symbols are PlayStation buttons from Kenney's Input Prompts (CC0), drawn as white circles with black symbols. With a game controller the face buttons do what the prompts say (Gamepad API), and the symbols switch to Xbox or Nintendo when such a controller is detected; PlayStation is the default. While About is open, the map and the prompts are locked; a click beside the panel, Esc or Circle/B closes it. An unknown or damaged link shows a friendly page.
+- [x] **Watermark** in the bottom-right corner of every image: `made with Mission Creep` (one config constant)
+- [x] **Footer:** a game-style status bar (the Mission Creep mark, About, "Crafted by Tiberius" linking to LinkedIn) with "Not affiliated with Rockstar Games or Take-Two Interactive." The invite page has no footer; its About (opened from the map prompts) holds the credits and the small print, including "Not affiliated with … Sony Interactive Entertainment" for the PlayStation symbols.
+- [x] **Private by design.** No accounts. Photos stay on the device unless an invite link is created; then the mission, its place and a 160-px copy of the photo are stored on Cloudflare, readable by anyone with the link. Nothing about visitors is stored. To have an invite deleted, people email the owner (shown on the page). The address box sends the typed text to komoot's Photon search while typing (so the page suggests a landmark rather than a home address), and a real map loads map pieces from OpenFreeMap. Say all of this in the About panel, opened from the footer's status bar on big screens and from About in the logo bar on phones (which have no footer). It also credits OpenFreeMap, OpenMapTiles and OpenStreetMap. Every image with a real map, and the invite page's map, shows "© OpenStreetMap contributors" itself, because a shared image travels without the page.
 
 ### Nice to have (only after the must-haves ship)
 
@@ -88,12 +96,14 @@ interface Mission {
   pinInitials: string; // max 2, kept while the icon is shown, so switching back keeps it
   pinIcon: PinIcon;
   pinLabel: string;    // max 18
-  portrait?: Blob;     // optional, in memory only
   format: 'story' | 'post' | 'wide';
   mapTheme: 'day' | 'night';
   accent: string;      // one of the presets
+  place: Place | null; // name, latitude and longitude; null means the drawn map
 }
 ```
+
+The portrait photo stays in memory, outside the model, and leaves the device only with an invite.
 
 ---
 
@@ -183,16 +193,7 @@ docs/adr/    decision records (see docs/adr/README.md)
 
 ## Roadmap
 
-A suggested order, not a contract. Work happens one GitHub issue at a time, written when the owner asks for it. The must-have checklist above says when phase 1 is done.
-
-1. Scaffold Vite + TypeScript, ESLint, Prettier, Vitest and CI. Self-host the fonts. Deploy to Cloudflare on every push. (Done.)
-2. Mission model and defaults, with tests.
-3. `layout.ts` and `wrapText.ts` for all three formats, with tests.
-4. Canvas renderer: day map → pin → info box → watermark. Preview scaled with CSS.
-5. Form wired to state, with a live preview.
-6. Export PNG and Web Share.
-7. Night theme, icon pins, tag-line icons, accent presets.
-8. An accessibility pass and the footer disclaimer.
+Every phase 1 must-have is built and live. What's next is in the open [issues](https://github.com/TiberiusGh/mission-creep/issues) under the Phase 1 MVP milestone. Work happens one issue at a time, written when the owner asks for it.
 
 ---
 
