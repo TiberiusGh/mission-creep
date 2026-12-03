@@ -145,7 +145,7 @@ const scatterSeeds: Record<MissionFormat, number> = { story: 11, post: 23, wide:
 const scatterMargin = 6;
 const occupiedPadding = 3;
 
-export interface MapIconSpot {
+interface MapIconSpot {
 	name: IconName;
 	x: number;
 	y: number;
@@ -262,52 +262,25 @@ export function layoutMission(
 	};
 }
 
-export interface MapSquareSpot {
-	x: number;
-	y: number;
-	color: string;
-}
-
-export interface ViewMarks {
-	icons: MapIconSpot[];
-	squares: MapSquareSpot[];
-}
-
 export function layoutView(
 	mission: Mission,
 	frame: DrawingFrame,
 	scale: number,
 	measure: MeasureText,
-	credit: string,
-	marks: ViewMarks
+	credit: string
 ): MissionLayout {
 	const map = { x: 0, y: 0, width: frame.width, height: frame.height };
-	const pin = pinLayout(mission, frame);
-	const infoBox = infoBoxLayout(mission, frame, measure);
-	const watermark = watermarkLayout(frame, measure, credit);
-	const occupied = [pinArea(pin), infoBox.box, watermark.box];
-	const isFree = (area: Rectangle) =>
-		isInsideFrame(area, frame) &&
-		!occupied.some((taken) => overlaps(area, padded(taken, occupiedPadding)));
 	return {
 		width: frame.width,
 		height: frame.height,
 		scale,
 		map,
 		mapLabels: mapLabels(map, [], ''),
-		mapDots: marks.squares.map(mapSquareAt).filter((dot) => isFree(dot.area)),
-		mapIcons: marks.icons.map(placedMapIcon).filter((icon) => isFree(icon.badge)),
-		pin,
-		infoBox,
-		watermark
-	};
-}
-
-function mapSquareAt(spot: MapSquareSpot): MapDot {
-	const half = mapDotSize / 2;
-	return {
-		area: { x: spot.x - half, y: spot.y - half, width: mapDotSize, height: mapDotSize },
-		color: spot.color
+		mapDots: [],
+		mapIcons: [],
+		pin: pinLayout(mission, frame),
+		infoBox: infoBoxLayout(mission, frame, measure),
+		watermark: watermarkLayout(frame, measure, credit)
 	};
 }
 

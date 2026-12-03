@@ -14,6 +14,13 @@ export interface InviteMapSquare {
 	color: string;
 }
 
+export interface WorldIcon {
+	latitude: number;
+	longitude: number;
+	name: IconName;
+	color: string;
+}
+
 export interface MarkArea {
 	width: number;
 	height: number;
@@ -41,6 +48,11 @@ const attemptsPerIcon = 25;
 const squareAttempts = 44;
 const pairedSquareChance = 0.3;
 const edgeMargin = 14;
+const worldwideIconCount = 240;
+const nearestKilometres = 0.5;
+const furthestKilometres = 12000;
+const earthRadiusKilometres = 6371;
+const furthestLatitude = 85;
 
 export function scatteredInviteMarks(area: MarkArea): {
 	icons: InviteMapIcon[];
@@ -50,6 +62,59 @@ export function scatteredInviteMarks(area: MarkArea): {
 	const icons = placedIcons(area, random);
 	const squares = placedSquares(area, icons, random);
 	return { icons, squares };
+}
+
+export function worldwideIcons(
+	centre: { latitude: number; longitude: number },
+	seed: number
+): WorldIcon[] {
+	const random = seededRandom(seed);
+	return Array.from({ length: worldwideIconCount }, () => {
+		const kind = iconKinds[Math.floor(random() * iconKinds.length)];
+		const kilometres = thinningOutDistance(random());
+		const bearing = random() * 2 * Math.PI;
+		return { ...pointAt(centre, kilometres, bearing), ...kind };
+	});
+}
+
+function thinningOutDistance(roll: number): number {
+	// Spread evenly on a log scale: as many icons between 1 and 10 km as between 100 and 1,000 km.
+	return nearestKilometres * (furthestKilometres / nearestKilometres) ** roll;
+}
+
+function pointAt(
+	from: { latitude: number; longitude: number },
+	kilometres: number,
+	bearing: number
+): { latitude: number; longitude: number } {
+	const angle = kilometres / earthRadiusKilometres;
+	const fromLatitude = radians(from.latitude);
+	const latitude = Math.asin(
+		Math.sin(fromLatitude) * Math.cos(angle) +
+			Math.cos(fromLatitude) * Math.sin(angle) * Math.cos(bearing)
+	);
+	const longitude =
+		radians(from.longitude) +
+		Math.atan2(
+			Math.sin(bearing) * Math.sin(angle) * Math.cos(fromLatitude),
+			Math.cos(angle) - Math.sin(fromLatitude) * Math.sin(latitude)
+		);
+	return {
+		latitude: Math.max(-furthestLatitude, Math.min(furthestLatitude, degrees(latitude))),
+		longitude: wrappedLongitude(degrees(longitude))
+	};
+}
+
+function wrappedLongitude(longitude: number): number {
+	return ((((longitude + 180) % 360) + 360) % 360) - 180;
+}
+
+function radians(degreesValue: number): number {
+	return (degreesValue * Math.PI) / 180;
+}
+
+function degrees(radiansValue: number): number {
+	return (radiansValue * 180) / Math.PI;
 }
 
 function placedIcons(area: MarkArea, random: () => number): InviteMapIcon[] {
