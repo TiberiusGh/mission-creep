@@ -3,6 +3,7 @@ import { textColorOnAccent } from '../lib/contrast';
 import { wrapText } from '../lib/wrapText';
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
 import { iconGridSize, markerBadgeBodyCentreY, type IconName } from './icons';
+import { iconsAroundThePin, seedFor, type PlacedIcon } from './mapMarks';
 
 export interface TextStyle {
 	font: string;
@@ -125,60 +126,7 @@ const watermarkClearance = watermarkMargin + watermarkHeight + 8;
 export const mapSourceSize = 800;
 
 const mapIconSize = 24;
-export const mapIconColors = {
-	yellow: '#F6D278',
-	teal: '#5CC8B8',
-	lavender: '#C6A2F0',
-	green: '#B8E0B8',
-	pink: '#F078A8'
-};
 const occupiedPadding = 3;
-
-interface MapIconSpot {
-	name: IconName;
-	x: number;
-	y: number;
-	color: string;
-}
-
-const mapIconSpots: Record<MissionFormat, MapIconSpot[]> = {
-	story: [
-		{ name: 'food', x: 46, y: 69, color: mapIconColors.yellow },
-		{ name: 'car', x: 173, y: 138, color: mapIconColors.lavender },
-		{ name: 'shop', x: 345, y: 81, color: mapIconColors.yellow },
-		{ name: 'gym', x: 46, y: 218, color: mapIconColors.teal },
-		{ name: 'gym', x: 265, y: 184, color: mapIconColors.green },
-		{ name: 'food', x: 368, y: 184, color: mapIconColors.pink },
-		{ name: 'cash', x: 69, y: 541, color: mapIconColors.green },
-		{ name: 'clothes', x: 173, y: 598, color: mapIconColors.teal },
-		{ name: 'coffee', x: 345, y: 575, color: mapIconColors.yellow },
-		{ name: 'wrench', x: 46, y: 690, color: mapIconColors.lavender }
-	],
-	post: [
-		{ name: 'food', x: 46, y: 46, color: mapIconColors.yellow },
-		{ name: 'car', x: 230, y: 69, color: mapIconColors.lavender },
-		{ name: 'shop', x: 460, y: 57, color: mapIconColors.yellow },
-		{ name: 'gym', x: 414, y: 161, color: mapIconColors.green },
-		{ name: 'gym', x: 57, y: 195, color: mapIconColors.teal },
-		{ name: 'food', x: 150, y: 230, color: mapIconColors.pink },
-		{ name: 'cash', x: 69, y: 460, color: mapIconColors.green },
-		{ name: 'clothes', x: 230, y: 541, color: mapIconColors.teal },
-		{ name: 'coffee', x: 379, y: 552, color: mapIconColors.yellow },
-		{ name: 'wrench', x: 46, y: 598, color: mapIconColors.lavender }
-	],
-	wide: [
-		{ name: 'food', x: 46, y: 46, color: mapIconColors.yellow },
-		{ name: 'car', x: 144, y: 67, color: mapIconColors.lavender },
-		{ name: 'gym', x: 334, y: 46, color: mapIconColors.green },
-		{ name: 'shop', x: 518, y: 46, color: mapIconColors.yellow },
-		{ name: 'gym', x: 69, y: 155, color: mapIconColors.teal },
-		{ name: 'food', x: 115, y: 109, color: mapIconColors.pink },
-		{ name: 'cash', x: 150, y: 288, color: mapIconColors.green },
-		{ name: 'clothes', x: 52, y: 362, color: mapIconColors.teal },
-		{ name: 'coffee', x: 288, y: 370, color: mapIconColors.yellow },
-		{ name: 'wrench', x: 494, y: 384, color: mapIconColors.lavender }
-	]
-};
 
 const infoBoxPadding = { top: 10, side: 12, bottom: 12 };
 const infoBoxRowGap = 7;
@@ -224,13 +172,11 @@ export function layoutMission(
 	mapFacts: MapFacts
 ): MissionLayout {
 	const frame = formatFrames[mission.format];
-	const onLand = landCheck(mapArea(frame), mapFacts.isLand);
 	const pin = pinLayout(mission, frame);
 	const infoBox = infoBoxLayout(mission, frame, measure);
 	const watermark = watermarkLayout(frame, measure, mapFacts.credit);
-	const mapIcons = mapIconsFor(mission.format, onLand).filter(
-		(icon) => !overlaps(icon.badge, padded(watermark.box, occupiedPadding))
-	);
+	const taken = [pinArea(pin), infoBox.box, watermark.box];
+	const mapIcons = mapIconsAroundThePin(mission, frame, taken, mapFacts.isLand);
 	return {
 		width: frame.width,
 		height: frame.height,
@@ -306,35 +252,9 @@ function mapLabels(map: Rectangle, placeNames: MapPlaceName[], color: string): T
 	return textBlock(style, 'left', lines, 'alphabetic');
 }
 
-function landCheck(map: Rectangle, isLand: IsLand): (area: Rectangle) => boolean {
+function pointOnLand(map: Rectangle, isLand: IsLand): (x: number, y: number) => boolean {
 	const toMapUnits = mapSourceSize / map.width;
-	const pointOnLand = (x: number, y: number) =>
-		isLand((x - map.x) * toMapUnits, (y - map.y) * toMapUnits);
-	return (area) =>
-		pointOnLand(area.x, area.y) &&
-		pointOnLand(area.x + area.width, area.y) &&
-		pointOnLand(area.x, area.y + area.height) &&
-		pointOnLand(area.x + area.width, area.y + area.height) &&
-		pointOnLand(area.x + area.width / 2, area.y + area.height / 2);
-}
-
-export function seededRandom(seed: number): () => number {
-	let state = seed;
-	return () => {
-		state = (state + 0x6d2b79f5) | 0;
-		let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-		mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
-		return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
-	};
-}
-
-function overlaps(first: Rectangle, second: Rectangle): boolean {
-	return (
-		first.x < second.x + second.width &&
-		second.x < first.x + first.width &&
-		first.y < second.y + second.height &&
-		second.y < first.y + first.height
-	);
+	return (x, y) => isLand((x - map.x) * toMapUnits, (y - map.y) * toMapUnits);
 }
 
 function padded(area: Rectangle, padding: number): Rectangle {
@@ -346,11 +266,27 @@ function padded(area: Rectangle, padding: number): Rectangle {
 	};
 }
 
-function mapIconsFor(format: MissionFormat, onLand: (area: Rectangle) => boolean): MapIcon[] {
-	return mapIconSpots[format].map(placedMapIcon).filter((icon) => onLand(icon.badge));
+function mapIconsAroundThePin(
+	mission: Mission,
+	frame: DrawingFrame,
+	taken: Rectangle[],
+	isLand: IsLand
+): MapIcon[] {
+	return iconsAroundThePin({
+		width: frame.width,
+		height: frame.height,
+		pin: { x: frame.pinX, y: frame.pinY },
+		keepOut: taken.map((area) => padded(area, occupiedPadding)),
+		isLand: pointOnLand(mapArea(frame), isLand),
+		seed: seedFor(mission.place)
+	}).map(placedMapIcon);
 }
 
-function placedMapIcon(spot: MapIconSpot): MapIcon {
+function pinArea(pin: PinLayout): Rectangle {
+	return { x: pin.x - 30, y: pin.y - pin.ringRadius, width: 60, height: pin.ringRadius + 45 };
+}
+
+function placedMapIcon(spot: PlacedIcon): MapIcon {
 	const badgeTop = spot.y - mapIconSize / 2;
 	const glyphCentreY = badgeTop + (mapIconSize * markerBadgeBodyCentreY) / iconGridSize;
 	const glyphSize = mapIconSize * 0.56;

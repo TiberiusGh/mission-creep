@@ -1,7 +1,8 @@
+import type { Place } from '../mission/places';
 import type { IconName } from './icons';
-import { mapIconColors, seededRandom, type Rectangle } from './layout';
+import type { Rectangle } from './layout';
 
-export interface InviteMapIcon {
+export interface PlacedIcon {
 	x: number;
 	y: number;
 	name: IconName;
@@ -26,6 +27,14 @@ export interface MarkArea {
 
 export const inviteMapIconSize = 26;
 
+export const mapIconColors = {
+	yellow: '#F6D278',
+	teal: '#5CC8B8',
+	lavender: '#C6A2F0',
+	green: '#B8E0B8',
+	pink: '#F078A8'
+};
+
 const iconKinds: { name: IconName; color: string }[] = [
 	{ name: 'food', color: mapIconColors.yellow },
 	{ name: 'car', color: mapIconColors.lavender },
@@ -45,13 +54,29 @@ const attemptsPerIcon = 25;
 const edgeMargin = 14;
 const worldwideIconCount = 240;
 const nearestKilometres = 4;
+const seedWithoutAPlace = 11;
 const furthestKilometres = 12000;
 const earthRadiusKilometres = 6371;
 const furthestLatitude = 85;
 
-export function iconsAroundThePin(area: MarkArea): InviteMapIcon[] {
+export function seededRandom(seed: number): () => number {
+	let state = seed;
+	return () => {
+		state = (state + 0x6d2b79f5) | 0;
+		let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+		mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+		return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+export function seedFor(place: Place | null): number {
+	if (place === null) return seedWithoutAPlace;
+	return Math.round(place.latitude * 10000) ^ Math.round(place.longitude * 10000);
+}
+
+export function iconsAroundThePin(area: MarkArea): PlacedIcon[] {
 	const random = seededRandom(area.seed);
-	const icons: InviteMapIcon[] = [];
+	const icons: PlacedIcon[] = [];
 	for (const kind of shuffled(iconKinds, random).slice(0, iconsAroundThePinCount)) {
 		for (let attempt = 0; attempt < attemptsPerIcon; attempt++) {
 			const spot = spotNearThePin(area, random);

@@ -138,6 +138,17 @@ describe('layoutMission', () => {
 		).toBeGreaterThan(0);
 	});
 
+	it.each(formats)('places a handful of %s map icons near the pin', (format) => {
+		const layout = layoutMission(missionIn(format), halfEmPerCharacter, everywhereLand);
+		expect(layout.mapIcons.length).toBeGreaterThanOrEqual(3);
+		expect(layout.mapIcons.length).toBeLessThanOrEqual(5);
+		for (const icon of layout.mapIcons) {
+			const centreX = icon.badge.x + icon.badge.width / 2;
+			const centreY = icon.badge.y + icon.badge.height / 2;
+			expect(Math.hypot(centreX - layout.pin.x, centreY - layout.pin.y)).toBeLessThanOrEqual(180);
+		}
+	});
+
 	it.each(formats)(
 		'keeps the %s map icons clear of the pin, the longest card and the watermark',
 		(format) => {

@@ -3,7 +3,7 @@ import { textColorOnAccent } from '../lib/contrast';
 import { prefersReducedMotion } from '../lib/motion';
 import type { Place } from '../mission/places';
 import { iconPaths, markerBadgePath, type IconName } from './icons';
-import { iconsAroundThePin, inviteMapIconSize, worldwideIcons } from './inviteMapMarks';
+import { iconsAroundThePin, inviteMapIconSize, seedFor, worldwideIcons } from './mapMarks';
 import type { Rectangle } from './layout';
 import type { MapLibreMap } from './mapLibre';
 import { waterLayerIds } from './mapStyle';
@@ -215,8 +215,4 @@ function drawingContext(side: number): CanvasRenderingContext2D {
 	if (context === null) throw new Error('This browser cannot draw on a canvas.');
 	context.scale(imagePixelRatio, imagePixelRatio);
 	return context;
-}
-
-function seedFor(place: Place): number {
-	return Math.round(place.latitude * 10000) ^ Math.round(place.longitude * 10000);
 }
