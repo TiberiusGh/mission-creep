@@ -1,16 +1,10 @@
 import type { IconName } from './icons';
-import { mapIconColors, seededRandom, squareColour, type Rectangle } from './layout';
+import { mapIconColors, seededRandom, type Rectangle } from './layout';
 
 export interface InviteMapIcon {
 	x: number;
 	y: number;
 	name: IconName;
-	color: string;
-}
-
-export interface InviteMapSquare {
-	x: number;
-	y: number;
 	color: string;
 }
 
@@ -24,13 +18,13 @@ export interface WorldIcon {
 export interface MarkArea {
 	width: number;
 	height: number;
+	pin: { x: number; y: number };
 	keepOut: Rectangle[];
 	isLand: (x: number, y: number) => boolean;
 	seed: number;
 }
 
 export const inviteMapIconSize = 26;
-const inviteMapSquareSize = 6;
 
 const iconKinds: { name: IconName; color: string }[] = [
 	{ name: 'food', color: mapIconColors.yellow },
@@ -43,25 +37,32 @@ const iconKinds: { name: IconName; color: string }[] = [
 	{ name: 'coffee', color: mapIconColors.yellow },
 	{ name: 'wrench', color: mapIconColors.lavender }
 ];
+const iconsAroundThePinCount = 5;
+const nearestToThePin = 60;
+const furthestFromThePin = 180;
 const iconSpacing = 64;
 const attemptsPerIcon = 25;
-const squareAttempts = 44;
-const pairedSquareChance = 0.3;
 const edgeMargin = 14;
 const worldwideIconCount = 240;
-const nearestKilometres = 0.5;
+const nearestKilometres = 4;
 const furthestKilometres = 12000;
 const earthRadiusKilometres = 6371;
 const furthestLatitude = 85;
 
-export function scatteredInviteMarks(area: MarkArea): {
-	icons: InviteMapIcon[];
-	squares: InviteMapSquare[];
-} {
+export function iconsAroundThePin(area: MarkArea): InviteMapIcon[] {
 	const random = seededRandom(area.seed);
-	const icons = placedIcons(area, random);
-	const squares = placedSquares(area, icons, random);
-	return { icons, squares };
+	const icons: InviteMapIcon[] = [];
+	for (const kind of shuffled(iconKinds, random).slice(0, iconsAroundThePinCount)) {
+		for (let attempt = 0; attempt < attemptsPerIcon; attempt++) {
+			const spot = spotNearThePin(area, random);
+			const farFromOthers = icons.every((icon) => distanceBetween(icon, spot) >= iconSpacing);
+			if (farFromOthers && isInside(spot, area) && isFreeLand(spot, inviteMapIconSize, area)) {
+				icons.push({ ...spot, ...kind });
+				break;
+			}
+		}
+	}
+	return icons;
 }
 
 export function worldwideIcons(
@@ -117,48 +118,19 @@ function degrees(radiansValue: number): number {
 	return (radiansValue * 180) / Math.PI;
 }
 
-function placedIcons(area: MarkArea, random: () => number): InviteMapIcon[] {
-	const icons: InviteMapIcon[] = [];
-	for (const kind of iconKinds) {
-		for (let attempt = 0; attempt < attemptsPerIcon; attempt++) {
-			const spot = randomSpot(area, random);
-			const farFromOthers = icons.every((icon) => distanceBetween(icon, spot) >= iconSpacing);
-			if (farFromOthers && isFreeLand(spot, inviteMapIconSize, area)) {
-				icons.push({ ...spot, ...kind });
-				break;
-			}
-		}
+function shuffled<Item>(items: Item[], random: () => number): Item[] {
+	const copy = [...items];
+	for (let index = copy.length - 1; index > 0; index--) {
+		const other = Math.floor(random() * (index + 1));
+		[copy[index], copy[other]] = [copy[other], copy[index]];
 	}
-	return icons;
+	return copy;
 }
 
-function placedSquares(
-	area: MarkArea,
-	icons: InviteMapIcon[],
-	random: () => number
-): InviteMapSquare[] {
-	const candidates: InviteMapSquare[] = [];
-	for (let attempt = 0; attempt < squareAttempts; attempt++) {
-		const spot = randomSpot(area, random);
-		candidates.push({ ...spot, color: squareColour(random()) });
-		if (random() < pairedSquareChance) {
-			const neighbour = { x: spot.x + 8, y: spot.y + (random() - 0.5) * 7 };
-			candidates.push({ ...neighbour, color: squareColour(random()) });
-		}
-	}
-	return candidates.filter(
-		(square) =>
-			isInside(square, area) &&
-			isFreeLand(square, inviteMapSquareSize, area) &&
-			icons.every((icon) => distanceBetween(icon, square) >= inviteMapIconSize)
-	);
-}
-
-function randomSpot(area: MarkArea, random: () => number): { x: number; y: number } {
-	return {
-		x: edgeMargin + random() * (area.width - 2 * edgeMargin),
-		y: edgeMargin + random() * (area.height - 2 * edgeMargin)
-	};
+function spotNearThePin(area: MarkArea, random: () => number): { x: number; y: number } {
+	const angle = random() * 2 * Math.PI;
+	const distance = nearestToThePin + random() * (furthestFromThePin - nearestToThePin);
+	return { x: area.pin.x + Math.cos(angle) * distance, y: area.pin.y + Math.sin(angle) * distance };
 }
 
 function isFreeLand(spot: { x: number; y: number }, size: number, area: MarkArea): boolean {
