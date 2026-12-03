@@ -641,6 +641,48 @@
 			"w": 881,
 			"h": 844,
 			"title": "C · B with no background, outlined like the pin label"
+		},
+		"SpawnIconCrosshair.dc.html": {
+			"x": 0,
+			"y": 31212,
+			"w": 374,
+			"h": 120,
+			"title": "Crosshair (today)"
+		},
+		"SpawnIconArrow.dc.html": {
+			"x": 454,
+			"y": 31212,
+			"w": 374,
+			"h": 120,
+			"title": "Location arrow"
+		},
+		"SpawnIconPlayer.dc.html": {
+			"x": 908,
+			"y": 31212,
+			"w": 374,
+			"h": 120,
+			"title": "Player marker"
+		},
+		"SpawnIconPin.dc.html": {
+			"x": 1362,
+			"y": 31212,
+			"w": 374,
+			"h": 120,
+			"title": "Map pin"
+		},
+		"SpawnIconRespawn.dc.html": {
+			"x": 1816,
+			"y": 31212,
+			"w": 374,
+			"h": 120,
+			"title": "Respawn"
+		},
+		"SpawnIconRadar.dc.html": {
+			"x": 2270,
+			"y": 31212,
+			"w": 374,
+			"h": 120,
+			"title": "Radar ping"
 		}
 	},
 	"order": [
@@ -726,7 +768,13 @@
 		"PreviewInvites.dc.html",
 		"CreditLineA.dc.html",
 		"CreditLineB.dc.html",
-		"CreditLineC.dc.html"
+		"CreditLineC.dc.html",
+		"SpawnIconCrosshair.dc.html",
+		"SpawnIconArrow.dc.html",
+		"SpawnIconPlayer.dc.html",
+		"SpawnIconPin.dc.html",
+		"SpawnIconRespawn.dc.html",
+		"SpawnIconRadar.dc.html"
 	],
 	"notes": {
 		"title": {
@@ -868,6 +916,13 @@
 			"text": "Credits, round 2: one line, lower and more see-through (#89)",
 			"kind": "title1",
 			"maxW": 3283
+		},
+		"spawnIconTitle": {
+			"x": 0,
+			"y": 30932,
+			"text": "Spawn point: which icon? (#134)",
+			"kind": "title1",
+			"maxW": 3124
 		}
 	},
 	"designSystems": []
