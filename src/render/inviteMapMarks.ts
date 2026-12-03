@@ -23,7 +23,7 @@ export interface MarkArea {
 }
 
 export const inviteMapIconSize = 26;
-export const inviteMapSquareSize = 6;
+const inviteMapSquareSize = 6;
 
 const iconKinds: { name: IconName; color: string }[] = [
 	{ name: 'food', color: mapIconColors.yellow },

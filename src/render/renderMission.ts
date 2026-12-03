@@ -23,12 +23,12 @@ const fontsUsed = [
 	'400 16px Inter'
 ];
 
-export interface LoadedMap {
+interface LoadedMap {
 	image: CanvasImageSource;
 	facts: MapFacts;
 }
 
-export interface MapAndFonts {
+interface MapAndFonts {
 	map: LoadedMap;
 	realMapFailed: boolean;
 }
