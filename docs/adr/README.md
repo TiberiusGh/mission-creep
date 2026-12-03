@@ -18,6 +18,7 @@ Each file here records one decision that shapes the project: what we chose, what
 | [0012](0012-phone-editor-picture-strip-and-tabs.md) | Phone editor: a picture strip, three tabs and a bottom bar | 2026-12-01 |
 | [0013](0013-editor-keyboard-and-controller-navigation.md) | Keyboard and controller navigation in the editor | 2026-12-01 |
 | [0014](0014-log-only-the-invite-workers-errors.md) | Log only the invite Worker's errors | 2026-12-03 |
+| [0015](0015-open-on-a-real-place-with-spawn-point.md) | Open on a real place, with Spawn point instead of the drawn map | 2026-12-03 |
 
 ## Adding a record
 

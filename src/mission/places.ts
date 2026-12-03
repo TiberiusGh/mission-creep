@@ -23,6 +23,12 @@ export const randomPlaces: Place[] = [
 	{ name: 'Gamla stan, Stockholm', latitude: 59.3251, longitude: 18.0711 }
 ];
 
+export const spawnPointName = 'your spawn point';
+
+export function spawnPointAt(coordinates: { latitude: number; longitude: number }): Place {
+	return { name: spawnPointName, latitude: coordinates.latitude, longitude: coordinates.longitude };
+}
+
 export function randomPlaceOtherThan(
 	current: Place | null,
 	random: () => number = Math.random

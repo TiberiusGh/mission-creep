@@ -31,9 +31,14 @@ export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3'
 				</a>{' '}
 				(OpenStreetMap data), so a nearby landmark or street works better than your home address.
 			</p>
+			<p>
+				The map comes from OpenFreeMap, which sees the area you look at. Spawn point asks for your
+				location only when you press it, and only to put the pin there. It leaves this device only
+				in an invite link you create.
+			</p>
 			<Heading className="about-heading">Credits</Heading>
 			<p>
-				The drawn map is an original illustration. Real maps:{' '}
+				Maps:{' '}
 				<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
 					OpenFreeMap
 				</a>{' '}
@@ -44,7 +49,7 @@ export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3'
 				<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
 					© OpenStreetMap contributors
 				</a>
-				.
+				. When they can't load, an original drawn map stands in.
 			</p>
 			<p className="about-small-print">
 				Not affiliated with Rockstar Games or Take-Two Interactive.
