@@ -17,7 +17,7 @@ import {
 	paddingThatPlacesPin,
 	storyMatchingView
 } from './invitePin';
-import { AttributionControl, MapLibreMap, Marker, NavigationControl } from './mapLibre';
+import { MapLibreMap, Marker, NavigationControl } from './mapLibre';
 import { mapStyleFor, waterLayerIds } from './mapStyle';
 import { copyOf, realMapZoom } from './realMap';
 import type { CapturedView } from './renderMission';
@@ -68,7 +68,6 @@ export function showInviteMap(
 	};
 	fitToSquare();
 	map.on('resize', fitToSquare);
-	map.addControl(new AttributionControl({ compact: false }), 'top-left');
 	map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
 	new Marker({ element: pin }).setLngLat(spot).addTo(map);
 	new Marker({ element: card, anchor: 'left', offset: [cardGapFromPin, 0] })
@@ -199,7 +198,7 @@ function keepOutZones(width: number, height: number): Rectangle[] {
 	const card = { x: pinX + 30, y: pinY - 100, width: width - pinX - 30, height: 200 };
 	const prompts = { x: width - 260, y: height - 230, width: 260, height: 230 };
 	const zoomButtons = { x: width - 50, y: 0, width: 50, height: 80 };
-	const credit = { x: 0, y: 0, width, height: 24 };
+	const credit = { x: 0, y: height - 24, width, height: 24 };
 	return [pin, card, prompts, zoomButtons, credit];
 }
 

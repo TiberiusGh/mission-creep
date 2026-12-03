@@ -22,7 +22,7 @@ interface Shadow {
 }
 
 const panelFade = { nearPin: 'rgba(26, 29, 38, 0.92)', farSide: 'rgba(26, 29, 38, 0.62)' };
-const watermarkColor = 'rgba(20, 23, 33, 0.3)';
+const watermarkColor = 'rgba(20, 23, 33, 0.2)';
 const tagIconColor = '#DCE0EA';
 const pinShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 6, offsetY: 2 };
 const pinOutline = { color: 'rgba(14, 16, 22, 0.55)', width: 1.2 };

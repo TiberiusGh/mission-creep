@@ -43,7 +43,7 @@ interface MapAndFonts {
 	realMapFailed: boolean;
 }
 
-const realMapCredit = '© OpenStreetMap contributors';
+const realMapCredit = 'OpenFreeMap © OpenMapTiles © OpenStreetMap contributors';
 const drawnMapPlaceNames: MapPlaceName[] = [
 	{ text: 'OLD TOWN', x: 230, y: 335 },
 	{ text: 'THE MARINA', x: 455, y: 560 }
