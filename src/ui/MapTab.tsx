@@ -51,7 +51,7 @@ export function MapTab({ mission, animateReveals, onChange }: MapTabProps) {
 						>
 							<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
 								<path
-									d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8"
+									d="M4 11.5 20 4l-7.5 16-2-6.5z"
 									fill="none"
 									stroke="currentColor"
 									strokeWidth="2.2"
