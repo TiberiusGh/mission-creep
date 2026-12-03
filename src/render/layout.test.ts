@@ -162,44 +162,13 @@ describe('layoutMission', () => {
 		}
 	);
 
-	it.each(formats)(
-		'keeps the %s map squares clear of the pin, the longest card, the watermark and the icons',
-		(format) => {
-			const layout = layoutMission(
-				missionIn(format, longestMission),
-				halfEmPerCharacter,
-				everywhereLand
-			);
-			const { pin } = layout;
-			const pinAndLabel = {
-				x: pin.x - 30,
-				y: pin.y - pin.ringRadius,
-				width: 60,
-				height: pin.ringRadius + 45
-			};
-			expect(layout.mapDots.length).toBeGreaterThan(10);
-			for (const dot of layout.mapDots) {
-				expect(isInside(dot.area, layout.width, layout.height)).toBe(true);
-				expect(overlaps(dot.area, pinAndLabel)).toBe(false);
-				expect(overlaps(dot.area, layout.infoBox.box)).toBe(false);
-				expect(overlaps(dot.area, layout.watermark.box)).toBe(false);
-				for (const icon of layout.mapIcons) {
-					expect(overlaps(dot.area, icon.badge)).toBe(false);
-				}
-			}
-		}
-	);
-
-	it.each(formats)('puts the %s map squares and icons only on land', (format) => {
+	it.each(formats)('puts the %s map icons only on land', (format) => {
 		const westHalfIsLand = (mapX: number) => mapX < 400;
 		const layout = layoutMission(missionIn(format), halfEmPerCharacter, {
 			...everywhereLand,
 			isLand: westHalfIsLand
 		});
 		const toMapX = (x: number) => ((x - layout.map.x) * 800) / layout.map.width;
-		for (const dot of layout.mapDots) {
-			expect(toMapX(dot.area.x + dot.area.width)).toBeLessThan(400);
-		}
 		for (const icon of layout.mapIcons) {
 			expect(toMapX(icon.badge.x + icon.badge.width)).toBeLessThan(400);
 		}

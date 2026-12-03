@@ -88,18 +88,12 @@ export interface MapIcon {
 	glyphColor: string;
 }
 
-export interface MapDot {
-	area: Rectangle;
-	color: string;
-}
-
 export interface MissionLayout {
 	width: number;
 	height: number;
 	scale: number;
 	map: Rectangle;
 	mapLabels: TextBlock;
-	mapDots: MapDot[];
 	mapIcons: MapIcon[];
 	pin: PinLayout;
 	infoBox: InfoBoxLayout;
@@ -138,11 +132,6 @@ export const mapIconColors = {
 	green: '#B8E0B8',
 	pink: '#F078A8'
 };
-const mapDotSize = 5;
-const mapDotColors = { peach: '#F7D3C8', green: '#5CC46C', blue: '#94ABE6' };
-const scatteredSquareCount = 34;
-const scatterSeeds: Record<MissionFormat, number> = { story: 11, post: 23, wide: 37 };
-const scatterMargin = 6;
 const occupiedPadding = 3;
 
 interface MapIconSpot {
@@ -242,19 +231,12 @@ export function layoutMission(
 	const mapIcons = mapIconsFor(mission.format, onLand).filter(
 		(icon) => !overlaps(icon.badge, padded(watermark.box, occupiedPadding))
 	);
-	const occupied = [
-		pinArea(pin),
-		infoBox.box,
-		watermark.box,
-		...mapIcons.map((icon) => icon.badge)
-	];
 	return {
 		width: frame.width,
 		height: frame.height,
 		scale: formatSizes[mission.format].width / frame.width,
 		map: mapArea(frame),
 		mapLabels: mapLabels(mapArea(frame), mapFacts.placeNames, mapFacts.placeNameColor),
-		mapDots: scatteredMapDots(mission.format, frame, occupied, onLand),
 		mapIcons,
 		pin,
 		infoBox,
@@ -276,7 +258,6 @@ export function layoutView(
 		scale,
 		map,
 		mapLabels: mapLabels(map, [], ''),
-		mapDots: [],
 		mapIcons: [],
 		pin: pinLayout(mission, frame),
 		infoBox: infoBoxLayout(mission, frame, measure),
@@ -337,41 +318,6 @@ function landCheck(map: Rectangle, isLand: IsLand): (area: Rectangle) => boolean
 		pointOnLand(area.x + area.width / 2, area.y + area.height / 2);
 }
 
-function scatteredMapDots(
-	format: MissionFormat,
-	frame: DrawingFrame,
-	occupied: Rectangle[],
-	onLand: (area: Rectangle) => boolean
-): MapDot[] {
-	const random = seededRandom(scatterSeeds[format]);
-	const dots: MapDot[] = [];
-	for (let count = 0; count < scatteredSquareCount; count++) {
-		const x = scatterMargin + random() * (frame.width - 2 * scatterMargin - mapDotSize);
-		const y = scatterMargin + random() * (frame.height - 2 * scatterMargin - mapDotSize);
-		dots.push(mapDot(x, y, random()));
-		if (random() < 0.3) dots.push(mapDot(x + 7, y + (random() - 0.5) * 6, random()));
-	}
-	return dots.filter(
-		(dot) =>
-			isInsideFrame(dot.area, frame) &&
-			onLand(dot.area) &&
-			!occupied.some((area) => overlaps(dot.area, padded(area, occupiedPadding)))
-	);
-}
-
-function mapDot(x: number, y: number, colourRoll: number): MapDot {
-	return {
-		area: { x, y, width: mapDotSize, height: mapDotSize },
-		color: squareColour(colourRoll)
-	};
-}
-
-function squareColour(roll: number): string {
-	if (roll < 0.7) return mapDotColors.peach;
-	if (roll < 0.9) return mapDotColors.green;
-	return mapDotColors.blue;
-}
-
 export function seededRandom(seed: number): () => number {
 	let state = seed;
 	return () => {
@@ -380,15 +326,6 @@ export function seededRandom(seed: number): () => number {
 		mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
 		return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
 	};
-}
-
-function isInsideFrame(area: Rectangle, frame: DrawingFrame): boolean {
-	return (
-		area.x >= 0 &&
-		area.y >= 0 &&
-		area.x + area.width <= frame.width &&
-		area.y + area.height <= frame.height
-	);
 }
 
 function overlaps(first: Rectangle, second: Rectangle): boolean {
@@ -407,10 +344,6 @@ function padded(area: Rectangle, padding: number): Rectangle {
 		width: area.width + padding * 2,
 		height: area.height + padding * 2
 	};
-}
-
-function pinArea(pin: PinLayout): Rectangle {
-	return { x: pin.x - 30, y: pin.y - pin.ringRadius, width: 60, height: pin.ringRadius + 45 };
 }
 
 function mapIconsFor(format: MissionFormat, onLand: (area: Rectangle) => boolean): MapIcon[] {
