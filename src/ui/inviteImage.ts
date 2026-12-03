@@ -1,21 +1,18 @@
 import { slug } from '../lib/slug';
 import type { Invite } from '../mission/invite';
 import type { Mission } from '../mission/mission';
-import { loadMapAndFonts, paintMission } from '../render/renderMission';
+import { paintCapturedView, type CapturedView } from '../render/renderMission';
 import { pngFile } from './imageFile';
 
-export async function storyImageOf(invite: Invite): Promise<File> {
-	const mission = storyMissionOf(invite);
-	const [{ map }, portrait] = await Promise.all([
-		loadMapAndFonts(mission),
-		portraitOf(invite.photoUrl)
-	]);
+export async function imageOfView(invite: Invite, view: CapturedView): Promise<File> {
+	const mission = missionOf(invite);
+	const portrait = await portraitOf(invite.photoUrl);
 	const canvas = document.createElement('canvas');
-	paintMission(canvas, mission, map, portrait);
+	await paintCapturedView(canvas, mission, view, portrait);
 	return pngFile(canvas, `${slug(mission.title)}.png`);
 }
 
-function storyMissionOf(invite: Invite): Mission {
+function missionOf(invite: Invite): Mission {
 	return { ...invite, format: 'story' };
 }
 

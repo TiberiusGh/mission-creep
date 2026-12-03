@@ -1,9 +1,11 @@
 import {
 	useEffect,
+	useImperativeHandle,
 	useRef,
 	useState,
 	type Dispatch,
 	type ReactNode,
+	type Ref,
 	type SetStateAction
 } from 'react';
 import { createPortal } from 'react-dom';
@@ -11,6 +13,7 @@ import { textColorOnAccent } from '../lib/contrast';
 import type { Invite } from '../mission/invite';
 import { iconPaths } from '../render/icons';
 import type { InviteMapHandle } from '../render/inviteMap';
+import type { CapturedView } from '../render/renderMission';
 
 const pinRadius = 18;
 const pinTipY = 24;
@@ -19,7 +22,12 @@ const ringRadius = 24.4;
 const ringGapAngle = 0.45;
 const ringSegmentAngle = Math.PI / 2 - ringGapAngle;
 
+export interface InviteMapControls {
+	captureView: () => Promise<CapturedView>;
+}
+
 interface InviteMapProps {
+	ref: Ref<InviteMapControls>;
 	invite: Invite;
 	locked: boolean;
 	card: ReactNode;
@@ -27,13 +35,20 @@ interface InviteMapProps {
 	setCardShown: Dispatch<SetStateAction<boolean>>;
 }
 
-export function InviteMap({ invite, locked, card, cardShown, setCardShown }: InviteMapProps) {
+export function InviteMap({ ref, invite, locked, card, cardShown, setCardShown }: InviteMapProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [pinElement] = useState(pinHolder);
 	const [cardElement] = useState(cardHolder);
 	const [failed, setFailed] = useState(false);
 	const mapHandle = useRef<InviteMapHandle | null>(null);
 	const { place, mapTheme } = invite;
+
+	useImperativeHandle(ref, () => ({
+		captureView: () => {
+			if (mapHandle.current === null) return Promise.reject(new Error('The map is not ready.'));
+			return mapHandle.current.captureView();
+		}
+	}));
 
 	useEffect(() => {
 		const container = containerRef.current;

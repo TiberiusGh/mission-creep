@@ -1,4 +1,4 @@
-import { Suspense, use, useEffect, useState } from 'react';
+import { Suspense, use, useEffect, useRef, useState } from 'react';
 import { authorProfileUrl, contactEmail } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
@@ -11,7 +11,7 @@ import { isFaceButton, type ControllerLayout, type FaceButton } from '../lib/gam
 import { ButtonGlyph } from './ButtonGlyph';
 import { IconGlyph } from './IconGlyph';
 import './InvitePage.css';
-import { InviteMap } from './InviteMap';
+import { InviteMap, type InviteMapControls } from './InviteMap';
 import { useGamepad } from './useGamepad';
 
 type ImageSaving = 'idle' | 'saving' | 'failed';
@@ -78,6 +78,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	const [aboutOpen, setAboutOpen] = useState(false);
 	const [cardShown, setCardShown] = useState(true);
 	const [imageSaving, setImageSaving] = useState<ImageSaving>('idle');
+	const mapControls = useRef<InviteMapControls>(null);
 
 	function locate() {
 		setDistance({ state: 'locating' });
@@ -113,14 +114,16 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	}
 
 	async function saveImage() {
-		if (imageSaving === 'saving') return;
+		if (imageSaving === 'saving' || mapControls.current === null) return;
 		setImageSaving('saving');
+		setCardShown(true);
 		try {
-			const [{ storyImageOf }, { downloadFile }] = await Promise.all([
+			const [view, { imageOfView }, { downloadFile }] = await Promise.all([
+				mapControls.current.captureView(),
 				import('./inviteImage'),
 				import('./imageFile')
 			]);
-			downloadFile(await storyImageOf(invite));
+			downloadFile(await imageOfView(invite, view));
 			setImageSaving('idle');
 		} catch {
 			setImageSaving('failed');
@@ -144,6 +147,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 		<main className="invite">
 			<div className="invite-map-screen">
 				<InviteMap
+					ref={mapControls}
 					invite={invite}
 					locked={aboutOpen}
 					card={<MissionCard invite={invite} shown={cardShown} />}

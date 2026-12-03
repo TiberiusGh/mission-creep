@@ -58,7 +58,7 @@ function offscreenContainer(side: number): HTMLDivElement {
 	return container;
 }
 
-function copyOf(canvas: HTMLCanvasElement): HTMLCanvasElement {
+export function copyOf(canvas: HTMLCanvasElement): HTMLCanvasElement {
 	const copy = document.createElement('canvas');
 	copy.width = canvas.width;
 	copy.height = canvas.height;
