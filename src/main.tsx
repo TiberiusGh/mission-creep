@@ -1,5 +1,6 @@
 import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { logMessageForEmployers } from './employerMessage';
 import './fonts.css';
 import { inviteCodeFromPath, isInvitePath } from './mission/inviteCode';
 import { loadInvite, type LoadedInvite } from './mission/inviteRequests';
@@ -12,6 +13,7 @@ const root = createRoot(rootElement);
 const path = window.location.pathname;
 if (isInvitePath(path)) showInvitePage(inviteCodeFromPath(path));
 else showEditor();
+logMessageForEmployers();
 
 async function showEditor() {
 	const { App } = await import('./ui/App.tsx');
