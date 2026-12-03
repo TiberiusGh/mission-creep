@@ -132,11 +132,12 @@
 
 .invite-card-holder {
 	z-index: 2;
-	max-width: 300px;
+	max-width: calc(300px * var(--card-scale, 1));
 	pointer-events: none;
 }
 
 .invite-card {
+	zoom: var(--card-scale, 1);
 	transition:
 		opacity 0.18s ease,
 		transform 0.18s ease,
@@ -372,7 +373,7 @@
 
 @media (min-width: 700px) {
 	.invite-card-holder {
-		max-width: 340px;
+		max-width: calc(340px * var(--card-scale, 1));
 	}
 
 	.invite-portrait {

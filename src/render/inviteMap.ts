@@ -8,17 +8,23 @@ import {
 	type InviteMapIcon,
 	type InviteMapSquare
 } from './inviteMapMarks';
-import type { Rectangle } from './layout';
-import { boxAround, fitsInside, invitePinPosition, paddingThatPlacesPin } from './invitePin';
+import { drawingFrameWidth, type Rectangle } from './layout';
+import {
+	boxAround,
+	fitsInside,
+	invitePinPosition,
+	paddingThatPlacesPin,
+	storyMatchingView
+} from './invitePin';
 import { AttributionControl, MapLibreMap, Marker, NavigationControl } from './mapLibre';
 import { mapStyleFor, waterLayerIds } from './mapStyle';
+import { realMapZoom } from './realMap';
 
-const inviteZoom = 15;
 const furthestZoomOut = 3;
 const cardGapFromPin = 34;
 const cardEdgeMargin = 8;
 const glideDuration = 450;
-const marksHiddenBelowZoom = 14;
+const zoomOutThatHidesMarks = 1;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
 
@@ -37,11 +43,12 @@ export function showInviteMap(
 	onMapTap: () => void
 ): InviteMapHandle {
 	const spot: [number, number] = [place.longitude, place.latitude];
+	const startZoom = viewLikeTheStory(container).zoom;
 	const map = new MapLibreMap({
 		container,
 		style: mapStyleFor(theme),
 		center: spot,
-		zoom: inviteZoom,
+		zoom: startZoom,
 		minZoom: furthestZoomOut,
 		cooperativeGestures: true,
 		attributionControl: false
@@ -49,6 +56,7 @@ export function showInviteMap(
 	const fitToSquare = () => {
 		map.setPadding(paddingThatPlacesPin(container.clientWidth, container.clientHeight));
 		card.style.width = `${roomRightOfPin(container.clientWidth)}px`;
+		card.style.setProperty('--card-scale', String(viewLikeTheStory(container).cardScale));
 	};
 	fitToSquare();
 	map.on('resize', fitToSquare);
@@ -63,7 +71,7 @@ export function showInviteMap(
 	});
 	map.once('idle', () => addScatteredMarks(map, place));
 	map.on('zoom', () => {
-		container.classList.toggle('invite-map-far', map.getZoom() < marksHiddenBelowZoom);
+		container.classList.toggle('invite-map-far', map.getZoom() < startZoom - zoomOutThatHidesMarks);
 	});
 	return {
 		bringCardIntoView: () => {
@@ -74,6 +82,10 @@ export function showInviteMap(
 		whenDrawn: (callback) => map.once('idle', callback),
 		remove: () => map.remove()
 	};
+}
+
+function viewLikeTheStory(container: HTMLElement) {
+	return storyMatchingView(container.clientWidth, drawingFrameWidth('story'), realMapZoom);
 }
 
 function prefersReducedMotion(): boolean {

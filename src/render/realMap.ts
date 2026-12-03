@@ -4,7 +4,7 @@ import type { MapPlacement } from './layout';
 import { MapLibreMap } from './mapLibre';
 import { mapStyleFor } from './mapStyle';
 
-const realMapZoom = 14.2;
+export const realMapZoom = 14.2;
 const loadingTimeout = 20000;
 
 export async function renderRealMap(

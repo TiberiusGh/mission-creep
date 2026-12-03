@@ -1,5 +1,19 @@
 export const invitePinPosition = { x: 0.27, y: 0.44 };
 
+interface StoryMatchingView {
+	zoom: number;
+	cardScale: number;
+}
+
+export function storyMatchingView(
+	screenWidth: number,
+	storyWidth: number,
+	storyZoom: number
+): StoryMatchingView {
+	const cardScale = Math.min(1, screenWidth / storyWidth);
+	return { zoom: storyZoom + Math.log2(cardScale), cardScale };
+}
+
 interface MapPadding {
 	top: number;
 	right: number;

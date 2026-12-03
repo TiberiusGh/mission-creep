@@ -114,7 +114,7 @@ interface FormatFrame {
 }
 
 const formatFrames: Record<MissionFormat, FormatFrame> = {
-	story: { width: 414, height: 736, pinX: 51, pinY: 345 },
+	story: { width: 459, height: 816, pinX: 57, pinY: 383 },
 	post: { width: 644, height: 644, pinX: 173, pinY: 311 },
 	wide: { width: 736, height: 414, pinX: 230, pinY: 195 }
 };
@@ -211,6 +211,10 @@ export function previewWidth(format: MissionFormat): number {
 export function pinHeightFraction(format: MissionFormat): number {
 	const frame = formatFrames[format];
 	return frame.pinY / frame.height;
+}
+
+export function drawingFrameWidth(format: MissionFormat): number {
+	return formatFrames[format].width;
 }
 
 export function mapPlacement(format: MissionFormat): MapPlacement {
