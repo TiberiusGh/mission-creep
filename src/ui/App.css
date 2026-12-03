@@ -705,6 +705,9 @@ button:focus-visible,
 	:root {
 		--top-bar-height: 64px;
 		--strip-height: max(200px, calc(50svh - var(--top-bar-height)));
+		--expanded-picture-height: calc(
+			100svh - var(--top-bar-height) - 160px - env(safe-area-inset-bottom)
+		);
 		scroll-padding-top: calc(var(--strip-height) + 96px);
 		scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
 	}
@@ -830,9 +833,14 @@ button:focus-visible,
 		position: static;
 	}
 
+	.is-picture-expanded .preview-pane {
+		min-height: var(--expanded-picture-height);
+		justify-content: center;
+	}
+
 	.is-picture-expanded .preview-frame {
 		height: auto;
-		max-height: calc(100svh - var(--top-bar-height) - 160px - env(safe-area-inset-bottom));
+		max-height: var(--expanded-picture-height);
 	}
 
 	.is-picture-expanded .mission-form {
