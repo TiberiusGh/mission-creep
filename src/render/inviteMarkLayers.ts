@@ -1,5 +1,6 @@
 import type { ExpressionSpecification } from 'maplibre-gl';
 import { textColorOnAccent } from '../lib/contrast';
+import { prefersReducedMotion } from '../lib/motion';
 import type { Place } from '../mission/places';
 import { iconPaths, markerBadgePath, type IconName } from './icons';
 import { inviteMapIconSize, scatteredInviteMarks, worldwideIcons } from './inviteMapMarks';
@@ -14,14 +15,19 @@ const imagePixelRatio = 2;
 const badgePadding = 2;
 const squareSize = 8;
 const dotRadius = 3.5;
-const hiddenOnWater: ExpressionSpecification = [
-	'case',
-	['boolean', ['feature-state', 'onWater'], false],
-	0,
-	1
-];
+const fadeDuration = 250;
+const shownOnceOnLand: ExpressionSpecification = ['number', ['feature-state', 'shown'], 0];
 
 type MarkLook = { kind: 'icon'; name: IconName; color: string } | { kind: 'square'; color: string };
+
+interface Fade {
+	id: number;
+	show: boolean;
+}
+
+export interface MarkLayers {
+	whenRevealed: () => Promise<void>;
+}
 
 interface Mark {
 	id: number;
@@ -30,7 +36,7 @@ interface Mark {
 	look: MarkLook;
 }
 
-export function addMarkLayers(map: MapLibreMap, place: Place, keepOut: Rectangle[]) {
+export function addMarkLayers(map: MapLibreMap, place: Place, keepOut: Rectangle[]): MarkLayers {
 	const marks = numbered([
 		...marksAroundThePin(map, place, keepOut),
 		...marksAcrossTheWorld(place)
@@ -48,8 +54,8 @@ export function addMarkLayers(map: MapLibreMap, place: Place, keepOut: Rectangle
 			'circle-color': ['get', 'color'],
 			'circle-stroke-color': 'rgba(14, 16, 22, 0.6)',
 			'circle-stroke-width': 1,
-			'circle-opacity': hiddenOnWater,
-			'circle-stroke-opacity': hiddenOnWater
+			'circle-opacity': shownOnceOnLand,
+			'circle-stroke-opacity': shownOnceOnLand
 		}
 	});
 	for (const kind of ['square', 'icon'] as const) {
@@ -64,13 +70,19 @@ export function addMarkLayers(map: MapLibreMap, place: Place, keepOut: Rectangle
 				'icon-allow-overlap': true,
 				'icon-ignore-placement': true
 			},
-			paint: { 'icon-opacity': hiddenOnWater }
+			paint: { 'icon-opacity': shownOnceOnLand }
 		});
 	}
+	const shownOnLand = new Map<number, boolean>();
 	const checkedAtZoom = new Map<number, number>();
-	const hideMarksOnWater = () => hideOnWater(map, marks, checkedAtZoom);
-	hideMarksOnWater();
-	map.on('idle', hideMarksOnWater);
+	let fading = Promise.resolve();
+	const revealMarksOnLand = () => {
+		const fades = landChecks(map, marks, checkedAtZoom, shownOnLand);
+		if (fades.length > 0) fading = faded(map, fades);
+	};
+	revealMarksOnLand();
+	map.on('idle', revealMarksOnLand);
+	return { whenRevealed: () => fading };
 }
 
 function marksAroundThePin(
@@ -128,19 +140,51 @@ function featureCollectionOf(marks: Mark[]) {
 	};
 }
 
-function hideOnWater(map: MapLibreMap, marks: Mark[], checkedAtZoom: Map<number, number>) {
+function landChecks(
+	map: MapLibreMap,
+	marks: Mark[],
+	checkedAtZoom: Map<number, number>,
+	shownOnLand: Map<number, boolean>
+): Fade[] {
 	const zoom = map.getZoom();
 	const { clientWidth: width, clientHeight: height } = map.getContainer();
+	const fades: Fade[] = [];
 	for (const mark of marks) {
 		const lastCheck = checkedAtZoom.get(mark.id);
 		if (lastCheck !== undefined && zoom < lastCheck + recheckAfterZoomingIn) continue;
 		const point = map.project([mark.longitude, mark.latitude]);
 		if (point.x < 0 || point.y < 0 || point.x > width || point.y > height) continue;
-		const onWater =
-			map.queryRenderedFeatures([point.x, point.y], { layers: waterLayerIds }).length > 0;
-		map.setFeatureState({ source: sourceId, id: mark.id }, { onWater });
+		const onLand =
+			map.queryRenderedFeatures([point.x, point.y], { layers: waterLayerIds }).length === 0;
 		checkedAtZoom.set(mark.id, zoom);
+		if ((shownOnLand.get(mark.id) ?? false) === onLand) continue;
+		shownOnLand.set(mark.id, onLand);
+		fades.push({ id: mark.id, show: onLand });
 	}
+	return fades;
+}
+
+function faded(map: MapLibreMap, fades: Fade[]): Promise<void> {
+	const showAt = (progress: number) => {
+		for (const fade of fades) {
+			const shown = fade.show ? progress : 1 - progress;
+			map.setFeatureState({ source: sourceId, id: fade.id }, { shown });
+		}
+	};
+	if (prefersReducedMotion()) {
+		showAt(1);
+		return Promise.resolve();
+	}
+	return new Promise((resolve) => {
+		const start = performance.now();
+		const step = (now: number) => {
+			const progress = Math.min(1, (now - start) / fadeDuration);
+			showAt(progress);
+			if (progress < 1) requestAnimationFrame(step);
+			else resolve();
+		};
+		requestAnimationFrame(step);
+	});
 }
 
 function addImagesFor(map: MapLibreMap, marks: Mark[]) {

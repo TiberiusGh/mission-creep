@@ -1,6 +1,7 @@
+import { prefersReducedMotion } from '../lib/motion';
 import type { MapTheme } from '../mission/mission';
 import type { Place } from '../mission/places';
-import { addMarkLayers } from './inviteMarkLayers';
+import { addMarkLayers, type MarkLayers } from './inviteMarkLayers';
 import { drawingFrameWidth, type Rectangle } from './layout';
 import {
 	boxAround,
@@ -60,9 +61,14 @@ export function showInviteMap(
 	map.on('click', (event) => {
 		if (!isOnMarker(event.originalEvent.target)) onMapTap();
 	});
-	map.once('idle', () =>
-		addMarkLayers(map, place, keepOutZones(container.clientWidth, container.clientHeight))
-	);
+	let markLayers: MarkLayers | null = null;
+	map.once('idle', () => {
+		markLayers = addMarkLayers(
+			map,
+			place,
+			keepOutZones(container.clientWidth, container.clientHeight)
+		);
+	});
 
 	function bringCardIntoView() {
 		const content = boxAround(pin.getBoundingClientRect(), card.getBoundingClientRect());
@@ -73,6 +79,7 @@ export function showInviteMap(
 	async function captureView(): Promise<CapturedView> {
 		bringCardIntoView();
 		await settled(map);
+		await markLayers?.whenRevealed();
 		const { cardScale } = viewLikeTheStory(container);
 		const pinSpot = map.project(spot);
 		const frame = {
@@ -109,10 +116,6 @@ function drawnCopy(map: MapLibreMap): Promise<HTMLCanvasElement> {
 		map.once('render', () => resolve(copyOf(map.getCanvas())));
 		map.triggerRepaint();
 	});
-}
-
-function prefersReducedMotion(): boolean {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function isOnMarker(target: EventTarget | null): boolean {
