@@ -844,13 +844,18 @@ button:focus-visible,
 	}
 
 	.modal-sheet {
-		width: 100%;
+		width: calc(100% - 16px);
 		max-width: none;
 		max-height: 85dvh;
-		margin: auto 0 0;
+		margin: auto 8px 0;
 		border: 0;
 		border-radius: 16px 16px 0 0;
+		scrollbar-gutter: stable;
 		animation: slide-up 220ms ease-out;
+	}
+
+	.modal-sheet-close {
+		margin-right: -4px;
 	}
 
 	.modal-sheet-body {
