@@ -14,6 +14,8 @@ import './InvitePage.css';
 import { InviteMap } from './InviteMap';
 import { useGamepad } from './useGamepad';
 
+type ImageSaving = 'idle' | 'saving' | 'failed';
+
 type DistanceLookup =
 	| { state: 'idle' }
 	| { state: 'locating' }
@@ -75,6 +77,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	const [distance, setDistance] = useState<DistanceLookup>({ state: 'idle' });
 	const [aboutOpen, setAboutOpen] = useState(false);
 	const [cardShown, setCardShown] = useState(true);
+	const [imageSaving, setImageSaving] = useState<ImageSaving>('idle');
 
 	function locate() {
 		setDistance({ state: 'locating' });
@@ -95,7 +98,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 			return;
 		}
 		if (button === 'top') {
-			window.location.assign('/');
+			saveImage();
 			return;
 		}
 		if (!cardShown) {
@@ -107,6 +110,21 @@ function InviteDetails({ invite }: { invite: Invite }) {
 			return;
 		}
 		locate();
+	}
+
+	async function saveImage() {
+		if (imageSaving === 'saving') return;
+		setImageSaving('saving');
+		try {
+			const [{ storyImageOf }, { downloadFile }] = await Promise.all([
+				import('./inviteImage'),
+				import('./imageFile')
+			]);
+			downloadFile(await storyImageOf(invite));
+			setImageSaving('idle');
+		} catch {
+			setImageSaving('failed');
+		}
 	}
 
 	useEffect(() => {
@@ -161,10 +179,15 @@ function InviteDetails({ invite }: { invite: Invite }) {
 						About
 						<ButtonGlyph button="right" layout={layout} />
 					</button>
-					<a className="map-prompt" href="/">
-						New mission
+					<button
+						type="button"
+						className="map-prompt"
+						disabled={imageSaving === 'saving'}
+						onClick={saveImage}
+					>
+						{saveImagePrompt(imageSaving)}
 						<ButtonGlyph button="top" layout={layout} />
-					</a>
+					</button>
 				</nav>
 				{aboutOpen && (
 					<>
@@ -237,6 +260,9 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 					.
 				</p>
 				<p>
+					<a href="/">Make your own mission</a>: it takes ten seconds.
+				</p>
+				<p>
 					Ideas to make it better are very welcome: email{' '}
 					<a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
 				</p>
@@ -307,6 +333,12 @@ function MessagePage({ title, text }: { title: string; text: string }) {
 
 function promptClass(cardShown: boolean): string {
 	return cardShown ? 'map-prompt' : 'map-prompt map-prompt-hidden';
+}
+
+function saveImagePrompt(saving: ImageSaving): string {
+	if (saving === 'saving') return 'Saving…';
+	if (saving === 'failed') return 'Try again';
+	return 'Save image';
 }
 
 function distancePrompt(distance: DistanceLookup): string {
