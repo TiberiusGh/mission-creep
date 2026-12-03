@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { authorProfileUrl } from '../config';
-import { AboutText, NotAffiliated } from './AboutText';
+import { AboutText } from './AboutText';
 import { BrandIcon } from './BrandIcon';
 
 export function SiteFooter() {
@@ -49,7 +49,6 @@ export function SiteFooter() {
 			<section id="about" className="about" ref={aboutRef} hidden={!aboutOpen}>
 				<AboutText headingLevel="h2" />
 			</section>
-			<NotAffiliated className="status-bar-small-print" />
 		</footer>
 	);
 }

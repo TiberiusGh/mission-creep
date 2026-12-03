@@ -9,7 +9,7 @@ export const tagIcons = ['info', 'heart', 'cash', 'clock'] as const;
 export type TagIcon = (typeof tagIcons)[number];
 
 export const pinStyles = ['initials', 'icon'] as const;
-export type PinStyle = (typeof pinStyles)[number];
+type PinStyle = (typeof pinStyles)[number];
 
 export const pinIcons = ['question', 'bolt', 'heart', 'cart', 'wrench', 'coffee', 'star'] as const;
 export type PinIcon = (typeof pinIcons)[number];

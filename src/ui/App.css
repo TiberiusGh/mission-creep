@@ -658,12 +658,6 @@ button:focus-visible,
 	font-size: 11px;
 }
 
-.status-bar-small-print {
-	margin: 2px 0 0;
-	color: var(--muted);
-	font-size: 11px;
-}
-
 .about {
 	max-width: 640px;
 	padding: 4px 0 12px;

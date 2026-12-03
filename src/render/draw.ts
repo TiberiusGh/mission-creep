@@ -10,7 +10,7 @@ import type {
 	TextBlock
 } from './layout';
 
-export interface MissionImages {
+interface MissionImages {
 	map: CanvasImageSource;
 	portrait: ImageBitmap | null;
 }

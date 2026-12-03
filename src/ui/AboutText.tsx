@@ -46,10 +46,9 @@ export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3'
 				</a>
 				.
 			</p>
+			<p className="about-small-print">
+				Not affiliated with Rockstar Games or Take-Two Interactive.
+			</p>
 		</>
 	);
-}
-
-export function NotAffiliated({ className }: { className: string }) {
-	return <p className={className}>Not affiliated with Rockstar Games or Take-Two Interactive.</p>;
 }

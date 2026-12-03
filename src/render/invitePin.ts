@@ -1,6 +1,6 @@
 export const invitePinPosition = { x: 0.27, y: 0.44 };
 
-export interface MapPadding {
+interface MapPadding {
 	top: number;
 	right: number;
 	bottom: number;
@@ -16,7 +16,7 @@ export function paddingThatPlacesPin(width: number, height: number): MapPadding 
 	};
 }
 
-export interface Box {
+interface Box {
 	left: number;
 	top: number;
 	right: number;

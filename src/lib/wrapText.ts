@@ -1,4 +1,4 @@
-export type MeasureWidth = (text: string) => number;
+type MeasureWidth = (text: string) => number;
 
 const ellipsis = '…';
 
