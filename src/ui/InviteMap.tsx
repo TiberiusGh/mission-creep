@@ -53,6 +53,7 @@ export function InviteMap({
 				mapHandle.current = showInviteMap(container, pinElement, cardElement, place, mapTheme, () =>
 					setCardShown(false)
 				);
+				mapHandle.current.whenDrawn(startDownloadingEditor);
 			})
 			.catch(() => setFailed(true));
 		return () => {
@@ -82,6 +83,11 @@ export function InviteMap({
 			{createPortal(card, cardElement)}
 		</>
 	);
+}
+
+function startDownloadingEditor() {
+	// The logo leads to the editor; its code is then already in the browser's cache.
+	void import('./App');
 }
 
 function cardHolder(): HTMLDivElement {
