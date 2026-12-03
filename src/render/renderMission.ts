@@ -12,8 +12,7 @@ import {
 	type MapFacts,
 	type MapPlaceName,
 	type MeasureText,
-	type MissionLayout,
-	type ViewMarks
+	type MissionLayout
 } from './layout';
 import dayMapUrl from './maps/day.svg?no-inline';
 import nightMapUrl from './maps/night.svg?no-inline';
@@ -29,7 +28,6 @@ const fontsUsed = [
 export interface CapturedView {
 	map: HTMLCanvasElement;
 	frame: DrawingFrame;
-	marks: ViewMarks;
 	scale: number;
 }
 
@@ -88,14 +86,7 @@ export async function paintCapturedView(
 	if (context === null) throw new Error('This browser cannot draw on a canvas.');
 	canvas.width = view.map.width;
 	canvas.height = view.map.height;
-	const layout = layoutView(
-		mission,
-		view.frame,
-		view.scale,
-		measureWith(context),
-		realMapCredit,
-		view.marks
-	);
+	const layout = layoutView(mission, view.frame, view.scale, measureWith(context), realMapCredit);
 	drawMission(context, layout, mission.accent, { map: view.map, portrait });
 }
 
