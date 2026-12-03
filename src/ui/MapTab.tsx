@@ -1,7 +1,9 @@
+import { useRef } from 'react';
 import { missionLimits, type Mission, type PinIcon } from '../mission/mission';
 import { randomPlaceOtherThan } from '../mission/places';
 import { AddressSearch } from './AddressSearch';
 import { CharacterCount, IconChoices, Reveal, TextField } from './FormFields';
+import { isPhoneLayout } from './phoneLayout';
 
 const pinStyleOptions: { style: Mission['pinStyle']; label: string }[] = [
 	{ style: 'initials', label: 'Initials' },
@@ -25,9 +27,16 @@ interface MapTabProps {
 }
 
 export function MapTab({ mission, animateReveals, onChange }: MapTabProps) {
+	const placeRef = useRef<HTMLFieldSetElement>(null);
+
+	function bringPlaceUnderTheTabs() {
+		if (!isPhoneLayout()) return;
+		requestAnimationFrame(() => placeRef.current?.scrollIntoView({ block: 'start' }));
+	}
+
 	return (
 		<>
-			<fieldset className="field">
+			<fieldset ref={placeRef} className="field">
 				<legend className="field-label">Place</legend>
 				<div className="field-group">
 					<div className="two-columns">
@@ -47,7 +56,11 @@ export function MapTab({ mission, animateReveals, onChange }: MapTabProps) {
 							Random place
 						</button>
 					</div>
-					<AddressSearch near={mission.place} onFound={(place) => onChange({ place })} />
+					<AddressSearch
+						near={mission.place}
+						onFound={(place) => onChange({ place })}
+						onSearchStart={bringPlaceUnderTheTabs}
+					/>
 					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
 				</div>
 			</fieldset>
