@@ -17,6 +17,7 @@ Each file here records one decision that shapes the project: what we chose, what
 | [0011](0011-invites-stored-in-cloudflare-d1.md) | Invites stored in Cloudflare D1 | 2026-11-30 |
 | [0012](0012-phone-editor-picture-strip-and-tabs.md) | Phone editor: a picture strip, three tabs and a bottom bar | 2026-12-01 |
 | [0013](0013-editor-keyboard-and-controller-navigation.md) | Keyboard and controller navigation in the editor | 2026-12-01 |
+| [0014](0014-log-only-the-invite-workers-errors.md) | Log only the invite Worker's errors | 2026-12-03 |
 
 ## Adding a record
 
