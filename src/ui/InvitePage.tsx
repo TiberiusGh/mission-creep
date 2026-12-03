@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { Suspense, use, useEffect, useState } from 'react';
 import { authorProfileUrl, contactEmail } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
 import { directionsUrl, type Invite } from '../mission/invite';
-import { loadInvite, type LoadedInvite } from '../mission/inviteRequests';
+import type { LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
 import './App.css';
 import { BrandIcon } from './BrandIcon';
@@ -20,16 +20,7 @@ type DistanceLookup =
 	| { state: 'found'; label: string }
 	| { state: 'failed' };
 
-type InviteLoad = { state: 'loading' } | LoadedInvite;
-
-export function InvitePage({ code }: { code: string | null }) {
-	const load = useInviteLoad(code);
-
-	useEffect(() => {
-		document.title =
-			load.state === 'found' ? `${load.invite.title} · Mission Creep` : 'Mission Creep';
-	}, [load]);
-
+export function InvitePage({ invite }: { invite: Promise<LoadedInvite> }) {
 	return (
 		<div className="invite-backdrop">
 			<header className="invite-top-bar">
@@ -38,39 +29,32 @@ export function InvitePage({ code }: { code: string | null }) {
 					<span className="invite-brand-name">Mission Creep</span>
 				</a>
 			</header>
-			<InviteContent load={load} />
+			<Suspense fallback={<LoadingMessage />}>
+				<InviteContent invite={invite} />
+			</Suspense>
 		</div>
 	);
 }
 
-function useInviteLoad(code: string | null): InviteLoad {
-	const [load, setLoad] = useState<InviteLoad>(
-		code === null ? { state: 'missing' } : { state: 'loading' }
+function LoadingMessage() {
+	return (
+		<main className="invite-message">
+			<p className="invite-briefing" role="status">
+				Loading the mission…
+			</p>
+		</main>
 	);
-	useEffect(() => {
-		if (code === null) return;
-		let cancelled = false;
-		loadInvite(code).then((loaded) => {
-			if (!cancelled) setLoad(loaded);
-		});
-		return () => {
-			cancelled = true;
-		};
-	}, [code]);
-	return load;
 }
 
-function InviteContent({ load }: { load: InviteLoad }) {
+function InviteContent({ invite }: { invite: Promise<LoadedInvite> }) {
+	const load = use(invite);
+
+	useEffect(() => {
+		document.title =
+			load.state === 'found' ? `${load.invite.title} · Mission Creep` : 'Mission Creep';
+	}, [load]);
+
 	if (load.state === 'found') return <InviteDetails invite={load.invite} />;
-	if (load.state === 'loading') {
-		return (
-			<main className="invite-message">
-				<p className="invite-briefing" role="status">
-					Loading the mission…
-				</p>
-			</main>
-		);
-	}
 	if (load.state === 'failed') {
 		return (
 			<MessagePage

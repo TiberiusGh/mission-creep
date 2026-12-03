@@ -24,6 +24,7 @@ const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
 
 export interface InviteMapHandle {
 	bringCardIntoView: () => void;
+	whenDrawn: (callback: () => void) => void;
 	remove: () => void;
 }
 
@@ -70,6 +71,7 @@ export function showInviteMap(
 			if (fitsInside(content, container.getBoundingClientRect(), cardEdgeMargin)) return;
 			map.easeTo({ center: spot, duration: prefersReducedMotion() ? 0 : glideDuration });
 		},
+		whenDrawn: (callback) => map.once('idle', callback),
 		remove: () => map.remove()
 	};
 }
