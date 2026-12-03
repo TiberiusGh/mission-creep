@@ -75,7 +75,6 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	const [distance, setDistance] = useState<DistanceLookup>({ state: 'idle' });
 	const [aboutOpen, setAboutOpen] = useState(false);
 	const [cardShown, setCardShown] = useState(true);
-	const pinLabel = distance.state === 'found' ? distance.label : invite.pinLabel;
 
 	function locate() {
 		setDistance({ state: 'locating' });
@@ -129,7 +128,6 @@ function InviteDetails({ invite }: { invite: Invite }) {
 				<InviteMap
 					invite={invite}
 					locked={aboutOpen}
-					pinLabel={pinLabel}
 					card={<MissionCard invite={invite} shown={cardShown} />}
 					cardShown={cardShown}
 					setCardShown={setCardShown}
@@ -314,6 +312,7 @@ function promptClass(cardShown: boolean): string {
 function distancePrompt(distance: DistanceLookup): string {
 	if (distance.state === 'locating') return 'Finding you…';
 	if (distance.state === 'failed') return 'Try again';
+	if (distance.state === 'found') return distance.label;
 	return 'How far is it?';
 }
 

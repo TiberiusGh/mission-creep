@@ -22,20 +22,12 @@ const ringSegmentAngle = Math.PI / 2 - ringGapAngle;
 interface InviteMapProps {
 	invite: Invite;
 	locked: boolean;
-	pinLabel: string;
 	card: ReactNode;
 	cardShown: boolean;
 	setCardShown: Dispatch<SetStateAction<boolean>>;
 }
 
-export function InviteMap({
-	invite,
-	locked,
-	pinLabel,
-	card,
-	cardShown,
-	setCardShown
-}: InviteMapProps) {
+export function InviteMap({ invite, locked, card, cardShown, setCardShown }: InviteMapProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [pinElement] = useState(pinHolder);
 	const [cardElement] = useState(cardHolder);
@@ -74,7 +66,6 @@ export function InviteMap({
 			{createPortal(
 				<InvitePin
 					invite={invite}
-					label={pinLabel}
 					cardShown={cardShown}
 					onTap={() => setCardShown((shown) => !shown)}
 				/>,
@@ -104,12 +95,11 @@ function pinHolder(): HTMLDivElement {
 
 interface InvitePinProps {
 	invite: Invite;
-	label: string;
 	cardShown: boolean;
 	onTap: () => void;
 }
 
-function InvitePin({ invite, label, cardShown, onTap }: InvitePinProps) {
+function InvitePin({ invite, cardShown, onTap }: InvitePinProps) {
 	const markColor = textColorOnAccent(invite.accent);
 	return (
 		<button
@@ -145,7 +135,7 @@ function InvitePin({ invite, label, cardShown, onTap }: InvitePinProps) {
 					/>
 				)}
 			</svg>
-			{label !== '' && <span className="invite-pin-label">{label}</span>}
+			{invite.pinLabel !== '' && <span className="invite-pin-label">{invite.pinLabel}</span>}
 		</button>
 	);
 }
