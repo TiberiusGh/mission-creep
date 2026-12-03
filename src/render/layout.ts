@@ -41,7 +41,7 @@ export interface Rectangle {
 	height: number;
 }
 
-export interface TextLine {
+interface TextLine {
 	text: string;
 	x: number;
 	y: number;

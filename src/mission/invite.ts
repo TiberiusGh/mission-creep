@@ -11,7 +11,7 @@ import {
 } from './mission';
 import type { Place } from './places';
 
-export type InviteMission = Omit<Mission, 'format' | 'place'> & { place: Place };
+type InviteMission = Omit<Mission, 'format' | 'place'> & { place: Place };
 export type Invite = InviteMission & { photoUrl: string | null };
 
 const placeNameLimit = 120;
