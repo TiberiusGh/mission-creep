@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { logMessageForEmployers } from './employerMessage';
 import './fonts.css';
 import { inviteCodeFromPath, isInvitePath } from './mission/inviteCode';
 import { App } from './ui/App.tsx';
@@ -12,3 +13,4 @@ const path = window.location.pathname;
 const page = isInvitePath(path) ? <InvitePage code={inviteCodeFromPath(path)} /> : <App />;
 
 createRoot(rootElement).render(<StrictMode>{page}</StrictMode>);
+logMessageForEmployers();
