@@ -417,6 +417,230 @@
 			"h": 844,
 			"title": "C · Quiet footer at the end of each tab",
 			"radius": 12
+		},
+		"ZoomStoryToday.dc.html": {
+			"x": 0,
+			"y": 18600,
+			"w": 360,
+			"h": 640,
+			"title": "Today · card 72 % of the width"
+		},
+		"ZoomStoryA.dc.html": {
+			"x": 440,
+			"y": 18600,
+			"w": 360,
+			"h": 640,
+			"title": "A · card 65 % (frame 11 % bigger)"
+		},
+		"ZoomStoryB.dc.html": {
+			"x": 880,
+			"y": 18600,
+			"w": 360,
+			"h": 640,
+			"title": "B · card 60 % (frame 21 % bigger)"
+		},
+		"ZoomStoryC.dc.html": {
+			"x": 1320,
+			"y": 18600,
+			"w": 360,
+			"h": 640,
+			"title": "C · card 54 % (frame 33 % bigger)"
+		},
+		"ZoomInviteToday.dc.html": {
+			"x": 0,
+			"y": 19820,
+			"w": 390,
+			"h": 844,
+			"title": "Today · zoom 15, card full size"
+		},
+		"ZoomInviteA.dc.html": {
+			"x": 470,
+			"y": 19820,
+			"w": 390,
+			"h": 844,
+			"title": "A · zoom 14.5, card 90 %"
+		},
+		"ZoomInviteB.dc.html": {
+			"x": 940,
+			"y": 19820,
+			"w": 390,
+			"h": 844,
+			"title": "B · zoom 14, card 80 %"
+		},
+		"DistanceToday.dc.html": {
+			"x": 0,
+			"y": 21244,
+			"w": 390,
+			"h": 844,
+			"title": "Today · under the pin, under the card"
+		},
+		"DistanceCard.dc.html": {
+			"x": 470,
+			"y": 21244,
+			"w": 390,
+			"h": 844,
+			"title": "A · a line in the card"
+		},
+		"DistancePrompt.dc.html": {
+			"x": 940,
+			"y": 21244,
+			"w": 390,
+			"h": 844,
+			"title": "B · the prompt shows it"
+		},
+		"DistanceChip.dc.html": {
+			"x": 1410,
+			"y": 21244,
+			"w": 390,
+			"h": 844,
+			"title": "C · under the pin, on a chip, growing left"
+		},
+		"SearchToday.dc.html": {
+			"x": 0,
+			"y": 22668,
+			"w": 390,
+			"h": 844,
+			"title": "Today · suggestions under the keyboard"
+		},
+		"SearchHide.dc.html": {
+			"x": 470,
+			"y": 22668,
+			"w": 390,
+			"h": 844,
+			"title": "A · the picture slides away while searching"
+		},
+		"SearchSheet.dc.html": {
+			"x": 940,
+			"y": 22668,
+			"w": 390,
+			"h": 844,
+			"title": "B · a search sheet above the keyboard"
+		},
+		"CreditToday.dc.html": {
+			"x": 0,
+			"y": 24092,
+			"w": 881,
+			"h": 844,
+			"title": "Today · chip bottom right (image), map credit top left (page)"
+		},
+		"CreditLeft.dc.html": {
+			"x": 961,
+			"y": 24092,
+			"w": 881,
+			"h": 844,
+			"title": "A · a chip in the bottom-left corner"
+		},
+		"CreditCard.dc.html": {
+			"x": 1922,
+			"y": 24092,
+			"w": 881,
+			"h": 844,
+			"title": "B · under the card, moving with it"
+		},
+		"CreditBar.dc.html": {
+			"x": 2883,
+			"y": 24092,
+			"w": 881,
+			"h": 844,
+			"title": "C · a thin bar along the bottom edge"
+		},
+		"DownloadPrompt.dc.html": {
+			"x": 0,
+			"y": 25516,
+			"w": 390,
+			"h": 844,
+			"title": "A · a fifth prompt: SAVE IMAGE (R1)"
+		},
+		"DownloadAbout.dc.html": {
+			"x": 470,
+			"y": 25516,
+			"w": 390,
+			"h": 844,
+			"title": "B · a button at the top of About"
+		},
+		"DownloadTopBar.dc.html": {
+			"x": 940,
+			"y": 25516,
+			"w": 390,
+			"h": 844,
+			"title": "C · Save image in the logo bar"
+		},
+		"DownloadResult.dc.html": {
+			"x": 1410,
+			"y": 25516,
+			"w": 360,
+			"h": 640,
+			"title": "What you get: the Story image, made on the friend's phone"
+		},
+		"PlaceOpens.dc.html": {
+			"x": 0,
+			"y": 26940,
+			"w": 390,
+			"h": 844,
+			"title": "Opens on a random real place (Card tab)"
+		},
+		"PlaceNearMe.dc.html": {
+			"x": 470,
+			"y": 26940,
+			"w": 390,
+			"h": 844,
+			"title": "Map tab: Near me replaces Drawn map"
+		},
+		"PlaceInviteWarning.dc.html": {
+			"x": 940,
+			"y": 26940,
+			"w": 390,
+			"h": 844,
+			"title": "Invite link made from your location: a warning"
+		},
+		"PreviewSiteMission.dc.html": {
+			"x": 0,
+			"y": 28364,
+			"w": 600,
+			"h": 315,
+			"title": "Site A · a Wide mission image: TURN ANYTHING INTO A MISSION"
+		},
+		"PreviewSiteBrand.dc.html": {
+			"x": 680,
+			"y": 28364,
+			"w": 600,
+			"h": 315,
+			"title": "Site B · logo, line and a Story image"
+		},
+		"PreviewSiteEditor.dc.html": {
+			"x": 1360,
+			"y": 28364,
+			"w": 600,
+			"h": 315,
+			"title": "Site C · the editor itself"
+		},
+		"PreviewInvites.dc.html": {
+			"x": 2040,
+			"y": 28364,
+			"w": 881,
+			"h": 844,
+			"title": "Invite links: text only, the photo, or a picture of the mission"
+		},
+		"CreditLineA.dc.html": {
+			"x": 0,
+			"y": 29788,
+			"w": 881,
+			"h": 844,
+			"title": "A · one line: made with Mission Creep · credits (too wide for a phone screen)"
+		},
+		"CreditLineB.dc.html": {
+			"x": 961,
+			"y": 29788,
+			"w": 881,
+			"h": 844,
+			"title": "B · one line, without \"made with\""
+		},
+		"CreditLineC.dc.html": {
+			"x": 1922,
+			"y": 29788,
+			"w": 881,
+			"h": 844,
+			"title": "C · B with no background, outlined like the pin label"
 		}
 	},
 	"order": [
@@ -470,7 +694,39 @@
 		"FooterPhoneACard.dc.html",
 		"FooterPhoneBStyle.dc.html",
 		"FooterPhoneBAbout.dc.html",
-		"FooterPhoneCStyle.dc.html"
+		"FooterPhoneCStyle.dc.html",
+		"ZoomStoryToday.dc.html",
+		"ZoomStoryA.dc.html",
+		"ZoomStoryB.dc.html",
+		"ZoomStoryC.dc.html",
+		"ZoomInviteToday.dc.html",
+		"ZoomInviteA.dc.html",
+		"ZoomInviteB.dc.html",
+		"DistanceToday.dc.html",
+		"DistanceCard.dc.html",
+		"DistancePrompt.dc.html",
+		"DistanceChip.dc.html",
+		"SearchToday.dc.html",
+		"SearchHide.dc.html",
+		"SearchSheet.dc.html",
+		"CreditToday.dc.html",
+		"CreditLeft.dc.html",
+		"CreditCard.dc.html",
+		"CreditBar.dc.html",
+		"DownloadPrompt.dc.html",
+		"DownloadAbout.dc.html",
+		"DownloadTopBar.dc.html",
+		"DownloadResult.dc.html",
+		"PlaceOpens.dc.html",
+		"PlaceNearMe.dc.html",
+		"PlaceInviteWarning.dc.html",
+		"PreviewSiteMission.dc.html",
+		"PreviewSiteBrand.dc.html",
+		"PreviewSiteEditor.dc.html",
+		"PreviewInvites.dc.html",
+		"CreditLineA.dc.html",
+		"CreditLineB.dc.html",
+		"CreditLineC.dc.html"
 	],
 	"notes": {
 		"title": {
@@ -549,6 +805,69 @@
 			"text": "Picture size on phones",
 			"kind": "title1",
 			"maxW": 1800
+		},
+		"zoomStoryTitle": {
+			"x": 0,
+			"y": 18320,
+			"text": "Story image: zoom out, smaller card (#111)",
+			"kind": "title1",
+			"maxW": 2160
+		},
+		"zoomInviteTitle": {
+			"x": 0,
+			"y": 19540,
+			"text": "Invite page: zoom out, smaller card (#111)",
+			"kind": "title1",
+			"maxW": 1810
+		},
+		"distanceTitle": {
+			"x": 0,
+			"y": 20964,
+			"text": "Invite page: where \"km away\" goes (#93)",
+			"kind": "title1",
+			"maxW": 2280
+		},
+		"searchTitle": {
+			"x": 0,
+			"y": 22388,
+			"text": "Editor on phones: place search and the keyboard (#110)",
+			"kind": "title1",
+			"maxW": 1810
+		},
+		"creditsTitle": {
+			"x": 0,
+			"y": 23812,
+			"text": "Credits: one place on the image and the invite page (#89)",
+			"kind": "title1",
+			"maxW": 4244
+		},
+		"downloadTitle": {
+			"x": 0,
+			"y": 25236,
+			"text": "Invite page: download the invite (#102)",
+			"kind": "title1",
+			"maxW": 2250
+		},
+		"nearMeTitle": {
+			"x": 0,
+			"y": 26660,
+			"text": "Editor: open on a real place, with a \"near me\" button (#99)",
+			"kind": "title1",
+			"maxW": 1810
+		},
+		"linkPreviewTitle": {
+			"x": 0,
+			"y": 28084,
+			"text": "Link previews: the site and invite links (#95)",
+			"kind": "title1",
+			"maxW": 3401
+		},
+		"creditsLineTitle": {
+			"x": 0,
+			"y": 29508,
+			"text": "Credits, round 2: one line, lower and more see-through (#89)",
+			"kind": "title1",
+			"maxW": 3283
 		}
 	},
 	"designSystems": []

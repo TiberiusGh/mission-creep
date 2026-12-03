@@ -709,6 +709,14 @@ button:focus-visible,
 		scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
 	}
 
+	:root:has(#place-search:focus) {
+		--strip-height: 0px;
+	}
+
+	:root:has(#place-search:focus) .preview-frame {
+		transition: none;
+	}
+
 	.app {
 		padding-bottom: calc(72px + env(safe-area-inset-bottom));
 	}

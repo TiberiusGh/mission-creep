@@ -6,6 +6,7 @@ import { portraitThumbnail } from '../render/portraitThumbnail';
 import './App.css';
 import { AboutButton } from './AboutButton';
 import { BrandIcon } from './BrandIcon';
+import { downloadFile, pngFile } from './imageFile';
 import { MissionForm } from './MissionForm';
 import { MissionPreview } from './MissionPreview';
 import { SiteFooter } from './SiteFooter';
@@ -140,27 +141,6 @@ function browserCanShareFiles(): boolean {
 	if (typeof navigator.canShare !== 'function') return false;
 	const sampleImage = new File([''], 'mission.png', { type: 'image/png' });
 	return navigator.canShare({ files: [sampleImage] });
-}
-
-function pngFile(canvas: HTMLCanvasElement, fileName: string): Promise<File> {
-	return new Promise((resolve, reject) => {
-		canvas.toBlob((blob) => {
-			if (blob === null) {
-				reject(new Error('The canvas could not be saved as a PNG.'));
-				return;
-			}
-			resolve(new File([blob], fileName, { type: 'image/png' }));
-		}, 'image/png');
-	});
-}
-
-function downloadFile(file: File) {
-	const url = URL.createObjectURL(file);
-	const link = document.createElement('a');
-	link.href = url;
-	link.download = file.name;
-	link.click();
-	setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function shareOrDownload(image: File, title: string) {
