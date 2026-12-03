@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { normalisedQuery, suggestPlaces } from '../mission/placeSearch';
 import type { Place } from '../mission/places';
+import { isPhoneLayout } from './phoneLayout';
 
 interface Lookup {
 	query: string;
@@ -11,13 +12,14 @@ interface Lookup {
 const minimumQueryLength = 3;
 const typingPause = 300;
 
-export function AddressSearch({
-	near,
-	onFound
-}: {
+interface AddressSearchProps {
 	near: Place | null;
 	onFound: (place: Place) => void;
-}) {
+	onSearchStart: () => void;
+}
+
+export function AddressSearch({ near, onFound, onSearchStart }: AddressSearchProps) {
+	const inputRef = useRef<HTMLInputElement>(null);
 	const [query, setQuery] = useState('');
 	const [pickedQuery, setPickedQuery] = useState('');
 	const [lookup, setLookup] = useState<Lookup | null>(null);
@@ -49,6 +51,7 @@ export function AddressSearch({
 		onFound(place);
 		setQuery(place.name);
 		setPickedQuery(normalisedQuery(place.name));
+		if (isPhoneLayout()) inputRef.current?.blur();
 	}
 
 	async function pickFirst() {
@@ -76,6 +79,7 @@ export function AddressSearch({
 		<div className="field-group">
 			<div className="search-row">
 				<input
+					ref={inputRef}
 					id="place-search"
 					name="place-search"
 					className="text-input"
@@ -86,6 +90,7 @@ export function AddressSearch({
 					value={query}
 					maxLength={120}
 					onChange={(event) => setQuery(event.target.value)}
+					onFocus={onSearchStart}
 					onKeyDown={(event) => {
 						if (event.key !== 'Enter') return;
 						event.preventDefault();
@@ -95,6 +100,7 @@ export function AddressSearch({
 				<button
 					type="button"
 					className="option-button search-button"
+					onMouseDown={keepFocusInTheField}
 					disabled={current?.state === 'loading'}
 					onClick={pickFirst}
 				>
@@ -102,7 +108,7 @@ export function AddressSearch({
 				</button>
 			</div>
 			{current !== null && current.state === 'done' && current.places.length > 0 && (
-				<ul className="suggestions" aria-label="Suggested places">
+				<ul className="suggestions" aria-label="Suggested places" onMouseDown={keepFocusInTheField}>
 					{current.places.map((place) => (
 						<li key={place.name}>
 							<button type="button" className="suggestion" onClick={() => pick(place)}>
@@ -119,6 +125,11 @@ export function AddressSearch({
 			)}
 		</div>
 	);
+}
+
+function keepFocusInTheField(event: MouseEvent) {
+	// On phones the picture comes back when the field loses focus, which would move the button away from the tap.
+	event.preventDefault();
 }
 
 function lookupMessage(lookup: Lookup | null, typed: string): string | null {

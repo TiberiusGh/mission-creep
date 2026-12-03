@@ -12,6 +12,7 @@ import type { Mission } from '../mission/mission';
 import { ActionBar } from './ActionBar';
 import { CardTab } from './CardTab';
 import { MapTab } from './MapTab';
+import { isPhoneLayout } from './phoneLayout';
 import { StyleTab } from './StyleTab';
 import { useEditorNavigation } from './useEditorNavigation';
 
@@ -40,7 +41,6 @@ const editorTabs: { tab: EditorTab; label: string }[] = [
 
 const swipeDistance = 24;
 const pullDownDistance = 48;
-const phoneLayout = '(max-width: 799px)';
 
 export function MissionForm({
 	mission,
@@ -79,7 +79,7 @@ export function MissionForm({
 	}
 
 	function togglePicture() {
-		if (!window.matchMedia(phoneLayout).matches) return;
+		if (!isPhoneLayout()) return;
 		onPictureExpandedChange(!pictureExpanded);
 	}
 
@@ -207,7 +207,7 @@ function usePullDown(
 }
 
 function canPullDown(): boolean {
-	if (!window.matchMedia(phoneLayout).matches) return false;
+	if (!isPhoneLayout()) return false;
 	if (window.scrollY > 0) return false;
 	return !isTypingInAField();
 }
