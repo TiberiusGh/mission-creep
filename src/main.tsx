@@ -1,14 +1,40 @@
-import { StrictMode } from 'react';
+import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './fonts.css';
 import { inviteCodeFromPath, isInvitePath } from './mission/inviteCode';
-import { App } from './ui/App.tsx';
-import { InvitePage } from './ui/InvitePage.tsx';
+import { loadInvite, type LoadedInvite } from './mission/inviteRequests';
+import './ui/App.css';
 
 const rootElement = document.getElementById('root');
 if (rootElement === null) throw new Error('Missing #root element in index.html');
+const root = createRoot(rootElement);
 
 const path = window.location.pathname;
-const page = isInvitePath(path) ? <InvitePage code={inviteCodeFromPath(path)} /> : <App />;
+if (isInvitePath(path)) showInvitePage(inviteCodeFromPath(path));
+else showEditor();
 
-createRoot(rootElement).render(<StrictMode>{page}</StrictMode>);
+async function showEditor() {
+	const { App } = await import('./ui/App.tsx');
+	render(<App />);
+}
+
+async function showInvitePage(code: string | null) {
+	const invite = inviteFor(code);
+	if (code !== null) startDownloadingInviteMap();
+	const { InvitePage } = await import('./ui/InvitePage.tsx');
+	render(<InvitePage invite={invite} />);
+}
+
+function inviteFor(code: string | null): Promise<LoadedInvite> {
+	if (code === null) return Promise.resolve({ state: 'missing' });
+	return loadInvite(code);
+}
+
+function startDownloadingInviteMap() {
+	// InviteMap imports the same module once the invite arrives, and finds it downloaded.
+	void import('./render/inviteMap');
+}
+
+function render(page: ReactNode) {
+	root.render(<StrictMode>{page}</StrictMode>);
+}
