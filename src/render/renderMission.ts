@@ -4,13 +4,16 @@ import type { Place } from '../mission/places';
 import { drawMission } from './draw';
 import {
 	layoutMission,
+	layoutView,
 	mapPlacement,
 	mapSourceSize,
+	type DrawingFrame,
 	type IsLand,
 	type MapFacts,
 	type MapPlaceName,
 	type MeasureText,
-	type MissionLayout
+	type MissionLayout,
+	type ViewMarks
 } from './layout';
 import dayMapUrl from './maps/day.svg?no-inline';
 import nightMapUrl from './maps/night.svg?no-inline';
@@ -22,6 +25,13 @@ const fontsUsed = [
 	'500 16px Inter',
 	'400 16px Inter'
 ];
+
+export interface CapturedView {
+	map: HTMLCanvasElement;
+	frame: DrawingFrame;
+	marks: ViewMarks;
+	scale: number;
+}
 
 interface LoadedMap {
 	image: CanvasImageSource;
@@ -64,6 +74,29 @@ export function paintMission(
 	canvas.height = formatSizes[mission.format].height;
 	drawMission(context, layout, mission.accent, { map: map.image, portrait });
 	return layout;
+}
+
+export async function paintCapturedView(
+	canvas: HTMLCanvasElement,
+	mission: Mission,
+	view: CapturedView,
+	portrait: ImageBitmap | null
+): Promise<void> {
+	await loadFontsFor(mission);
+	await document.fonts.ready;
+	const context = canvas.getContext('2d');
+	if (context === null) throw new Error('This browser cannot draw on a canvas.');
+	canvas.width = view.map.width;
+	canvas.height = view.map.height;
+	const layout = layoutView(
+		mission,
+		view.frame,
+		view.scale,
+		measureWith(context),
+		realMapCredit,
+		view.marks
+	);
+	drawMission(context, layout, mission.accent, { map: view.map, portrait });
 }
 
 async function loadMap(mission: Mission): Promise<MapAndFonts> {

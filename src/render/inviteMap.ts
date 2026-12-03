@@ -1,14 +1,15 @@
+import type { LngLat } from 'maplibre-gl';
 import { textColorOnAccent } from '../lib/contrast';
 import type { MapTheme } from '../mission/mission';
 import type { Place } from '../mission/places';
-import { iconPaths, markerBadgePath } from './icons';
+import { iconPaths, markerBadgePath, type IconName } from './icons';
 import {
 	inviteMapIconSize,
 	scatteredInviteMarks,
 	type InviteMapIcon,
 	type InviteMapSquare
 } from './inviteMapMarks';
-import { drawingFrameWidth, type Rectangle } from './layout';
+import { drawingFrameWidth, type Rectangle, type ViewMarks } from './layout';
 import {
 	boxAround,
 	fitsInside,
@@ -18,7 +19,8 @@ import {
 } from './invitePin';
 import { AttributionControl, MapLibreMap, Marker, NavigationControl } from './mapLibre';
 import { mapStyleFor, waterLayerIds } from './mapStyle';
-import { realMapZoom } from './realMap';
+import { copyOf, realMapZoom } from './realMap';
+import type { CapturedView } from './renderMission';
 
 const furthestZoomOut = 3;
 const cardGapFromPin = 34;
@@ -28,8 +30,14 @@ const zoomOutThatHidesMarks = 1;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const badgeGlyphTransform = 'translate(5.28 3.28) scale(0.56)';
 
+interface PlacedMarks {
+	icons: { name: IconName; color: string; at: LngLat }[];
+	squares: { color: string; at: LngLat }[];
+}
+
 export interface InviteMapHandle {
 	bringCardIntoView: () => void;
+	captureView: () => Promise<CapturedView>;
 	whenDrawn: (callback: () => void) => void;
 	remove: () => void;
 }
@@ -69,16 +77,42 @@ export function showInviteMap(
 	map.on('click', (event) => {
 		if (!isOnMarker(event.originalEvent.target)) onMapTap();
 	});
-	map.once('idle', () => addScatteredMarks(map, place));
+	let placedMarks: PlacedMarks = { icons: [], squares: [] };
+	map.once('idle', () => {
+		placedMarks = addScatteredMarks(map, place);
+	});
 	map.on('zoom', () => {
 		container.classList.toggle('invite-map-far', map.getZoom() < startZoom - zoomOutThatHidesMarks);
 	});
+
+	function bringCardIntoView() {
+		const content = boxAround(pin.getBoundingClientRect(), card.getBoundingClientRect());
+		if (fitsInside(content, container.getBoundingClientRect(), cardEdgeMargin)) return;
+		map.easeTo({ center: spot, duration: prefersReducedMotion() ? 0 : glideDuration });
+	}
+
+	async function captureView(): Promise<CapturedView> {
+		bringCardIntoView();
+		await settled(map);
+		const { cardScale } = viewLikeTheStory(container);
+		const pinSpot = map.project(spot);
+		const frame = {
+			width: container.clientWidth / cardScale,
+			height: container.clientHeight / cardScale,
+			pinX: pinSpot.x / cardScale,
+			pinY: pinSpot.y / cardScale
+		};
+		const marksShown = !container.classList.contains('invite-map-far');
+		const marks = marksShown
+			? marksInView(map, placedMarks, cardScale)
+			: { icons: [], squares: [] };
+		const mapImage = await drawnCopy(map);
+		return { map: mapImage, frame, marks, scale: mapImage.width / frame.width };
+	}
+
 	return {
-		bringCardIntoView: () => {
-			const content = boxAround(pin.getBoundingClientRect(), card.getBoundingClientRect());
-			if (fitsInside(content, container.getBoundingClientRect(), cardEdgeMargin)) return;
-			map.easeTo({ center: spot, duration: prefersReducedMotion() ? 0 : glideDuration });
-		},
+		bringCardIntoView,
+		captureView,
 		whenDrawn: (callback) => map.once('idle', callback),
 		remove: () => map.remove()
 	};
@@ -86,6 +120,35 @@ export function showInviteMap(
 
 function viewLikeTheStory(container: HTMLElement) {
 	return storyMatchingView(container.clientWidth, drawingFrameWidth('story'), realMapZoom);
+}
+
+async function settled(map: MapLibreMap): Promise<void> {
+	const idle = map.once('idle');
+	map.triggerRepaint();
+	await idle;
+}
+
+function drawnCopy(map: MapLibreMap): Promise<HTMLCanvasElement> {
+	return new Promise((resolve) => {
+		// WebGL clears the map's canvas after each frame, so copy it right after a frame is drawn.
+		map.once('render', () => resolve(copyOf(map.getCanvas())));
+		map.triggerRepaint();
+	});
+}
+
+function marksInView(map: MapLibreMap, placed: PlacedMarks, cardScale: number): ViewMarks {
+	const inStoryUnits = (at: LngLat) => {
+		const point = map.project(at);
+		return { x: point.x / cardScale, y: point.y / cardScale };
+	};
+	return {
+		icons: placed.icons.map((icon) => ({
+			name: icon.name,
+			color: icon.color,
+			...inStoryUnits(icon.at)
+		})),
+		squares: placed.squares.map((square) => ({ color: square.color, ...inStoryUnits(square.at) }))
+	};
 }
 
 function prefersReducedMotion(): boolean {
@@ -100,7 +163,7 @@ function roomRightOfPin(mapWidth: number): number {
 	return mapWidth * (1 - invitePinPosition.x) - cardGapFromPin - cardEdgeMargin;
 }
 
-function addScatteredMarks(map: MapLibreMap, place: Place) {
+function addScatteredMarks(map: MapLibreMap, place: Place): PlacedMarks {
 	const width = map.getContainer().clientWidth;
 	const height = map.getContainer().clientHeight;
 	const { icons, squares } = scatteredInviteMarks({
@@ -110,12 +173,23 @@ function addScatteredMarks(map: MapLibreMap, place: Place) {
 		isLand: (x, y) => map.queryRenderedFeatures([x, y], { layers: waterLayerIds }).length === 0,
 		seed: seedFor(place)
 	});
-	for (const square of squares) addMark(map, square, squareElement(square));
-	for (const icon of icons) addMark(map, icon, iconBadgeElement(icon));
+	return {
+		squares: squares.map((square) => ({
+			color: square.color,
+			at: addMark(map, square, squareElement(square))
+		})),
+		icons: icons.map((icon) => ({
+			name: icon.name,
+			color: icon.color,
+			at: addMark(map, icon, iconBadgeElement(icon))
+		}))
+	};
 }
 
-function addMark(map: MapLibreMap, spot: { x: number; y: number }, element: HTMLElement) {
-	new Marker({ element }).setLngLat(map.unproject([spot.x, spot.y])).addTo(map);
+function addMark(map: MapLibreMap, spot: { x: number; y: number }, element: HTMLElement): LngLat {
+	const at = map.unproject([spot.x, spot.y]);
+	new Marker({ element }).setLngLat(at).addTo(map);
+	return at;
 }
 
 function keepOutZones(width: number, height: number): Rectangle[] {

@@ -106,14 +106,14 @@ export interface MissionLayout {
 	watermark: { box: Rectangle; radius: number; text: TextBlock };
 }
 
-interface FormatFrame {
+export interface DrawingFrame {
 	width: number;
 	height: number;
 	pinX: number;
 	pinY: number;
 }
 
-const formatFrames: Record<MissionFormat, FormatFrame> = {
+const formatFrames: Record<MissionFormat, DrawingFrame> = {
 	story: { width: 459, height: 816, pinX: 57, pinY: 383 },
 	post: { width: 644, height: 644, pinX: 173, pinY: 311 },
 	wide: { width: 736, height: 414, pinX: 230, pinY: 195 }
@@ -143,7 +143,7 @@ const scatterSeeds: Record<MissionFormat, number> = { story: 11, post: 23, wide:
 const scatterMargin = 6;
 const occupiedPadding = 3;
 
-interface MapIconSpot {
+export interface MapIconSpot {
 	name: IconName;
 	x: number;
 	y: number;
@@ -260,6 +260,55 @@ export function layoutMission(
 	};
 }
 
+export interface MapSquareSpot {
+	x: number;
+	y: number;
+	color: string;
+}
+
+export interface ViewMarks {
+	icons: MapIconSpot[];
+	squares: MapSquareSpot[];
+}
+
+export function layoutView(
+	mission: Mission,
+	frame: DrawingFrame,
+	scale: number,
+	measure: MeasureText,
+	credit: string,
+	marks: ViewMarks
+): MissionLayout {
+	const map = { x: 0, y: 0, width: frame.width, height: frame.height };
+	const pin = pinLayout(mission, frame);
+	const infoBox = infoBoxLayout(mission, frame, measure);
+	const watermark = watermarkLayout(frame, measure, credit);
+	const occupied = [pinArea(pin), infoBox.box, watermark.box];
+	const isFree = (area: Rectangle) =>
+		isInsideFrame(area, frame) &&
+		!occupied.some((taken) => overlaps(area, padded(taken, occupiedPadding)));
+	return {
+		width: frame.width,
+		height: frame.height,
+		scale,
+		map,
+		mapLabels: mapLabels(map, [], ''),
+		mapDots: marks.squares.map(mapSquareAt).filter((dot) => isFree(dot.area)),
+		mapIcons: marks.icons.map(placedMapIcon).filter((icon) => isFree(icon.badge)),
+		pin,
+		infoBox,
+		watermark
+	};
+}
+
+function mapSquareAt(spot: MapSquareSpot): MapDot {
+	const half = mapDotSize / 2;
+	return {
+		area: { x: spot.x - half, y: spot.y - half, width: mapDotSize, height: mapDotSize },
+		color: spot.color
+	};
+}
+
 function barlowCondensed(weight: 600 | 700, size: number): string {
 	return `${weight} ${size}px "Barlow Condensed", sans-serif`;
 }
@@ -281,7 +330,7 @@ function stackedLines(texts: string[], x: number, top: number, lineHeight: numbe
 	return texts.map((text, index) => ({ text, x, y: top + index * lineHeight + lineHeight / 2 }));
 }
 
-function mapArea(frame: FormatFrame): Rectangle {
+function mapArea(frame: DrawingFrame): Rectangle {
 	const side = Math.max(frame.width, frame.height);
 	return { x: (frame.width - side) / 2, y: (frame.height - side) / 2, width: side, height: side };
 }
@@ -315,7 +364,7 @@ function landCheck(map: Rectangle, isLand: IsLand): (area: Rectangle) => boolean
 
 function scatteredMapDots(
 	format: MissionFormat,
-	frame: FormatFrame,
+	frame: DrawingFrame,
 	occupied: Rectangle[],
 	onLand: (area: Rectangle) => boolean
 ): MapDot[] {
@@ -358,7 +407,7 @@ export function seededRandom(seed: number): () => number {
 	};
 }
 
-function isInsideFrame(area: Rectangle, frame: FormatFrame): boolean {
+function isInsideFrame(area: Rectangle, frame: DrawingFrame): boolean {
 	return (
 		area.x >= 0 &&
 		area.y >= 0 &&
@@ -444,7 +493,7 @@ function markAt(
 	};
 }
 
-function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
+function pinLayout(mission: Mission, frame: DrawingFrame): PinLayout {
 	const labelTop = frame.pinY + pinRingRadius + 4;
 	const labelLineHeight = 16;
 	const font = barlowCondensed(700, 14);
@@ -463,14 +512,14 @@ function pinLayout(mission: Mission, frame: FormatFrame): PinLayout {
 	};
 }
 
-function infoBoxLayout(mission: Mission, frame: FormatFrame, measure: MeasureText): InfoBoxLayout {
+function infoBoxLayout(mission: Mission, frame: DrawingFrame, measure: MeasureText): InfoBoxLayout {
 	const boxX = frame.pinX + pinRingRadius + cardGapFromPin;
 	const boxWidth = Math.min(maxCardWidth, frame.width - cardEdgeMargin - boxX);
 	const height = infoBoxAt(mission, boxX, boxWidth, 0, measure).box.height;
 	return infoBoxAt(mission, boxX, boxWidth, topCentredOnPin(frame, height), measure);
 }
 
-function topCentredOnPin(frame: FormatFrame, cardHeight: number): number {
+function topCentredOnPin(frame: DrawingFrame, cardHeight: number): number {
 	const centred = frame.pinY - cardHeight / 2;
 	const lowestTop = frame.height - watermarkClearance - cardHeight;
 	return Math.min(Math.max(centred, cardEdgeMargin), lowestTop);
@@ -615,7 +664,7 @@ function briefingRow(
 }
 
 function watermarkLayout(
-	frame: FormatFrame,
+	frame: DrawingFrame,
 	measure: MeasureText,
 	credit: string | null
 ): MissionLayout['watermark'] {

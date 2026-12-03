@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultMission, formatSizes, type Mission, type MissionFormat } from '../mission/mission';
-import { layoutMission, type MapFacts, type Rectangle, type TextStyle } from './layout';
+import { layoutMission, layoutView, type MapFacts, type Rectangle, type TextStyle } from './layout';
 
 const formats: MissionFormat[] = ['story', 'post', 'wide'];
 
@@ -243,5 +243,46 @@ describe('layoutMission', () => {
 		const { box } = layout.watermark;
 		expect(layout.width - (box.x + box.width)).toBeCloseTo(12);
 		expect(layout.height - (box.y + box.height)).toBeCloseTo(12);
+	});
+});
+
+describe('layoutView', () => {
+	const frame = { width: 459, height: 932, pinX: 124, pinY: 410 };
+	const noMarks = { icons: [], squares: [] };
+
+	it('covers the whole frame with the map and keeps the scale it is given', () => {
+		const layout = layoutView(
+			missionIn('story'),
+			frame,
+			2.55,
+			halfEmPerCharacter,
+			'© OSM',
+			noMarks
+		);
+		expect(layout.map).toEqual({ x: 0, y: 0, width: 459, height: 932 });
+		expect(layout.scale).toBe(2.55);
+	});
+
+	it('puts the pin where the view shows it, with the card beside it', () => {
+		const layout = layoutView(missionIn('story'), frame, 1, halfEmPerCharacter, '© OSM', noMarks);
+		expect(layout.pin.x).toBe(124);
+		expect(layout.pin.y).toBe(410);
+		expect(layout.infoBox.box.x).toBeGreaterThan(124);
+	});
+
+	it('draws the marks it is given, but not under the card or outside the frame', () => {
+		const layout = layoutView(missionIn('story'), frame, 1, halfEmPerCharacter, '© OSM', {
+			icons: [
+				{ name: 'food', x: 40, y: 60, color: '#F6D278' },
+				{ name: 'car', x: 300, y: 410, color: '#C6A2F0' },
+				{ name: 'gym', x: 470, y: 60, color: '#5CC8B8' }
+			],
+			squares: [
+				{ x: 60, y: 800, color: '#F7D3C8' },
+				{ x: 300, y: 405, color: '#5CC46C' }
+			]
+		});
+		expect(layout.mapIcons.map((icon) => icon.name)).toEqual(['food']);
+		expect(layout.mapDots).toHaveLength(1);
 	});
 });
