@@ -238,11 +238,11 @@ describe('layoutMission', () => {
 		).toEqual([]);
 	});
 
-	it.each(formats)('puts the %s watermark 12 units from the bottom-right corner', (format) => {
+	it.each(formats)('puts the %s credit line 4 units from the bottom-right corner', (format) => {
 		const layout = layoutMission(missionIn(format), halfEmPerCharacter, everywhereLand);
 		const { box } = layout.watermark;
-		expect(layout.width - (box.x + box.width)).toBeCloseTo(12);
-		expect(layout.height - (box.y + box.height)).toBeCloseTo(12);
+		expect(layout.width - (box.x + box.width)).toBeCloseTo(4);
+		expect(layout.height - (box.y + box.height)).toBeCloseTo(4);
 	});
 });
 

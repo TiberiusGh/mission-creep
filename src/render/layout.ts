@@ -124,7 +124,9 @@ const pinRingRadius = pinRadius + 5;
 const cardGapFromPin = 12;
 const cardEdgeMargin = 12;
 const maxCardWidth = 300;
-const watermarkClearance = 12 + 23 + 8;
+const watermarkMargin = 4;
+const watermarkHeight = 14;
+const watermarkClearance = watermarkMargin + watermarkHeight + 8;
 
 export const mapSourceSize = 800;
 
@@ -668,21 +670,19 @@ function watermarkLayout(
 	measure: MeasureText,
 	credit: string | null
 ): MissionLayout['watermark'] {
-	const style = { font: inter(500, 11), letterSpacing: 0, color: 'rgba(255, 255, 255, 0.8)' };
+	const style = { font: inter(500, 8.5), letterSpacing: 0, color: 'rgba(255, 255, 255, 0.85)' };
 	const text = credit === null ? watermarkText : `${watermarkText} · ${credit}`;
-	const margin = 12;
-	const paddingX = 9;
-	const height = 23;
+	const paddingX = 5;
 	const width = measure(text, style) + paddingX * 2;
 	const box = {
-		x: frame.width - margin - width,
-		y: frame.height - margin - height,
+		x: frame.width - watermarkMargin - width,
+		y: frame.height - watermarkMargin - watermarkHeight,
 		width,
-		height
+		height: watermarkHeight
 	};
 	return {
 		box,
-		radius: 6,
-		text: textBlock(style, 'left', [{ text, x: box.x + paddingX, y: box.y + height / 2 }])
+		radius: 3,
+		text: textBlock(style, 'left', [{ text, x: box.x + paddingX, y: box.y + watermarkHeight / 2 }])
 	};
 }
