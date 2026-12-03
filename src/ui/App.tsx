@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { slug } from '../lib/slug';
 import { defaultMission, type Mission } from '../mission/mission';
+import { randomPlaceOtherThan } from '../mission/places';
 import { portraitThumbnail } from '../render/portraitThumbnail';
 import './App.css';
 import { AboutButton } from './AboutButton';
@@ -17,7 +18,7 @@ interface Portrait {
 }
 
 export function App() {
-	const [mission, setMission] = useState<Mission>(defaultMission);
+	const [mission, setMission] = useState<Mission>(startingMission);
 	const [hasEdited, setHasEdited] = useState(false);
 	const [portrait, setPortrait] = useState<Portrait | null>(null);
 	const [pictureExpanded, setPictureExpanded] = useState(false);
@@ -99,6 +100,10 @@ export function App() {
 			<SiteFooter />
 		</div>
 	);
+}
+
+function startingMission(): Mission {
+	return { ...defaultMission, place: randomPlaceOtherThan(null) };
 }
 
 const swipeDistance = 24;

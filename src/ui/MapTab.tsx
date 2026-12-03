@@ -1,9 +1,10 @@
 import { useRef } from 'react';
 import { missionLimits, type Mission, type PinIcon } from '../mission/mission';
-import { randomPlaceOtherThan } from '../mission/places';
+import { randomPlaceOtherThan, spawnPointName } from '../mission/places';
 import { AddressSearch } from './AddressSearch';
 import { CharacterCount, IconChoices, Reveal, TextField } from './FormFields';
 import { isPhoneLayout } from './phoneLayout';
+import { useSpawnPoint } from './useSpawnPoint';
 
 const pinStyleOptions: { style: Mission['pinStyle']; label: string }[] = [
 	{ style: 'initials', label: 'Initials' },
@@ -28,6 +29,7 @@ interface MapTabProps {
 
 export function MapTab({ mission, animateReveals, onChange }: MapTabProps) {
 	const placeRef = useRef<HTMLFieldSetElement>(null);
+	const spawnPoint = useSpawnPoint((place) => onChange({ place }));
 
 	function bringPlaceUnderTheTabs() {
 		if (!isPhoneLayout()) return;
@@ -42,11 +44,21 @@ export function MapTab({ mission, animateReveals, onChange }: MapTabProps) {
 					<div className="two-columns">
 						<button
 							type="button"
-							className="option-button"
-							aria-pressed={mission.place === null}
-							onClick={() => onChange({ place: null })}
+							className="option-button spawn-point-button"
+							aria-pressed={mission.place?.name === spawnPointName}
+							disabled={spawnPoint.locating === 'locating'}
+							onClick={spawnPoint.locate}
 						>
-							Drawn map
+							<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="2.2"
+									strokeLinecap="round"
+								/>
+							</svg>
+							{spawnPoint.locating === 'locating' ? 'Finding you…' : 'Spawn point'}
 						</button>
 						<button
 							type="button"
@@ -61,6 +73,11 @@ export function MapTab({ mission, animateReveals, onChange }: MapTabProps) {
 						onFound={(place) => onChange({ place })}
 						onSearchStart={bringPlaceUnderTheTabs}
 					/>
+					{spawnPoint.locating === 'failed' && (
+						<p className="note" role="status">
+							Couldn't find you. Allow location access for this site, or search for a place.
+						</p>
+					)}
 					{mission.place !== null && <p className="note">Showing {mission.place.name}</p>}
 				</div>
 			</fieldset>

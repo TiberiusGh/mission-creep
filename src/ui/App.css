@@ -372,6 +372,11 @@ button:focus-visible,
 	color: var(--on-accent);
 }
 
+.spawn-point-button {
+	flex-direction: row;
+	gap: 8px;
+}
+
 .primary-button {
 	min-height: 50px;
 	background: var(--accent);

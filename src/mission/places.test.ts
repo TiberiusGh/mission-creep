@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { randomPlaceOtherThan, randomPlaces } from './places';
+import { randomPlaceOtherThan, randomPlaces, spawnPointAt, spawnPointName } from './places';
 
 describe('randomPlaceOtherThan', () => {
 	it('picks one of the hand-picked places', () => {
@@ -19,5 +19,15 @@ describe('randomPlaceOtherThan', () => {
 			expect(Math.abs(place.latitude)).toBeLessThanOrEqual(85);
 			expect(Math.abs(place.longitude)).toBeLessThanOrEqual(180);
 		}
+	});
+});
+
+describe('spawnPointAt', () => {
+	it('keeps the exact coordinates and names the place as the spawn point', () => {
+		expect(spawnPointAt({ latitude: 59.329323, longitude: 18.068581 })).toEqual({
+			name: spawnPointName,
+			latitude: 59.329323,
+			longitude: 18.068581
+		});
 	});
 });
