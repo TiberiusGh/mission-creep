@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { routeFor } from './index';
+import { describe, expect, it, vi } from 'vitest';
+import { handleRequest, routeFor } from './index';
 import { createInvite, readInvite, readInvitePhoto, type InviteBindings } from './invites';
 
 interface StoredInvite {
@@ -160,5 +160,40 @@ describe('routeFor', () => {
 		expect(routeFor('GET', '/api/invites')).toEqual({ action: 'none' });
 		expect(routeFor('DELETE', `/api/invites/${code}`)).toEqual({ action: 'none' });
 		expect(routeFor('GET', '/api/invites/1')).toEqual({ action: 'none' });
+	});
+});
+
+describe('when something fails', () => {
+	const code = 'k3Fq9xT2pLmZa8Rw0bYc1Q';
+	const brokenBindings = {
+		DB: {
+			prepare() {
+				throw new Error('D1_ERROR: no such table: invites');
+			}
+		},
+		INVITE_CREATION_LIMIT: { limit: async () => ({ success: true }) }
+	} as unknown as InviteBindings;
+
+	it('answers 500 and logs one line with the action and the error', async () => {
+		const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const request = new Request(`https://mission-creep.example/api/invites/${code}`);
+
+		const response = await handleRequest(request, brokenBindings);
+
+		expect(response.status).toBe(500);
+		expect(logError).toHaveBeenCalledTimes(1);
+		expect(logError).toHaveBeenCalledWith('The invite API failed (read)', expect.any(Error));
+		logError.mockRestore();
+	});
+
+	it('logs nothing for an ordinary refusal', async () => {
+		const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const request = new Request('https://mission-creep.example/api/invites/nope');
+
+		const response = await handleRequest(request, brokenBindings);
+
+		expect(response.status).toBe(404);
+		expect(logError).not.toHaveBeenCalled();
+		logError.mockRestore();
 	});
 });
