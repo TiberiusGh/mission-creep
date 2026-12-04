@@ -38,6 +38,7 @@ const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
 const mapIconShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 3, offsetY: 1 };
 const mapIconEdge = { color: 'rgba(14, 16, 22, 0.45)', width: 1.4 };
+const accentBarEdge = { color: '#0E1016', width: 0.8 };
 
 export function drawMission(
 	context: CanvasRenderingContext2D,
@@ -168,16 +169,10 @@ function drawInfoBox(
 	const { box } = infoBox;
 	context.save();
 	applyShadow(context, infoBoxShadow, scale);
-	fillRoundedRectangle(context, box, infoBox.radius, fadingPanel(context, box));
+	context.fillStyle = fadingPanel(context, box);
+	context.fillRect(box.x, box.y, box.width, box.height);
 	context.restore();
-
-	context.save();
-	context.beginPath();
-	context.roundRect(box.x, box.y, box.width, box.height, infoBox.radius);
-	context.clip();
-	context.fillStyle = accent;
-	context.fillRect(box.x, box.y, box.width, infoBox.barHeight);
-	context.restore();
+	drawAccentBar(context, box, infoBox.barHeight, accent);
 
 	drawPortrait(context, infoBox, accent, portrait);
 	drawTextBlock(context, infoBox.title);
@@ -188,6 +183,19 @@ function drawInfoBox(
 	drawTextBlock(context, infoBox.briefing);
 }
 
+function drawAccentBar(
+	context: CanvasRenderingContext2D,
+	box: Rectangle,
+	height: number,
+	accent: string
+) {
+	const edge = accentBarEdge.width;
+	context.fillStyle = accentBarEdge.color;
+	context.fillRect(box.x, box.y, box.width, height);
+	context.fillStyle = accent;
+	context.fillRect(box.x + edge, box.y + edge, box.width - edge * 2, height - edge * 2);
+}
+
 function drawPortrait(
 	context: CanvasRenderingContext2D,
 	infoBox: InfoBoxLayout,
@@ -196,14 +204,15 @@ function drawPortrait(
 ) {
 	const area = infoBox.portrait;
 	if (portrait === null) {
-		fillRoundedRectangle(context, area, infoBox.portraitRadius, accent);
+		context.fillStyle = accent;
+		context.fillRect(area.x, area.y, area.width, area.height);
 		drawMark(context, infoBox.portraitMark);
 		return;
 	}
 	const crop = centeredSquareCrop(portrait.width, portrait.height);
 	context.save();
 	context.beginPath();
-	context.roundRect(area.x, area.y, area.width, area.height, infoBox.portraitRadius);
+	context.rect(area.x, area.y, area.width, area.height);
 	context.clip();
 	context.drawImage(
 		portrait,
