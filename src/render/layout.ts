@@ -1,6 +1,7 @@
 import { watermarkText } from '../config';
 import { textColorOnAccent } from '../lib/contrast';
 import { wrapText } from '../lib/wrapText';
+import type { Cheat } from '../mission/cheats';
 import { formatSizes, type Mission, type MissionFormat } from '../mission/mission';
 import { iconGridSize, markerBadgeBodyCentreY, type IconName } from './icons';
 import { iconsAroundThePin, seedFor, type PlacedIcon } from './mapMarks';
@@ -50,7 +51,7 @@ interface TextLine {
 
 export interface TextBlock {
 	style: TextStyle;
-	align: 'left' | 'center';
+	align: 'left' | 'center' | 'right';
 	baseline: 'middle' | 'alphabetic';
 	lines: TextLine[];
 }
@@ -87,6 +88,13 @@ export interface MapIcon {
 	glyphColor: string;
 }
 
+export type HudIconName = 'bank' | 'cash' | 'star';
+
+export interface HudLayout {
+	icons: { name: HudIconName; area: Rectangle }[];
+	amounts: TextBlock | null;
+}
+
 export interface MissionLayout {
 	width: number;
 	height: number;
@@ -97,6 +105,7 @@ export interface MissionLayout {
 	pin: PinLayout;
 	infoBox: InfoBoxLayout;
 	watermark: { box: Rectangle; radius: number; text: TextBlock };
+	hud: HudLayout | null;
 }
 
 export interface DrawingFrame {
@@ -125,6 +134,23 @@ const watermarkHeight = 14;
 const watermarkClearance = watermarkMargin + watermarkHeight + 8;
 
 export const mapSourceSize = 800;
+
+const hudMargin = 12;
+const hudRowHeight = 28;
+const hudRowGap = 2;
+const hudIconGap = 5;
+const hudStarSize = 26;
+const hudStarGap = 2;
+export const wantedStars = 5;
+const hudAmountStyle: TextStyle = {
+	font: '700 26px "Barlow Condensed", sans-serif',
+	letterSpacing: 0.5,
+	color: '#FFFFFF'
+};
+export const paydayRows: { amount: string; icon: HudIconName }[] = [
+	{ amount: '$67 000', icon: 'bank' },
+	{ amount: '$4 200', icon: 'cash' }
+];
 
 const mapIconSize = 24;
 const occupiedPadding = 3;
@@ -201,7 +227,13 @@ function layoutOnFrame(
 	const pin = pinLayout(mission, frame);
 	const infoBox = infoBoxLayout(mission, frame, measure);
 	const watermark = watermarkLayout(frame, measure, mapFacts.credit);
-	const taken = [pinArea(pin), infoBox.box, watermark.box];
+	const hud = hudLayout(mission.cheat, frame);
+	const taken = [
+		pinArea(pin),
+		infoBox.box,
+		watermark.box,
+		...(hud === null ? [] : [hudArea(hud, measure)])
+	];
 	const mapIcons = mapIconsAroundThePin(mission, frame, taken, mapFacts.isLand);
 	return {
 		width: frame.width,
@@ -212,7 +244,8 @@ function layoutOnFrame(
 		mapIcons,
 		pin,
 		infoBox,
-		watermark
+		watermark,
+		hud
 	};
 }
 
@@ -233,8 +266,59 @@ export function layoutView(
 		mapIcons: [],
 		pin: pinLayout(mission, frame),
 		infoBox: infoBoxLayout(mission, frame, measure),
-		watermark: watermarkLayout(frame, measure, credit)
+		watermark: watermarkLayout(frame, measure, credit),
+		hud: hudLayout(mission.cheat, frame)
 	};
+}
+
+function hudLayout(cheat: Cheat | null, frame: DrawingFrame): HudLayout | null {
+	if (cheat === null) return null;
+	if (cheat === 'payday') return paydayHud(frame);
+	return wantedHud(frame);
+}
+
+function paydayHud(frame: DrawingFrame): HudLayout {
+	const iconCentreX = frame.width - hudMargin - hudRowHeight / 2;
+	const amountRight = frame.width - hudMargin - hudRowHeight - hudIconGap;
+	const rowCentre = (index: number) =>
+		hudMargin + hudRowHeight / 2 + index * (hudRowHeight + hudRowGap);
+	const icons = paydayRows.map((row, index) => ({
+		name: row.icon,
+		area: squareAround(iconCentreX, rowCentre(index), hudRowHeight)
+	}));
+	const lines = paydayRows.map((row, index) => ({
+		text: row.amount,
+		x: amountRight,
+		y: rowCentre(index)
+	}));
+	return { icons, amounts: textBlock(hudAmountStyle, 'right', lines) };
+}
+
+function wantedHud(frame: DrawingFrame): HudLayout {
+	const right = frame.width - hudMargin;
+	const icons = Array.from({ length: wantedStars }, (_, index) => {
+		const starsToTheRight = wantedStars - 1 - index;
+		const centreX = right - hudStarSize / 2 - starsToTheRight * (hudStarSize + hudStarGap);
+		return {
+			name: 'star' as const,
+			area: squareAround(centreX, hudMargin + hudStarSize / 2, hudStarSize)
+		};
+	});
+	return { icons, amounts: null };
+}
+
+function hudArea(hud: HudLayout, measure: MeasureText): Rectangle {
+	const amountLines = hud.amounts?.lines ?? [];
+	const amountLefts = amountLines.map((line) => line.x - measure(line.text, hudAmountStyle));
+	const left = Math.min(...hud.icons.map((icon) => icon.area.x), ...amountLefts);
+	const top = Math.min(...hud.icons.map((icon) => icon.area.y));
+	const right = Math.max(...hud.icons.map((icon) => icon.area.x + icon.area.width));
+	const bottom = Math.max(...hud.icons.map((icon) => icon.area.y + icon.area.height));
+	return { x: left, y: top, width: right - left, height: bottom - top };
+}
+
+function squareAround(centreX: number, centreY: number, size: number): Rectangle {
+	return { x: centreX - size / 2, y: centreY - size / 2, width: size, height: size };
 }
 
 function barlowCondensed(weight: 600 | 700, size: number): string {

@@ -1,3 +1,4 @@
+import type { Cheat } from './cheats';
 import type { Place } from './places';
 
 export type MissionFormat = 'story' | 'post' | 'wide';
@@ -27,6 +28,7 @@ export interface Mission {
 	accent: string;
 	mapTheme: MapTheme;
 	place: Place | null;
+	cheat: Cheat | null;
 }
 
 export const missionLimits = {
@@ -62,5 +64,6 @@ export const defaultMission: Mission = {
 	format: 'story',
 	accent: accentPresets[0].hex,
 	mapTheme: 'day',
-	place: null
+	place: null,
+	cheat: null
 };

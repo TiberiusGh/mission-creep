@@ -8,10 +8,18 @@ interface AboutPanelProps {
 	accent: string;
 	layout: ControllerLayout;
 	onBack: () => void;
+	focusBack?: boolean;
 	children: ReactNode;
 }
 
-export function AboutPanel({ titleId, accent, layout, onBack, children }: AboutPanelProps) {
+export function AboutPanel({
+	titleId,
+	accent,
+	layout,
+	onBack,
+	focusBack = true,
+	children
+}: AboutPanelProps) {
 	return (
 		<>
 			<div className="accent-bar" style={{ background: accent }} />
@@ -20,7 +28,7 @@ export function AboutPanel({ titleId, accent, layout, onBack, children }: AboutP
 					<h2 id={titleId} className="about-panel-title">
 						About
 					</h2>
-					<button type="button" className="map-prompt" autoFocus onClick={onBack}>
+					<button type="button" className="map-prompt" autoFocus={focusBack} onClick={onBack}>
 						Back
 						<ButtonGlyph button="right" layout={layout} />
 					</button>

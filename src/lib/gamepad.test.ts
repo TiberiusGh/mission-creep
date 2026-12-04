@@ -26,6 +26,10 @@ describe('pressedButtons', () => {
 		expect(pressedButtons(buttonsPressedAt(1, 2), [])).toEqual(new Set(['right', 'left']));
 	});
 
+	it('reads Select, which opens the cheat field', () => {
+		expect(pressedButtons(buttonsPressedAt(8), [])).toEqual(new Set(['select']));
+	});
+
 	it('reads the shoulder buttons and the D-pad', () => {
 		expect(pressedButtons(buttonsPressedAt(4, 5), [])).toEqual(
 			new Set(['leftShoulder', 'rightShoulder'])

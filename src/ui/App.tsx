@@ -7,10 +7,13 @@ import { portraitThumbnail } from '../render/portraitThumbnail';
 import './App.css';
 import { AboutButton } from './AboutButton';
 import { BrandIcon } from './BrandIcon';
+import { CheatEffects } from './CheatEffects';
 import { downloadFile, pngFile } from './imageFile';
 import { MissionForm } from './MissionForm';
 import { MissionPreview } from './MissionPreview';
+import { isPhoneLayout } from './phoneLayout';
 import { SiteFooter } from './SiteFooter';
+import { useCheats } from './useCheats';
 
 interface Portrait {
 	image: ImageBitmap;
@@ -25,6 +28,9 @@ export function App() {
 	const [pictureExpanded, setPictureExpanded] = useState(false);
 	const [canShareFiles] = useState(browserCanShareFiles);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const phoneAboutDialog = useRef<HTMLDialogElement>(null);
+	const footerAboutDialog = useRef<HTMLDialogElement>(null);
+	const { lastEvent, enterCheat } = useCheats(mission.cheat, (cheat) => updateMission({ cheat }));
 	useOnScrollDown(pictureExpanded, () => changePictureExpanded(false));
 
 	function updateMission(changes: Partial<Mission>) {
@@ -41,6 +47,13 @@ export function App() {
 	function replacePortrait(next: Portrait | null) {
 		if (portrait !== null) URL.revokeObjectURL(portrait.thumbnailUrl);
 		setPortrait(next);
+	}
+
+	function openCheatField() {
+		const dialog = isPhoneLayout() ? phoneAboutDialog.current : footerAboutDialog.current;
+		if (dialog === null) return;
+		dialog.showModal();
+		dialog.querySelector<HTMLInputElement>('.cheat-field input')?.focus();
 	}
 
 	function changePictureExpanded(expanded: boolean) {
@@ -73,7 +86,11 @@ export function App() {
 					<BrandIcon size={26} />
 					<span className="brand-name">Mission Creep</span>
 				</div>
-				<AboutButton />
+				<AboutButton
+					dialogRef={phoneAboutDialog}
+					activeCheat={mission.cheat}
+					onCheat={enterCheat}
+				/>
 			</header>
 
 			<main className={pictureExpanded ? 'workspace is-picture-expanded' : 'workspace'}>
@@ -90,6 +107,7 @@ export function App() {
 					canShare={canShareFiles}
 					onShare={share}
 					onDownload={download}
+					onOpenCheatField={openCheatField}
 				/>
 				<MissionPreview
 					mission={mission}
@@ -98,7 +116,13 @@ export function App() {
 				/>
 			</main>
 
-			<SiteFooter accent={mission.accent} />
+			<SiteFooter
+				accent={mission.accent}
+				aboutDialogRef={footerAboutDialog}
+				activeCheat={mission.cheat}
+				onCheat={enterCheat}
+			/>
+			<CheatEffects lastEvent={lastEvent} />
 		</div>
 	);
 }

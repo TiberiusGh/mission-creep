@@ -953,3 +953,153 @@ button:focus-visible,
 		translate: 0 100%;
 	}
 }
+
+.cheat-field {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 4px 0 8px;
+}
+
+.cheat-field input {
+	flex: 1 1 160px;
+	min-height: 40px;
+	padding: 0 12px;
+	background: #0e1016;
+	border: 1px solid var(--field-border);
+	border-radius: 2px;
+	color: var(--text);
+	font: 700 18px var(--display-font);
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.cheat-field input::placeholder {
+	color: var(--muted);
+	letter-spacing: 0.5px;
+	text-transform: none;
+}
+
+.cheat-field button {
+	min-height: 40px;
+	padding: 0 16px;
+	background: var(--accent);
+	border: 0;
+	border-radius: 2px;
+	color: var(--on-accent);
+	font: 700 16px var(--display-font);
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.cheat-field-reply {
+	flex-basis: 100%;
+	min-height: 1.5em;
+	margin: 0;
+	color: var(--text);
+}
+
+.cheat-effects {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	pointer-events: none;
+}
+
+.cheat-toast {
+	position: absolute;
+	top: 74px;
+	left: 16px;
+	margin: 0;
+	color: #ffffff;
+	font: 700 22px/1 var(--display-font);
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	text-shadow:
+		-1.5px -1.5px 0 #0e1016,
+		1.5px -1.5px 0 #0e1016,
+		-1.5px 1.5px 0 #0e1016,
+		1.5px 1.5px 0 #0e1016,
+		0 0 4px rgba(14, 16, 22, 0.9);
+	animation: cheat-show-then-fade 2.8s ease forwards;
+}
+
+.cheat-toast small {
+	display: block;
+	margin-bottom: 2px;
+	color: #f27a3a;
+	font-size: 15px;
+	letter-spacing: 2px;
+}
+
+.fbi-lights {
+	position: absolute;
+	inset: 0;
+	animation:
+		fbi-flash 0.6s step-end infinite,
+		cheat-show-then-fade 4.5s ease forwards;
+}
+
+.fbi-banner {
+	position: absolute;
+	top: 58%;
+	right: 0;
+	left: 0;
+	padding: 12px 18px 14px;
+	background: rgba(14, 16, 22, 0.88);
+	border-top: 3px solid #e5484d;
+	border-bottom: 3px solid #4678ff;
+	color: #ffffff;
+	text-align: center;
+	animation: cheat-show-then-fade 4.5s ease forwards;
+}
+
+.fbi-banner b {
+	display: block;
+	font: 700 26px/1.05 var(--display-font);
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+.fbi-banner span {
+	display: block;
+	margin-top: 6px;
+	color: #c9ceda;
+	font: 500 14px var(--body-font);
+}
+
+@keyframes cheat-show-then-fade {
+	0% {
+		opacity: 0;
+	}
+	8%,
+	80% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes fbi-flash {
+	0% {
+		box-shadow:
+			inset 30px 0 50px -12px rgba(229, 72, 77, 0.8),
+			inset -30px 0 50px -12px rgba(70, 120, 255, 0.8);
+	}
+	50% {
+		box-shadow:
+			inset 30px 0 50px -12px rgba(70, 120, 255, 0.8),
+			inset -30px 0 50px -12px rgba(229, 72, 77, 0.8);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fbi-lights {
+		box-shadow:
+			inset 30px 0 50px -12px rgba(229, 72, 77, 0.8),
+			inset -30px 0 50px -12px rgba(70, 120, 255, 0.8);
+		animation: cheat-show-then-fade 4.5s ease forwards;
+	}
+}

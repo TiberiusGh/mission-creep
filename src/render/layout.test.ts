@@ -242,3 +242,56 @@ describe('layoutView', () => {
 		expect(layout.infoBox.box.x).toBeGreaterThan(124);
 	});
 });
+
+describe('the cheat HUD', () => {
+	it('is missing without a cheat', () => {
+		expect(layoutMission(missionIn('story'), halfEmPerCharacter, everywhereLand).hud).toBeNull();
+	});
+
+	it.each(formats)(
+		'PAYDAY puts two money rows of the same size in the top right of %s',
+		(format) => {
+			const layout = layoutMission(
+				missionIn(format, { cheat: 'payday' }),
+				halfEmPerCharacter,
+				everywhereLand
+			);
+			const hud = layout.hud;
+			expect(hud?.amounts?.lines.map((line) => line.text)).toEqual(['$67 000', '$4 200']);
+			expect(hud?.icons.map((icon) => icon.name)).toEqual(['bank', 'cash']);
+			const [bank, cash] = hud?.icons ?? [];
+			expect(bank.area.height).toBe(cash.area.height);
+			for (const icon of hud?.icons ?? []) {
+				expect(isInside(icon.area, layout.width, layout.height)).toBe(true);
+				expect(icon.area.y).toBeLessThan(layout.height / 4);
+			}
+			for (const line of hud?.amounts?.lines ?? []) expect(line.x).toBeLessThan(bank.area.x);
+		}
+	);
+
+	it('FBI puts five stars in a row in the top right, and no money', () => {
+		const layout = layoutMission(
+			missionIn('story', { cheat: 'fbi' }),
+			halfEmPerCharacter,
+			everywhereLand
+		);
+		const stars = layout.hud?.icons ?? [];
+		expect(stars).toHaveLength(5);
+		expect(new Set(stars.map((star) => star.area.y)).size).toBe(1);
+		expect(layout.hud?.amounts).toBeNull();
+		for (const star of stars) expect(isInside(star.area, layout.width, layout.height)).toBe(true);
+	});
+
+	it('keeps the map icons clear of the HUD', () => {
+		const layout = layoutMission(
+			missionIn('story', { cheat: 'payday' }),
+			halfEmPerCharacter,
+			everywhereLand
+		);
+		for (const mapIcon of layout.mapIcons) {
+			for (const hudIcon of layout.hud?.icons ?? []) {
+				expect(overlaps(mapIcon.badge, hudIcon.area)).toBe(false);
+			}
+		}
+	});
+});

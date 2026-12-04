@@ -1,5 +1,7 @@
 import { iconGridSize, iconPaths, markerBadgePath, type IconName } from './icons';
 import type {
+	HudIconName,
+	HudLayout,
 	InfoBoxLayout,
 	MapIcon,
 	Mark,
@@ -9,9 +11,12 @@ import type {
 	TextBlock
 } from './layout';
 
+export type HudIcons = Record<HudIconName, CanvasImageSource>;
+
 interface MissionImages {
 	map: CanvasImageSource;
 	portrait: ImageBitmap | null;
+	hudIcons: HudIcons | null;
 }
 
 interface Shadow {
@@ -35,6 +40,7 @@ const pinOuterRing = {
 	gapAngle: 0.45
 };
 const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
+const hudAmountOutline = { color: 'rgba(14, 16, 22, 0.9)', width: 3.5 };
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
 const mapIconShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 3, offsetY: 1 };
 const mapIconEdge = { color: 'rgba(14, 16, 22, 0.45)', width: 1.4 };
@@ -52,7 +58,17 @@ export function drawMission(
 	drawPin(context, layout.pin, accent, layout.scale);
 	drawInfoBox(context, layout.infoBox, accent, images.portrait, layout.scale);
 	drawWatermark(context, layout.watermark);
+	if (layout.hud !== null && images.hudIcons !== null)
+		drawHud(context, layout.hud, images.hudIcons);
 	context.restore();
+}
+
+function drawHud(context: CanvasRenderingContext2D, hud: HudLayout, icons: HudIcons) {
+	for (const icon of hud.icons) {
+		const { x, y, width, height } = icon.area;
+		context.drawImage(icons[icon.name], x, y, width, height);
+	}
+	if (hud.amounts !== null) drawTextBlockWithOutline(context, hud.amounts, hudAmountOutline);
 }
 
 function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: CanvasImageSource) {

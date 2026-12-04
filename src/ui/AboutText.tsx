@@ -1,6 +1,14 @@
 import { authorProfileUrl, contactEmail } from '../config';
+import type { Cheat } from '../mission/cheats';
+import { CheatCodesAbout } from './CheatCodesAbout';
 
-export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3' }) {
+interface AboutTextProps {
+	headingLevel: 'h2' | 'h3';
+	activeCheat: Cheat | null;
+	onCheat: (cheat: Cheat) => void;
+}
+
+export function AboutText({ headingLevel: Heading, activeCheat, onCheat }: AboutTextProps) {
 	return (
 		<>
 			<Heading className="about-heading">What this is</Heading>
@@ -42,6 +50,7 @@ export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3'
 				identifying you. Its script loads from static.cloudflareinsights.com; ad blockers often
 				block it, and the site works the same.
 			</p>
+			<CheatCodesAbout headingLevel={Heading} activeCheat={activeCheat} onCheat={onCheat} />
 			<Heading className="about-heading">Credits</Heading>
 			<p>
 				Maps:{' '}
@@ -58,7 +67,8 @@ export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3'
 				. When they can't load, an original drawn map stands in.
 			</p>
 			<p className="about-small-print">
-				Not affiliated with Rockstar Games or Take-Two Interactive.
+				Not affiliated with Rockstar Games or Take-Two Interactive. The cheat code icons are ©
+				Rockstar Games.
 			</p>
 		</>
 	);
