@@ -366,7 +366,7 @@ function mapDot(x: number, y: number, colourRoll: number): MapDot {
 	};
 }
 
-export function squareColour(roll: number): string {
+function squareColour(roll: number): string {
 	if (roll < 0.7) return mapDotColors.peach;
 	if (roll < 0.9) return mapDotColors.green;
 	return mapDotColors.blue;
