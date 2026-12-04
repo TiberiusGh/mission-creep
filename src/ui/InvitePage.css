@@ -449,3 +449,7 @@
 .has-cheat-hud .maplibregl-ctrl-top-right {
 	top: 70px;
 }
+
+.invite .cheat-effects {
+	z-index: 4;
+}
