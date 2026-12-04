@@ -823,6 +823,41 @@
 			"w": 1191,
 			"h": 420,
 			"title": "Chosen · square card and portrait, a 4.5-unit bar with a 0.8 black border inside"
+		},
+		"NotFoundToday.dc.html": {
+			"x": 0,
+			"y": 39810,
+			"w": 390,
+			"h": 844,
+			"title": "Today · a plain message and a button"
+		},
+		"NotFoundFailed.dc.html": {
+			"x": 470,
+			"y": 39810,
+			"w": 390,
+			"h": 844,
+			"title": "1 · MISSION FAILED over the blurred map"
+		},
+		"NotFoundSeized.dc.html": {
+			"x": 940,
+			"y": 39810,
+			"w": 390,
+			"h": 844,
+			"title": "2 · Seized by the Federal Bureau of Invitations"
+		},
+		"NotFoundPreset.dc.html": {
+			"x": 1410,
+			"y": 39810,
+			"w": 390,
+			"h": 844,
+			"title": "3 · A preset mission instead, with a banner"
+		},
+		"NotFoundOffMap.dc.html": {
+			"x": 1880,
+			"y": 39810,
+			"w": 390,
+			"h": 844,
+			"title": "4 · Off the map (for unknown pages like /asdf)"
 		}
 	},
 	"order": [
@@ -934,7 +969,12 @@
 		"CornerToday.dc.html",
 		"CornerCard.dc.html",
 		"CornerAll.dc.html",
-		"CornerChosen.dc.html"
+		"CornerChosen.dc.html",
+		"NotFoundToday.dc.html",
+		"NotFoundFailed.dc.html",
+		"NotFoundSeized.dc.html",
+		"NotFoundPreset.dc.html",
+		"NotFoundOffMap.dc.html"
 	],
 	"notes": {
 		"title": {
@@ -1111,6 +1151,13 @@
 			"text": "The card: square corners instead of rounded",
 			"kind": "title1",
 			"maxW": 1591
+		},
+		"notFoundTitle": {
+			"x": 0,
+			"y": 39530,
+			"text": "404 pages (#92): which one?",
+			"kind": "title1",
+			"maxW": 2750
 		}
 	},
 	"designSystems": []
