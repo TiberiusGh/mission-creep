@@ -858,6 +858,90 @@
 			"w": 390,
 			"h": 844,
 			"title": "4 · Off the map (for unknown pages like /asdf)"
+		},
+		"PreviewChat.dc.html": {
+			"x": 0,
+			"y": 41234,
+			"w": 860,
+			"h": 987,
+			"title": "A · An invite link in a chat app: text only, with the initials, with a picture"
+		},
+		"PreviewPhone.dc.html": {
+			"x": 940,
+			"y": 41234,
+			"w": 390,
+			"h": 844,
+			"title": "B · The same invite link in a phone messenger"
+		},
+		"PreviewFeed.dc.html": {
+			"x": 1410,
+			"y": 41234,
+			"w": 600,
+			"h": 515,
+			"title": "C · The site link in a social feed post"
+		},
+		"PreviewBroken.dc.html": {
+			"x": 2090,
+			"y": 41234,
+			"w": 860,
+			"h": 1221,
+			"title": "D · A broken invite link: the link decides which 404 version"
+		},
+		"SitePreviewTitle.dc.html": {
+			"x": 0,
+			"y": 43035,
+			"w": 1240,
+			"h": 1251,
+			"title": "A · Title card: the name over the night map"
+		},
+		"SitePreviewShowcase.dc.html": {
+			"x": 1320,
+			"y": 43035,
+			"w": 1240,
+			"h": 1251,
+			"title": "B · Showcase: three real Story images"
+		},
+		"SitePreviewPhone.dc.html": {
+			"x": 2640,
+			"y": 43035,
+			"w": 1240,
+			"h": 1251,
+			"title": "C · On the phone: an invite page with the game prompts"
+		},
+		"SitePreviewBriefing.dc.html": {
+			"x": 3960,
+			"y": 43035,
+			"w": 1240,
+			"h": 1251,
+			"title": "D · Mission briefing, cleared by the Federal Bureau of Invitations"
+		},
+		"SitePreviewPhoneMissions.dc.html": {
+			"x": 0,
+			"y": 44866,
+			"w": 1200,
+			"h": 630,
+			"title": "C1 · Missions available: three presets with their tag lines"
+		},
+		"SitePreviewPhoneTip.dc.html": {
+			"x": 1280,
+			"y": 44866,
+			"w": 1200,
+			"h": 630,
+			"title": "C2 · A loading-screen tip"
+		},
+		"SitePreviewPhoneSteps.dc.html": {
+			"x": 2560,
+			"y": 44866,
+			"w": 1200,
+			"h": 630,
+			"title": "C3 · Three steps"
+		},
+		"SitePreviewPhoneStamp.dc.html": {
+			"x": 3840,
+			"y": 44866,
+			"w": 1200,
+			"h": 630,
+			"title": "C4 · One line, and the FBI stamp"
 		}
 	},
 	"order": [
@@ -974,7 +1058,19 @@
 		"NotFoundFailed.dc.html",
 		"NotFoundSeized.dc.html",
 		"NotFoundPreset.dc.html",
-		"NotFoundOffMap.dc.html"
+		"NotFoundOffMap.dc.html",
+		"PreviewChat.dc.html",
+		"PreviewPhone.dc.html",
+		"PreviewFeed.dc.html",
+		"PreviewBroken.dc.html",
+		"SitePreviewTitle.dc.html",
+		"SitePreviewShowcase.dc.html",
+		"SitePreviewPhone.dc.html",
+		"SitePreviewBriefing.dc.html",
+		"SitePreviewPhoneMissions.dc.html",
+		"SitePreviewPhoneTip.dc.html",
+		"SitePreviewPhoneSteps.dc.html",
+		"SitePreviewPhoneStamp.dc.html"
 	],
 	"notes": {
 		"title": {
@@ -1158,6 +1254,27 @@
 			"text": "404 pages (#92): which one?",
 			"kind": "title1",
 			"maxW": 2750
+		},
+		"previewMocksTitle": {
+			"x": 0,
+			"y": 40954,
+			"text": "Link previews (#95): how they would look",
+			"kind": "title1",
+			"maxW": 3430
+		},
+		"sitePreviewTitle": {
+			"x": 0,
+			"y": 42755,
+			"text": "The site's own link preview (#95): which picture?",
+			"kind": "title1",
+			"maxW": 5680
+		},
+		"sitePreviewCTitle": {
+			"x": 0,
+			"y": 44586,
+			"text": "Option C, with something else under the name",
+			"kind": "title1",
+			"maxW": 5520
 		}
 	},
 	"designSystems": []
