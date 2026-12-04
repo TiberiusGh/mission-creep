@@ -683,6 +683,146 @@
 			"w": 374,
 			"h": 120,
 			"title": "Radar ping"
+		},
+		"NightToday.dc.html": {
+			"x": 0,
+			"y": 31912,
+			"w": 1279,
+			"h": 844,
+			"title": "Night map today: Story, invite page, zoomed out"
+		},
+		"NightProposal.dc.html": {
+			"x": 1359,
+			"y": 31912,
+			"w": 1279,
+			"h": 844,
+			"title": "The proposal as written: near-white roads, violet water, HUD labels at 60 %"
+		},
+		"NightTuned.dc.html": {
+			"x": 2718,
+			"y": 31912,
+			"w": 1279,
+			"h": 844,
+			"title": "Toned down: light grey-violet roads, violet motorway kept, HUD labels at 75 %"
+		},
+		"NightCloseups.dc.html": {
+			"x": 4077,
+			"y": 31912,
+			"w": 942,
+			"h": 858,
+			"title": "Close-ups: under the card, and labels zoomed out (today, proposal, toned down)"
+		},
+		"CardToday.dc.html": {
+			"x": 0,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "Today"
+		},
+		"CardLeftRule.dc.html": {
+			"x": 575,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "1a · No top bar: a 2 px accent rule on the left"
+		},
+		"CardEyebrow.dc.html": {
+			"x": 1150,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "1b · No top bar: a small MISSION label above the title"
+		},
+		"CardFade78.dc.html": {
+			"x": 1725,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "2a · Fade kept, far side 78 % instead of 62 %"
+		},
+		"CardFlat.dc.html": {
+			"x": 2300,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "2b · No fade: flat 86 % with a 6 px blur behind"
+		},
+		"CardShadow.dc.html": {
+			"x": 2875,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "3 · A flat shadow instead of a floating one"
+		},
+		"CardMeta.dc.html": {
+			"x": 3450,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "4 · A meta row: PLACE / MIAMI BEACH"
+		},
+		"CardBreathe.dc.html": {
+			"x": 4025,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "5 · More padding, 13 px briefing at 1.5"
+		},
+		"CardPortrait.dc.html": {
+			"x": 4600,
+			"y": 33350,
+			"w": 495,
+			"h": 420,
+			"title": "6 · 40 px portrait, light border; dark placeholder with an accent edge"
+		},
+		"CardTogetherToday.dc.html": {
+			"x": 0,
+			"y": 34350,
+			"w": 660,
+			"h": 560,
+			"title": "Today"
+		},
+		"CardAllLeftRule.dc.html": {
+			"x": 740,
+			"y": 34350,
+			"w": 660,
+			"h": 560,
+			"title": "All together, with the left rule (1a + 2b + 3 + 4 + 5 + 6)"
+		},
+		"CardAllEyebrow.dc.html": {
+			"x": 1480,
+			"y": 34350,
+			"w": 660,
+			"h": 560,
+			"title": "All together, with the MISSION label (1b + 2b + 3 + 4 + 5 + 6)"
+		},
+		"CornerToday.dc.html": {
+			"x": 0,
+			"y": 35490,
+			"w": 1191,
+			"h": 420,
+			"title": "A · Today: 2 px rounded card and portrait"
+		},
+		"CornerCard.dc.html": {
+			"x": 0,
+			"y": 35990,
+			"w": 1191,
+			"h": 420,
+			"title": "B · Square card, portrait still rounded"
+		},
+		"CornerAll.dc.html": {
+			"x": 0,
+			"y": 36490,
+			"w": 1191,
+			"h": 420,
+			"title": "C · Square card and square portrait"
+		},
+		"CornerChosen.dc.html": {
+			"x": 0,
+			"y": 36990,
+			"w": 1191,
+			"h": 420,
+			"title": "Chosen · square card and portrait, a 4.5-unit bar with a 0.8 black border inside"
 		}
 	},
 	"order": [
@@ -774,7 +914,27 @@
 		"SpawnIconPlayer.dc.html",
 		"SpawnIconPin.dc.html",
 		"SpawnIconRespawn.dc.html",
-		"SpawnIconRadar.dc.html"
+		"SpawnIconRadar.dc.html",
+		"NightToday.dc.html",
+		"NightProposal.dc.html",
+		"NightTuned.dc.html",
+		"NightCloseups.dc.html",
+		"CardToday.dc.html",
+		"CardLeftRule.dc.html",
+		"CardEyebrow.dc.html",
+		"CardFade78.dc.html",
+		"CardFlat.dc.html",
+		"CardShadow.dc.html",
+		"CardMeta.dc.html",
+		"CardBreathe.dc.html",
+		"CardPortrait.dc.html",
+		"CardTogetherToday.dc.html",
+		"CardAllLeftRule.dc.html",
+		"CardAllEyebrow.dc.html",
+		"CornerToday.dc.html",
+		"CornerCard.dc.html",
+		"CornerAll.dc.html",
+		"CornerChosen.dc.html"
 	],
 	"notes": {
 		"title": {
@@ -923,6 +1083,34 @@
 			"text": "Spawn point: which icon? (#134)",
 			"kind": "title1",
 			"maxW": 3124
+		},
+		"nightValuesTitle": {
+			"x": 0,
+			"y": 31632,
+			"text": "Night map: roads as the lightest thing?",
+			"kind": "title1",
+			"maxW": 5499
+		},
+		"cardEachTitle": {
+			"x": 0,
+			"y": 33070,
+			"text": "The card: each suggested change on its own",
+			"kind": "title1",
+			"maxW": 5575
+		},
+		"cardTogetherTitle": {
+			"x": 0,
+			"y": 34070,
+			"text": "The card: all changes together",
+			"kind": "title1",
+			"maxW": 2620
+		},
+		"cornersTitle": {
+			"x": 0,
+			"y": 35210,
+			"text": "The card: square corners instead of rounded",
+			"kind": "title1",
+			"maxW": 1591
 		}
 	},
 	"designSystems": []
