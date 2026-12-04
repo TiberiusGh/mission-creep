@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { kilometresBetween } from '../mission/distance';
-import { iconsAroundThePin, worldwideIcons, type MarkArea } from './inviteMapMarks';
+import { iconsAroundThePin, worldwideIcons, type MarkArea } from './mapMarks';
 
 const pinZone = { x: 150, y: 200, width: 90, height: 90 };
 const everywhereLand: MarkArea = {

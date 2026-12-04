@@ -1,7 +1,6 @@
 import { iconGridSize, iconPaths, markerBadgePath, type IconName } from './icons';
 import type {
 	InfoBoxLayout,
-	MapDot,
 	MapIcon,
 	Mark,
 	MissionLayout,
@@ -39,7 +38,6 @@ const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
 const mapIconShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 3, offsetY: 1 };
 const mapIconEdge = { color: 'rgba(14, 16, 22, 0.45)', width: 1.4 };
-const mapDotEdge = { color: 'rgba(14, 16, 22, 0.75)', width: 0.9, radius: 1.2 };
 
 export function drawMission(
 	context: CanvasRenderingContext2D,
@@ -59,23 +57,9 @@ export function drawMission(
 function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: CanvasImageSource) {
 	context.drawImage(map, layout.map.x, layout.map.y, layout.map.width, layout.map.height);
 	drawTextBlock(context, layout.mapLabels);
-	for (const dot of layout.mapDots) {
-		drawMapDot(context, dot);
-	}
 	for (const icon of layout.mapIcons) {
 		drawMapIcon(context, icon, layout.scale);
 	}
-}
-
-function drawMapDot(context: CanvasRenderingContext2D, dot: MapDot) {
-	const { area } = dot;
-	context.beginPath();
-	context.roundRect(area.x, area.y, area.width, area.height, mapDotEdge.radius);
-	context.fillStyle = dot.color;
-	context.fill();
-	context.strokeStyle = mapDotEdge.color;
-	context.lineWidth = mapDotEdge.width;
-	context.stroke();
 }
 
 function drawMapIcon(context: CanvasRenderingContext2D, icon: MapIcon, scale: number) {
