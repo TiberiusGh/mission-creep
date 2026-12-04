@@ -183,6 +183,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 - GitHub Actions: lint, test, build and deploy on every push
 - Invites: a Cloudflare Worker (`worker/`) with a D1 database (`migrations/`) and Cloudflare's rate limiting binding. `@cloudflare/vite-plugin` runs both inside `pnpm dev`.
 - Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). A push to `main` goes to production, but only if lint, test and build pass. Pushes to other branches run the same checks without deploying.
+- Previews: every pull request gets its own Cloudflare Worker Preview at `pr-<number>-mission-creep.<subdomain>.workers.dev`, posted as a comment on the pull request and deleted when it closes. Previews use their own D1 database (`mission-creep-previews`, migrated through `wrangler.preview-migrations.jsonc`) and their own rate limit, so test invites never reach the real database ([ADR 0017](docs/adr/0017-a-preview-for-every-pull-request.md)).
 
 ### Conventions
 

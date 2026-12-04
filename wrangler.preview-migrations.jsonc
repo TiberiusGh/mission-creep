@@ -1,0 +1,11 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "mission-creep-previews",
+			"database_id": "4a92cabb-c8e3-47d4-b8d9-f033991c9509",
+			"migrations_dir": "migrations"
+		}
+	]
+}

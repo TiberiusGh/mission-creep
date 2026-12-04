@@ -4,7 +4,7 @@
 	"compatibility_date": "2026-11-27",
 	"main": "./worker/index.ts",
 	"workers_dev": true,
-	"preview_urls": false,
+	"preview_urls": true,
 	"observability": {
 		"logs": { "enabled": true, "invocation_logs": false }
 	},
@@ -26,5 +26,22 @@
 			"namespace_id": "1001",
 			"simple": { "limit": 20, "period": 60 }
 		}
-	]
+	],
+	"previews": {
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "mission-creep-previews",
+				"database_id": "4a92cabb-c8e3-47d4-b8d9-f033991c9509",
+				"migrations_dir": "migrations"
+			}
+		],
+		"ratelimits": [
+			{
+				"name": "INVITE_CREATION_LIMIT",
+				"namespace_id": "1002",
+				"simple": { "limit": 20, "period": 60 }
+			}
+		]
+	}
 }
