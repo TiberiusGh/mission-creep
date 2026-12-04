@@ -71,10 +71,8 @@ export interface PinLayout {
 
 export interface InfoBoxLayout {
 	box: Rectangle;
-	radius: number;
 	barHeight: number;
 	portrait: Rectangle;
-	portraitRadius: number;
 	portraitMark: Mark;
 	title: TextBlock;
 	tagLine: { icon: Rectangle; iconName: IconName; text: TextBlock } | null;
@@ -396,10 +394,8 @@ function infoBoxAt(
 
 	return {
 		box: { x: boxX, y: boxTop, width: boxWidth, height: boxBottom - boxTop },
-		radius: 2,
 		barHeight,
 		portrait: head.portrait,
-		portraitRadius: 2,
 		portraitMark: head.portraitMark,
 		title: head.title,
 		tagLine:
