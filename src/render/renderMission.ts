@@ -3,8 +3,11 @@ import { formatSizes, type MapTheme, type Mission, type MissionFormat } from '..
 import type { Place } from '../mission/places';
 import { drawMission } from './draw';
 import {
+	layoutLinkPreview,
 	layoutMission,
 	layoutView,
+	linkPreviewMapPlacement,
+	linkPreviewSize,
 	mapPlacement,
 	mapSourceSize,
 	type DrawingFrame,
@@ -90,6 +93,27 @@ export async function paintCapturedView(
 	drawMission(context, layout, mission.accent, { map: view.map, portrait });
 }
 
+export async function paintLinkPreview(
+	canvas: HTMLCanvasElement,
+	mission: Mission,
+	place: Place,
+	portrait: ImageBitmap | null
+): Promise<void> {
+	const { renderRealMap } = await import('./realMap');
+	const [image] = await Promise.all([
+		renderRealMap(place, linkPreviewMapPlacement(), mission.mapTheme),
+		loadFontsFor(mission)
+	]);
+	await document.fonts.ready;
+	const context = canvas.getContext('2d');
+	if (context === null) throw new Error('This browser cannot draw on a canvas.');
+	const facts = realMapFacts(image, mission.mapTheme);
+	const layout = layoutLinkPreview(mission, measureWith(context), facts);
+	canvas.width = linkPreviewSize.width;
+	canvas.height = linkPreviewSize.height;
+	drawMission(context, layout, mission.accent, { map: image, portrait });
+}
+
 async function loadMap(mission: Mission): Promise<MapAndFonts> {
 	const theme = mission.mapTheme;
 	if (mission.place === null) return { map: await loadDrawnMap(theme), realMapFailed: false };
@@ -122,18 +146,19 @@ function loadRealMap(place: Place, format: MissionFormat, theme: MapTheme): Prom
 	if (cached !== undefined) return cached;
 	const loading = import('./realMap')
 		.then(({ renderRealMap }) => renderRealMap(place, mapPlacement(format), theme))
-		.then((image) => ({
-			image,
-			facts: {
-				isLand: landOf(image),
-				placeNames: [],
-				placeNameColor: drawnMapPlaceNameColors[theme],
-				credit: realMapCredit
-			}
-		}));
+		.then((image) => ({ image, facts: realMapFacts(image, theme) }));
 	loading.catch(() => realMaps.delete(key));
 	realMaps.set(key, loading);
 	return loading;
+}
+
+function realMapFacts(image: CanvasImageSource, theme: MapTheme): MapFacts {
+	return {
+		isLand: landOf(image),
+		placeNames: [],
+		placeNameColor: drawnMapPlaceNameColors[theme],
+		credit: realMapCredit
+	};
 }
 
 function landOf(image: CanvasImageSource): IsLand {

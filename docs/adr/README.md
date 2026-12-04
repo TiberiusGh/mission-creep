@@ -19,6 +19,7 @@ Each file here records one decision that shapes the project: what we chose, what
 | [0013](0013-editor-keyboard-and-controller-navigation.md) | Keyboard and controller navigation in the editor | 2026-12-01 |
 | [0014](0014-log-only-the-invite-workers-errors.md) | Log only the invite Worker's errors | 2026-12-03 |
 | [0015](0015-open-on-a-real-place-with-spawn-point.md) | Open on a real place, with Spawn point instead of the drawn map | 2026-12-03 |
+| [0016](0016-link-previews-from-the-worker.md) | Link previews from the Worker, with a stored picture | 2026-12-04 |
 
 ## Adding a record
 

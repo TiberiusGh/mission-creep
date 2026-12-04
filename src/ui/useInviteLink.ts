@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { inviteMissionOf } from '../mission/invite';
 import { saveInvite, type SavedInvite } from '../mission/inviteRequests';
 import type { Mission } from '../mission/mission';
+import { linkPreviewOf } from './linkPreview';
 
 export type Creation = { state: 'saving' } | SavedInvite;
 
@@ -24,7 +25,8 @@ export function useInviteLink(mission: Mission, photo: Uint8Array | null) {
 		if (place === null || snapshot === null) return;
 		if (creation?.state === 'saving' || creation?.state === 'saved') return;
 		setLatest({ snapshot, photo, creation: { state: 'saving' } });
-		const saved = await saveInvite(mission, place, photo, window.location.href);
+		const preview = await linkPreviewOf(mission, place, photo);
+		const saved = await saveInvite(mission, place, photo, preview, window.location.href);
 		setLatest({ snapshot, photo, creation: saved });
 	}
 

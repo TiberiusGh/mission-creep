@@ -238,10 +238,11 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 				</p>
 				<h3 className="about-heading">Privacy</h3>
 				<p>
-					This invite's mission, place and photo are saved on Cloudflare so the link works. Anyone
-					with the link can see them. (If loading it fails, the error is logged and kept for seven
-					days, and Cloudflare may attach details from the request to it.) To have it deleted, email{' '}
-					<a href={`mailto:${contactEmail}`}>{contactEmail}</a> with its link.
+					This invite's mission, place, photo and its preview picture are saved on Cloudflare so the
+					link works. Anyone with the link can see them. (If loading it fails, the error is logged
+					and kept for seven days, and Cloudflare may attach details from the request to it.) To
+					have it deleted, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a> with its
+					link.
 				</p>
 				<p>"How far is it?" uses your location on this device only. It's never sent anywhere.</p>
 				<h3 className="about-heading">Credits</h3>
