@@ -1094,12 +1094,16 @@ button:focus-visible,
 	0% {
 		box-shadow:
 			inset 30px 0 50px -12px rgba(229, 72, 77, 0.8),
-			inset -30px 0 50px -12px rgba(70, 120, 255, 0.8);
+			inset 0 30px 50px -12px rgba(229, 72, 77, 0.8),
+			inset -30px 0 50px -12px rgba(70, 120, 255, 0.8),
+			inset 0 -30px 50px -12px rgba(70, 120, 255, 0.8);
 	}
 	50% {
 		box-shadow:
 			inset 30px 0 50px -12px rgba(70, 120, 255, 0.8),
-			inset -30px 0 50px -12px rgba(229, 72, 77, 0.8);
+			inset 0 30px 50px -12px rgba(70, 120, 255, 0.8),
+			inset -30px 0 50px -12px rgba(229, 72, 77, 0.8),
+			inset 0 -30px 50px -12px rgba(229, 72, 77, 0.8);
 	}
 }
 
@@ -1107,7 +1111,9 @@ button:focus-visible,
 	.fbi-lights {
 		box-shadow:
 			inset 30px 0 50px -12px rgba(229, 72, 77, 0.8),
-			inset -30px 0 50px -12px rgba(70, 120, 255, 0.8);
+			inset 0 30px 50px -12px rgba(229, 72, 77, 0.8),
+			inset -30px 0 50px -12px rgba(70, 120, 255, 0.8),
+			inset 0 -30px 50px -12px rgba(70, 120, 255, 0.8);
 		animation: none;
 	}
 }

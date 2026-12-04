@@ -41,7 +41,11 @@ const pinOuterRing = {
 };
 const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
 const hudAmountOutline = { color: 'rgba(14, 16, 22, 0.9)', width: 3.5 };
-const policeLights = { red: 'rgba(229, 72, 77, 0.8)', blue: 'rgba(70, 120, 255, 0.8)', reach: 44 };
+const policeLights = {
+	red: { solid: 'rgba(229, 72, 77, 0.8)', clear: 'rgba(229, 72, 77, 0)' },
+	blue: { solid: 'rgba(70, 120, 255, 0.8)', clear: 'rgba(70, 120, 255, 0)' },
+	reach: 44
+};
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
 const mapIconShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 3, offsetY: 1 };
 const mapIconEdge = { color: 'rgba(14, 16, 22, 0.45)', width: 1.4 };
@@ -68,16 +72,33 @@ export function drawMission(
 
 function drawPoliceLights(context: CanvasRenderingContext2D, width: number, height: number) {
 	const reach = policeLights.reach;
-	const red = context.createLinearGradient(0, 0, reach, 0);
-	red.addColorStop(0, policeLights.red);
-	red.addColorStop(1, 'rgba(229, 72, 77, 0)');
-	context.fillStyle = red;
-	context.fillRect(0, 0, reach, height);
-	const blue = context.createLinearGradient(width, 0, width - reach, 0);
-	blue.addColorStop(0, policeLights.blue);
-	blue.addColorStop(1, 'rgba(70, 120, 255, 0)');
-	context.fillStyle = blue;
-	context.fillRect(width - reach, 0, reach, height);
+	drawEdgeGlow(context, policeLights.red, { x: 0, y: 0, width: reach, height }, [0, 0, reach, 0]);
+	drawEdgeGlow(context, policeLights.red, { x: 0, y: 0, width, height: reach }, [0, 0, 0, reach]);
+	drawEdgeGlow(context, policeLights.blue, { x: width - reach, y: 0, width: reach, height }, [
+		width,
+		0,
+		width - reach,
+		0
+	]);
+	drawEdgeGlow(context, policeLights.blue, { x: 0, y: height - reach, width, height: reach }, [
+		0,
+		height,
+		0,
+		height - reach
+	]);
+}
+
+function drawEdgeGlow(
+	context: CanvasRenderingContext2D,
+	color: { solid: string; clear: string },
+	area: Rectangle,
+	[fromX, fromY, toX, toY]: [number, number, number, number]
+) {
+	const glow = context.createLinearGradient(fromX, fromY, toX, toY);
+	glow.addColorStop(0, color.solid);
+	glow.addColorStop(1, color.clear);
+	context.fillStyle = glow;
+	context.fillRect(area.x, area.y, area.width, area.height);
 }
 
 function drawHud(context: CanvasRenderingContext2D, hud: HudLayout, icons: HudIcons) {
