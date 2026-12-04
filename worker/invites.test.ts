@@ -158,6 +158,10 @@ describe('routeFor', () => {
 		expect(routeFor('POST', `/i/${code}`)).toEqual({ action: 'none' });
 	});
 
+	it('serves the editor at the root', () => {
+		expect(routeFor('GET', '/')).toEqual({ action: 'editor-page' });
+	});
+
 	it('answers addresses that match no file with the 404 page', () => {
 		expect(routeFor('GET', '/asdf')).toEqual({ action: 'missing-page' });
 		expect(routeFor('GET', '/api/nothing')).toEqual({ action: 'none' });

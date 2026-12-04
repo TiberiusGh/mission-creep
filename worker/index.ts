@@ -1,5 +1,6 @@
 import { isInviteCode } from '../src/mission/inviteCode';
 import { invitePage, missingPage } from './invitePage';
+import { movedAddress } from './movedAddress';
 import {
 	createInvite,
 	readInvite,
@@ -9,6 +10,7 @@ import {
 } from './invites';
 
 type Route =
+	| { action: 'editor-page' }
 	| { action: 'invite-page' }
 	| { action: 'missing-page' }
 	| { action: 'create' }
@@ -24,7 +26,10 @@ export default {
 } satisfies ExportedHandler<Env>;
 
 export async function handleRequest(request: Request, env: InviteBindings): Promise<Response> {
-	const route = routeFor(request.method, new URL(request.url).pathname);
+	const url = new URL(request.url);
+	const moved = movedAddress(request.method, url);
+	if (moved !== null) return Response.redirect(moved, 301);
+	const route = routeFor(request.method, url.pathname);
 	try {
 		return await respond(route, request, env);
 	} catch (error) {
@@ -34,6 +39,7 @@ export async function handleRequest(request: Request, env: InviteBindings): Prom
 }
 
 async function respond(route: Route, request: Request, env: InviteBindings): Promise<Response> {
+	if (route.action === 'editor-page') return env.ASSETS.fetch(request);
 	if (route.action === 'invite-page') return invitePage(request, env);
 	if (route.action === 'missing-page') return missingPage(request, env);
 	if (route.action === 'create') return createInvite(request, env);
@@ -56,6 +62,7 @@ export function routeFor(method: string, pathname: string): Route {
 }
 
 function pageRouteFor(pathname: string): Route {
+	if (pathname === '/') return { action: 'editor-page' };
 	if (pathname.startsWith('/i/')) return { action: 'invite-page' };
 	return { action: 'missing-page' };
 }
