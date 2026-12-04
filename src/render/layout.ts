@@ -374,7 +374,7 @@ function infoBoxAt(
 	boxTop: number,
 	measure: MeasureText
 ): InfoBoxLayout {
-	const barHeight = 3;
+	const barHeight = 4;
 	const contentX = boxX + infoBoxPadding.side;
 	const contentWidth = boxWidth - infoBoxPadding.side * 2;
 	const headTop = boxTop + barHeight + infoBoxPadding.top;
