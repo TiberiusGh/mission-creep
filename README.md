@@ -242,6 +242,12 @@ Every phase 1 must-have is built and live. What's next is in the open [issues](h
 
 ---
 
+## Security
+
+To report a security problem, see [SECURITY.md](SECURITY.md). The site also serves [`/.well-known/security.txt`](public/.well-known/security.txt); a monthly GitHub Action opens an issue a month before its `Expires` date.
+
+---
+
 ## Legal
 
 This is not legal advice. Mission Creep is an independent, fan-inspired project. It is not affiliated with, endorsed by or connected to Rockstar Games or Take-Two Interactive.
