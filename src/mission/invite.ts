@@ -1,4 +1,5 @@
 import { isRecord } from '../lib/isRecord';
+import { isCheat } from './cheats';
 import {
 	accentPresets,
 	defaultMission,
@@ -30,6 +31,7 @@ export function inviteMissionOf(mission: Mission, place: Place): InviteMission {
 		pinLabel: mission.pinLabel,
 		accent: mission.accent,
 		mapTheme: mission.mapTheme,
+		cheat: mission.cheat,
 		place: {
 			name: place.name,
 			latitude: roundedCoordinate(place.latitude),
@@ -53,7 +55,8 @@ export function inviteMissionFrom(contents: unknown): InviteMission | null {
 		pinLabel: textFrom(contents.pinLabel, missionLimits.pinLabel),
 		accent: oneOf(contents.accent, accentColours, defaultMission.accent),
 		mapTheme: oneOf(contents.mapTheme, mapThemes, defaultMission.mapTheme),
-		place
+		place,
+		cheat: isCheat(contents.cheat) ? contents.cheat : null
 	};
 }
 

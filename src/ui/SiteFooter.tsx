@@ -1,13 +1,19 @@
-import { useId, useRef, type MouseEvent, type RefObject } from 'react';
+import { useId, type MouseEvent, type RefObject } from 'react';
 import { authorProfileUrl } from '../config';
+import type { Cheat } from '../mission/cheats';
 import { AboutPanel } from './AboutPanel';
 import { AboutText } from './AboutText';
 import { BrandIcon } from './BrandIcon';
 import { useGamepad } from './useGamepad';
 
-export function SiteFooter({ accent }: { accent: string }) {
-	const aboutDialog = useRef<HTMLDialogElement>(null);
+interface SiteFooterProps {
+	accent: string;
+	aboutDialogRef: RefObject<HTMLDialogElement | null>;
+	activeCheat: Cheat | null;
+	onCheat: (cheat: Cheat) => void;
+}
 
+export function SiteFooter({ accent, aboutDialogRef, activeCheat, onCheat }: SiteFooterProps) {
 	return (
 		<footer className="status-bar">
 			<div className="status-bar-row">
@@ -19,7 +25,7 @@ export function SiteFooter({ accent }: { accent: string }) {
 					<button
 						type="button"
 						className="status-bar-link"
-						onClick={() => aboutDialog.current?.showModal()}
+						onClick={() => aboutDialogRef.current?.showModal()}
 					>
 						About
 					</button>
@@ -41,7 +47,12 @@ export function SiteFooter({ accent }: { accent: string }) {
 					</a>
 				</nav>
 			</div>
-			<AboutDialog dialogRef={aboutDialog} accent={accent} />
+			<AboutDialog
+				dialogRef={aboutDialogRef}
+				accent={accent}
+				activeCheat={activeCheat}
+				onCheat={onCheat}
+			/>
 		</footer>
 	);
 }
@@ -49,9 +60,11 @@ export function SiteFooter({ accent }: { accent: string }) {
 interface AboutDialogProps {
 	dialogRef: RefObject<HTMLDialogElement | null>;
 	accent: string;
+	activeCheat: Cheat | null;
+	onCheat: (cheat: Cheat) => void;
 }
 
-function AboutDialog({ dialogRef, accent }: AboutDialogProps) {
+function AboutDialog({ dialogRef, accent, activeCheat, onCheat }: AboutDialogProps) {
 	const layout = useGamepad(ignoreButton);
 	const titleId = useId();
 
@@ -68,7 +81,7 @@ function AboutDialog({ dialogRef, accent }: AboutDialogProps) {
 				layout={layout}
 				onBack={() => dialogRef.current?.close()}
 			>
-				<AboutText headingLevel="h3" />
+				<AboutText headingLevel="h3" activeCheat={activeCheat} onCheat={onCheat} />
 			</AboutPanel>
 		</dialog>
 	);

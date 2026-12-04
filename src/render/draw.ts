@@ -1,5 +1,7 @@
 import { iconGridSize, iconPaths, markerBadgePath, type IconName } from './icons';
 import type {
+	HudIconName,
+	HudLayout,
 	InfoBoxLayout,
 	MapIcon,
 	Mark,
@@ -9,9 +11,12 @@ import type {
 	TextBlock
 } from './layout';
 
+export type HudIcons = Record<HudIconName, CanvasImageSource>;
+
 interface MissionImages {
 	map: CanvasImageSource;
 	portrait: ImageBitmap | null;
+	hudIcons: HudIcons | null;
 }
 
 interface Shadow {
@@ -35,6 +40,12 @@ const pinOuterRing = {
 	gapAngle: 0.45
 };
 const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
+const hudAmountOutline = { color: 'rgba(14, 16, 22, 0.9)', width: 3.5 };
+const policeLights = {
+	red: { solid: 'rgba(229, 72, 77, 0.8)', clear: 'rgba(229, 72, 77, 0)' },
+	blue: { solid: 'rgba(70, 120, 255, 0.8)', clear: 'rgba(70, 120, 255, 0)' },
+	reach: 44
+};
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
 const mapIconShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 3, offsetY: 1 };
 const mapIconEdge = { color: 'rgba(14, 16, 22, 0.45)', width: 1.4 };
@@ -52,7 +63,50 @@ export function drawMission(
 	drawPin(context, layout.pin, accent, layout.scale);
 	drawInfoBox(context, layout.infoBox, accent, images.portrait, layout.scale);
 	drawWatermark(context, layout.watermark);
+	if (layout.policeLights) drawPoliceLights(context, layout.width, layout.height);
+	if (layout.hud !== null && images.hudIcons !== null) {
+		drawHud(context, layout.hud, images.hudIcons);
+	}
 	context.restore();
+}
+
+function drawPoliceLights(context: CanvasRenderingContext2D, width: number, height: number) {
+	const reach = policeLights.reach;
+	drawEdgeGlow(context, policeLights.red, { x: 0, y: 0, width: reach, height }, [0, 0, reach, 0]);
+	drawEdgeGlow(context, policeLights.red, { x: 0, y: 0, width, height: reach }, [0, 0, 0, reach]);
+	drawEdgeGlow(context, policeLights.blue, { x: width - reach, y: 0, width: reach, height }, [
+		width,
+		0,
+		width - reach,
+		0
+	]);
+	drawEdgeGlow(context, policeLights.blue, { x: 0, y: height - reach, width, height: reach }, [
+		0,
+		height,
+		0,
+		height - reach
+	]);
+}
+
+function drawEdgeGlow(
+	context: CanvasRenderingContext2D,
+	color: { solid: string; clear: string },
+	area: Rectangle,
+	[fromX, fromY, toX, toY]: [number, number, number, number]
+) {
+	const glow = context.createLinearGradient(fromX, fromY, toX, toY);
+	glow.addColorStop(0, color.solid);
+	glow.addColorStop(1, color.clear);
+	context.fillStyle = glow;
+	context.fillRect(area.x, area.y, area.width, area.height);
+}
+
+function drawHud(context: CanvasRenderingContext2D, hud: HudLayout, icons: HudIcons) {
+	for (const icon of hud.icons) {
+		const { x, y, width, height } = icon.area;
+		context.drawImage(icons[icon.name], x, y, width, height);
+	}
+	if (hud.amounts !== null) drawTextBlockWithOutline(context, hud.amounts, hudAmountOutline);
 }
 
 function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: CanvasImageSource) {

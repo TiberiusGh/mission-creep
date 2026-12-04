@@ -78,6 +78,7 @@ function mapInviteFor(variant: Variant, place: Place, subject: Subject): Invite 
 		accent: missionPink,
 		mapTheme: variant === 'seized' ? 'day' : 'night',
 		place,
+		cheat: null,
 		photoUrl: null
 	};
 }

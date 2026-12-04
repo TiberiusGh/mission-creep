@@ -1,7 +1,10 @@
 import { watermarkText } from '../config';
 import { formatSizes, type MapTheme, type Mission, type MissionFormat } from '../mission/mission';
 import type { Place } from '../mission/places';
-import { drawMission } from './draw';
+import { drawMission, type HudIcons } from './draw';
+import bankIconUrl from './hud/app-buckme.png';
+import cashIconUrl from './hud/pocket-cash.png';
+import starIconUrl from './hud/wanted-stars-hollow.png';
 import {
 	layoutLinkPreview,
 	layoutMission,
@@ -39,8 +42,12 @@ interface LoadedMap {
 	facts: MapFacts;
 }
 
-interface MapAndFonts {
+interface DrawingAssets {
 	map: LoadedMap;
+	hudIcons: HudIcons | null;
+}
+
+interface LoadedAssets extends DrawingAssets {
 	realMapFailed: boolean;
 }
 
@@ -55,25 +62,34 @@ const drawnMapPlaceNameColors: Record<MapTheme, string> = { day: '#5B6475', nigh
 
 const drawnMaps = new Map<MapTheme, Promise<LoadedMap>>();
 const realMaps = new Map<string, Promise<LoadedMap>>();
+let hudIconLoading: Promise<HudIcons> | null = null;
 
-export async function loadMapAndFonts(mission: Mission): Promise<MapAndFonts> {
-	const [mapAndFonts] = await Promise.all([loadMap(mission), loadFontsFor(mission)]);
+export async function loadDrawingAssets(mission: Mission): Promise<LoadedAssets> {
+	const [loadedMap, hudIcons] = await Promise.all([
+		loadMap(mission),
+		hudIconsFor(mission),
+		loadFontsFor(mission)
+	]);
 	await document.fonts.ready;
-	return mapAndFonts;
+	return { ...loadedMap, hudIcons };
 }
 
 export function paintMission(
 	canvas: HTMLCanvasElement,
 	mission: Mission,
-	map: LoadedMap,
+	assets: DrawingAssets,
 	portrait: ImageBitmap | null
 ): MissionLayout {
 	const context = canvas.getContext('2d');
 	if (context === null) throw new Error('This browser cannot draw on a canvas.');
-	const layout = layoutMission(mission, measureWith(context), map.facts);
+	const layout = layoutMission(mission, measureWith(context), assets.map.facts);
 	canvas.width = formatSizes[mission.format].width;
 	canvas.height = formatSizes[mission.format].height;
-	drawMission(context, layout, mission.accent, { map: map.image, portrait });
+	drawMission(context, layout, mission.accent, {
+		map: assets.map.image,
+		portrait,
+		hudIcons: assets.hudIcons
+	});
 	return layout;
 }
 
@@ -83,14 +99,14 @@ export async function paintCapturedView(
 	view: CapturedView,
 	portrait: ImageBitmap | null
 ): Promise<void> {
-	await loadFontsFor(mission);
+	const [hudIcons] = await Promise.all([hudIconsFor(mission), loadFontsFor(mission)]);
 	await document.fonts.ready;
 	const context = canvas.getContext('2d');
 	if (context === null) throw new Error('This browser cannot draw on a canvas.');
 	canvas.width = view.map.width;
 	canvas.height = view.map.height;
 	const layout = layoutView(mission, view.frame, view.scale, measureWith(context), realMapCredit);
-	drawMission(context, layout, mission.accent, { map: view.map, portrait });
+	drawMission(context, layout, mission.accent, { map: view.map, portrait, hudIcons });
 }
 
 export async function paintLinkPreview(
@@ -100,8 +116,9 @@ export async function paintLinkPreview(
 	portrait: ImageBitmap | null
 ): Promise<void> {
 	const { renderRealMap } = await import('./realMap');
-	const [image] = await Promise.all([
+	const [image, hudIcons] = await Promise.all([
 		renderRealMap(place, linkPreviewMapPlacement(), mission.mapTheme),
+		hudIconsFor(mission),
 		loadFontsFor(mission)
 	]);
 	await document.fonts.ready;
@@ -111,10 +128,25 @@ export async function paintLinkPreview(
 	const layout = layoutLinkPreview(mission, measureWith(context), facts);
 	canvas.width = linkPreviewSize.width;
 	canvas.height = linkPreviewSize.height;
-	drawMission(context, layout, mission.accent, { map: image, portrait });
+	drawMission(context, layout, mission.accent, { map: image, portrait, hudIcons });
 }
 
-async function loadMap(mission: Mission): Promise<MapAndFonts> {
+function hudIconsFor(mission: Mission): Promise<HudIcons | null> {
+	if (mission.cheat === null) return Promise.resolve(null);
+	hudIconLoading ??= loadHudIcons();
+	return hudIconLoading;
+}
+
+async function loadHudIcons(): Promise<HudIcons> {
+	const [bank, cash, star] = await Promise.all([
+		loadImage(bankIconUrl),
+		loadImage(cashIconUrl),
+		loadImage(starIconUrl)
+	]);
+	return { bank, cash, star };
+}
+
+async function loadMap(mission: Mission): Promise<{ map: LoadedMap; realMapFailed: boolean }> {
 	const theme = mission.mapTheme;
 	if (mission.place === null) return { map: await loadDrawnMap(theme), realMapFailed: false };
 	try {
@@ -192,7 +224,8 @@ function loadFontsFor(mission: Mission) {
 		mission.pinInitials,
 		mission.pinLabel,
 		watermarkText,
-		realMapCredit
+		realMapCredit,
+		'$67 000 $4 200'
 	].join(' ');
 	return Promise.all(fontsUsed.map((font) => document.fonts.load(font, textOnImage)));
 }

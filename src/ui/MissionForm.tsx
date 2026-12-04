@@ -31,6 +31,7 @@ interface MissionFormProps {
 	canShare: boolean;
 	onShare: () => void;
 	onDownload: () => void;
+	onOpenCheatField: () => void;
 }
 
 const editorTabs: { tab: EditorTab; label: string }[] = [
@@ -54,7 +55,8 @@ export function MissionForm({
 	onPortraitRemoved,
 	canShare,
 	onShare,
-	onDownload
+	onDownload,
+	onOpenCheatField
 }: MissionFormProps) {
 	const [activeTab, setActiveTab] = useState<EditorTab>('card');
 	const formRef = useRef<HTMLFormElement>(null);
@@ -64,7 +66,8 @@ export function MissionForm({
 		onBack: () => onPictureExpandedChange(false),
 		onPreviousGroup: () => switchGroup(-1),
 		onNextGroup: () => switchGroup(1),
-		onTogglePicture: togglePicture
+		onTogglePicture: togglePicture,
+		onOpenCheatField
 	});
 
 	function openTab(tab: EditorTab) {

@@ -3,7 +3,7 @@ import { formatSizes, type Mission, type MissionFormat } from '../mission/missio
 import type { Place } from '../mission/places';
 import { pinHeightFraction, previewWidth } from '../render/layout';
 import { stripImageTop } from '../render/previewStrip';
-import { loadMapAndFonts, paintMission } from '../render/renderMission';
+import { loadDrawingAssets, paintMission } from '../render/renderMission';
 
 interface PaintedImage {
 	format: MissionFormat;
@@ -29,14 +29,14 @@ export function MissionPreview({ mission, portrait, canvasRef }: MissionPreviewP
 
 	useEffect(() => {
 		let isLatestRender = true;
-		loadMapAndFonts(mission).then(({ map, realMapFailed }) => {
+		loadDrawingAssets(mission).then((assets) => {
 			const canvas = canvasRef.current;
 			if (!isLatestRender || canvas === null) return;
-			paintMission(canvas, mission, map, portrait);
+			paintMission(canvas, mission, assets, portrait);
 			setPaintedImage({
 				format: mission.format,
 				placeName: mission.place?.name ?? null,
-				realMapFailed
+				realMapFailed: assets.realMapFailed
 			});
 		});
 		return () => {

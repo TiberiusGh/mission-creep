@@ -16,7 +16,7 @@ Read `docs/spec.md` first. It is the spec; `README.md` is the short version.
 - TypeScript in strict mode. Write Vitest tests for the pure functions (layout, wrapText, contrast, slug).
 - The preview and the export use the same canvas renderer.
 - Self-host Barlow Condensed and Inter (SIL Open Font License).
-- No Rockstar or GTA assets, fonts, logos or names in the product.
+- No Rockstar or GTA assets, fonts, logos or names in the product. The one exception, the owner's decision: the three GTA VI HUD icons the cheat codes use (ADR 0020).
 - Ask before adding a dependency that isn't listed under tech stack in the spec.
 - Every change goes on a feature branch and reaches `main` through a pull request. Never commit or push to `main` directly: a push to `main` deploys to production.
 - Record each significant decision as a numbered file in `docs/adr/` (see its README), in the same pull request as the change it explains.

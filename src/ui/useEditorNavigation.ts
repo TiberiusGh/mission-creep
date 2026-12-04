@@ -8,6 +8,7 @@ interface EditorNavigation {
 	onPreviousGroup: () => void;
 	onNextGroup: () => void;
 	onTogglePicture: () => void;
+	onOpenCheatField: () => void;
 }
 
 const focusableSelector =
@@ -17,7 +18,8 @@ export function useEditorNavigation({
 	onBack,
 	onPreviousGroup,
 	onNextGroup,
-	onTogglePicture
+	onTogglePicture,
+	onOpenCheatField
 }: EditorNavigation) {
 	const back = useEffectEvent(onBack);
 
@@ -32,7 +34,8 @@ export function useEditorNavigation({
 			right: () => goBack(onBack),
 			top: onTogglePicture,
 			leftShoulder: onPreviousGroup,
-			rightShoulder: onNextGroup
+			rightShoulder: onNextGroup,
+			select: onOpenCheatField
 		};
 		actions[button]?.();
 	});

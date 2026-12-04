@@ -1,22 +1,27 @@
-import { useRef } from 'react';
+import type { RefObject } from 'react';
+import type { Cheat } from '../mission/cheats';
 import { AboutText } from './AboutText';
 import { ModalSheet } from './ModalSheet';
 
-export function AboutButton() {
-	const aboutSheet = useRef<HTMLDialogElement>(null);
+interface AboutButtonProps {
+	dialogRef: RefObject<HTMLDialogElement | null>;
+	activeCheat: Cheat | null;
+	onCheat: (cheat: Cheat) => void;
+}
 
+export function AboutButton({ dialogRef, activeCheat, onCheat }: AboutButtonProps) {
 	return (
 		<>
 			<button
 				type="button"
 				className="top-bar-about"
-				onClick={() => aboutSheet.current?.showModal()}
+				onClick={() => dialogRef.current?.showModal()}
 			>
 				About
 			</button>
-			<ModalSheet dialogRef={aboutSheet} title="About">
+			<ModalSheet dialogRef={dialogRef} title="About">
 				<div className="about">
-					<AboutText headingLevel="h3" />
+					<AboutText headingLevel="h3" activeCheat={activeCheat} onCheat={onCheat} />
 				</div>
 			</ModalSheet>
 		</>

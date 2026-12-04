@@ -1,6 +1,7 @@
 import { Suspense, use, useEffect, useRef, useState } from 'react';
 import { authorProfileUrl, contactEmail } from '../config';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
+import type { Cheat } from '../mission/cheats';
 import { directionsUrl, type Invite } from '../mission/invite';
 import type { LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
@@ -8,15 +9,20 @@ import { AboutPanel } from './AboutPanel';
 import './App.css';
 import { isFaceButton, type ControllerLayout, type FaceButton } from '../lib/gamepad';
 import { ButtonGlyph } from './ButtonGlyph';
+import { CheatCodesAbout } from './CheatCodesAbout';
+import { CheatEffects } from './CheatEffects';
+import { CheatHud } from './CheatHud';
 import './InvitePage.css';
 import { InviteMap, type InviteMapControls } from './InviteMap';
 import { InviteTopBar } from './InviteTopBar';
 import { MapCredit } from './MapCredit';
 import { MissionCard } from './MissionCard';
 import { NotFound } from './NotFoundPage';
+import { useCheats } from './useCheats';
 import { useGamepad } from './useGamepad';
 
 type ImageSaving = 'idle' | 'saving' | 'failed';
+type AboutState = 'closed' | 'open' | 'at-cheat-field';
 
 type DistanceLookup =
 	| { state: 'idle' }
@@ -62,7 +68,10 @@ function InviteContent({ invite }: { invite: Promise<LoadedInvite> }) {
 
 function InviteDetails({ invite }: { invite: Invite }) {
 	const [distance, setDistance] = useState<DistanceLookup>({ state: 'idle' });
-	const [aboutOpen, setAboutOpen] = useState(false);
+	const [about, setAbout] = useState<AboutState>('closed');
+	const aboutOpen = about !== 'closed';
+	const [cheat, setCheat] = useState(invite.cheat);
+	const { lastEvent, enterCheat } = useCheats(cheat, setCheat);
 	const [cardShown, setCardShown] = useState(true);
 	const [imageSaving, setImageSaving] = useState<ImageSaving>('idle');
 	const mapControls = useRef<InviteMapControls>(null);
@@ -74,6 +83,10 @@ function InviteDetails({ invite }: { invite: Invite }) {
 			() => setDistance({ state: 'failed' }),
 			{ timeout: 15000, maximumAge: 300000 }
 		);
+	}
+
+	function setAboutOpen(open: boolean) {
+		setAbout(open ? 'open' : 'closed');
 	}
 
 	function pressButton(button: FaceButton) {
@@ -110,7 +123,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 				import('./inviteImage'),
 				import('./imageFile')
 			]);
-			downloadFile(await imageOfView(invite, view));
+			downloadFile(await imageOfView({ ...invite, cheat }, view));
 			setImageSaving('idle');
 		} catch {
 			setImageSaving('failed');
@@ -127,11 +140,12 @@ function InviteDetails({ invite }: { invite: Invite }) {
 	}, [aboutOpen]);
 
 	const layout = useGamepad((button) => {
+		if (button === 'select') setAbout('at-cheat-field');
 		if (isFaceButton(button)) pressButton(button);
 	});
 
 	return (
-		<main className="invite">
+		<main className={cheat === null ? 'invite' : 'invite has-cheat-hud'}>
 			<div className="invite-map-screen">
 				<InviteMap
 					ref={mapControls}
@@ -180,6 +194,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 						<ButtonGlyph button="top" layout={layout} />
 					</button>
 				</nav>
+				<CheatHud cheat={cheat} />
 				<MapCredit inert={aboutOpen} />
 				{aboutOpen && (
 					<>
@@ -188,10 +203,14 @@ function InviteDetails({ invite }: { invite: Invite }) {
 							accent={invite.accent}
 							layout={layout}
 							onClose={() => setAboutOpen(false)}
+							activeCheat={cheat}
+							onCheat={enterCheat}
+							startAtCheatField={about === 'at-cheat-field'}
 						/>
 					</>
 				)}
 			</div>
+			<CheatEffects activeCheat={cheat} lastEvent={lastEvent} />
 		</main>
 	);
 }
@@ -200,16 +219,32 @@ interface InviteAboutProps {
 	accent: string;
 	layout: ControllerLayout;
 	onClose: () => void;
+	activeCheat: Cheat | null;
+	onCheat: (cheat: Cheat) => void;
+	startAtCheatField: boolean;
 }
 
-function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
+function InviteAbout({
+	accent,
+	layout,
+	onClose,
+	activeCheat,
+	onCheat,
+	startAtCheatField
+}: InviteAboutProps) {
 	return (
 		<section
 			id="invite-about"
 			className="invite-about about-panel"
 			aria-labelledby="invite-about-title"
 		>
-			<AboutPanel titleId="invite-about-title" accent={accent} layout={layout} onBack={onClose}>
+			<AboutPanel
+				titleId="invite-about-title"
+				accent={accent}
+				layout={layout}
+				onBack={onClose}
+				focusBack={!startAtCheatField}
+			>
 				<h3 className="about-heading">What this is</h3>
 				<p>
 					Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a
@@ -240,6 +275,12 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 					Page views are counted with Cloudflare Web Analytics, without cookies and without
 					identifying you.
 				</p>
+				<CheatCodesAbout
+					headingLevel="h3"
+					activeCheat={activeCheat}
+					onCheat={onCheat}
+					focusField={startAtCheatField}
+				/>
 				<h3 className="about-heading">Credits</h3>
 				<p>
 					Maps:{' '}
@@ -261,7 +302,7 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 				</p>
 				<p className="about-panel-small-print">
 					Not affiliated with Rockstar Games, Take-Two Interactive or Sony Interactive
-					Entertainment.
+					Entertainment. The cheat code icons are © Rockstar Games.
 				</p>
 			</AboutPanel>
 		</section>

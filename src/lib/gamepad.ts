@@ -1,7 +1,14 @@
 export type ControllerLayout = 'playstation' | 'xbox' | 'nintendo';
 export type FaceButton = 'bottom' | 'right' | 'left' | 'top';
 export type ControllerButton =
-	FaceButton | 'leftShoulder' | 'rightShoulder' | 'moveUp' | 'moveDown' | 'moveLeft' | 'moveRight';
+	| FaceButton
+	| 'leftShoulder'
+	| 'rightShoulder'
+	| 'select'
+	| 'moveUp'
+	| 'moveDown'
+	| 'moveLeft'
+	| 'moveRight';
 
 interface ButtonState {
 	pressed: boolean;
@@ -14,6 +21,7 @@ const buttonIndexes: Record<ControllerButton, number> = {
 	top: 3,
 	leftShoulder: 4,
 	rightShoulder: 5,
+	select: 8,
 	moveUp: 12,
 	moveDown: 13,
 	moveLeft: 14,

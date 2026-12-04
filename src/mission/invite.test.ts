@@ -61,6 +61,13 @@ describe('inviteMissionFrom', () => {
 		expect(invite?.mapTheme).toBe('day');
 		expect(invite?.briefing).toBe('');
 	});
+
+	it('carries the active cheat, and reads anything else as no cheat', () => {
+		const withCheat = inviteMissionOf({ ...mission, cheat: 'fbi' }, kalmarCastle);
+		expect(inviteMissionFrom(JSON.parse(JSON.stringify(withCheat)))?.cheat).toBe('fbi');
+		expect(inviteMissionFrom({ ...validContents, cheat: 'godmode' })?.cheat).toBeNull();
+		expect(inviteMissionFrom(validContents)?.cheat).toBeNull();
+	});
 });
 
 describe('directionsUrl', () => {

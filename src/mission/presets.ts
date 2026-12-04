@@ -1,6 +1,6 @@
 import type { Mission } from './mission';
 
-type PresetMission = Omit<Mission, 'format' | 'place'>;
+type PresetMission = Omit<Mission, 'format' | 'place' | 'cheat'>;
 
 const pink = '#F078A8';
 const lavender = '#C6A2F0';
