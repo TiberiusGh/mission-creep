@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Invite } from '../mission/invite';
+import { notFoundVariantFor, type NotFoundVariant as Variant } from '../mission/notFound';
 import { randomPlaceOtherThan, type Place } from '../mission/places';
 import { ButtonGlyph } from './ButtonGlyph';
 import './InvitePage.css';
@@ -10,9 +11,7 @@ import { MissionCard } from './MissionCard';
 import { useGamepad } from './useGamepad';
 
 type Subject = 'invite' | 'page';
-type Variant = 'mission-failed' | 'seized' | 'off-the-map';
 
-const variants: Variant[] = ['mission-failed', 'seized', 'off-the-map'];
 const offTheMapZoomOut = 8;
 const missionPink = '#F078A8';
 
@@ -32,7 +31,7 @@ export function NotFoundPage({ subject }: { subject: Subject }) {
 }
 
 export function NotFound({ subject }: { subject: Subject }) {
-	const [variant] = useState(randomVariant);
+	const variant = notFoundVariantFor(window.location.pathname);
 	const [place] = useState(() => randomPlaceOtherThan(null));
 	const [cardShown, setCardShown] = useState(true);
 	const invite = mapInviteFor(variant, place, subject);
@@ -65,10 +64,6 @@ export function NotFound({ subject }: { subject: Subject }) {
 			</div>
 		</main>
 	);
-}
-
-function randomVariant(): Variant {
-	return variants[Math.floor(Math.random() * variants.length)];
 }
 
 function useNotFoundPageMeta() {

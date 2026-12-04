@@ -112,6 +112,9 @@ const formatFrames: Record<MissionFormat, DrawingFrame> = {
 	wide: { width: 736, height: 414, pinX: 230, pinY: 195 }
 };
 
+export const linkPreviewSize = { width: 1200, height: 630 };
+const linkPreviewFrame: DrawingFrame = { width: 640, height: 336, pinX: 196, pinY: 160 };
+
 const pinRadius = 14;
 const pinRingRadius = pinRadius + 5;
 const cardGapFromPin = 12;
@@ -155,13 +158,11 @@ export function drawingFrameWidth(format: MissionFormat): number {
 }
 
 export function mapPlacement(format: MissionFormat): MapPlacement {
-	const frame = formatFrames[format];
-	return {
-		map: mapArea(frame),
-		pinX: frame.pinX,
-		pinY: frame.pinY,
-		scale: formatSizes[format].width / frame.width
-	};
+	return placementOn(formatFrames[format], formatSizes[format].width);
+}
+
+export function linkPreviewMapPlacement(): MapPlacement {
+	return placementOn(linkPreviewFrame, linkPreviewSize.width);
 }
 
 export function layoutMission(
@@ -169,7 +170,34 @@ export function layoutMission(
 	measure: MeasureText,
 	mapFacts: MapFacts
 ): MissionLayout {
-	const frame = formatFrames[mission.format];
+	const format = mission.format;
+	return layoutOnFrame(mission, formatFrames[format], formatSizes[format].width, measure, mapFacts);
+}
+
+export function layoutLinkPreview(
+	mission: Mission,
+	measure: MeasureText,
+	mapFacts: MapFacts
+): MissionLayout {
+	return layoutOnFrame(mission, linkPreviewFrame, linkPreviewSize.width, measure, mapFacts);
+}
+
+function placementOn(frame: DrawingFrame, imageWidth: number): MapPlacement {
+	return {
+		map: mapArea(frame),
+		pinX: frame.pinX,
+		pinY: frame.pinY,
+		scale: imageWidth / frame.width
+	};
+}
+
+function layoutOnFrame(
+	mission: Mission,
+	frame: DrawingFrame,
+	imageWidth: number,
+	measure: MeasureText,
+	mapFacts: MapFacts
+): MissionLayout {
 	const pin = pinLayout(mission, frame);
 	const infoBox = infoBoxLayout(mission, frame, measure);
 	const watermark = watermarkLayout(frame, measure, mapFacts.credit);
@@ -178,7 +206,7 @@ export function layoutMission(
 	return {
 		width: frame.width,
 		height: frame.height,
-		scale: formatSizes[mission.format].width / frame.width,
+		scale: imageWidth / frame.width,
 		map: mapArea(frame),
 		mapLabels: mapLabels(mapArea(frame), mapFacts.placeNames, mapFacts.placeNameColor),
 		mapIcons,

@@ -13,11 +13,13 @@ export async function saveInvite(
 	mission: Mission,
 	place: Place,
 	photo: Uint8Array | null,
+	preview: Blob | null,
 	pageUrl: string
 ): Promise<SavedInvite> {
 	const form = new FormData();
 	form.set('mission', JSON.stringify(inviteMissionOf(mission, place)));
 	if (photo !== null) form.set('photo', new Blob([photo.slice()]));
+	if (preview !== null) form.set('preview', preview);
 	try {
 		const response = await fetch('/api/invites', { method: 'POST', body: form });
 		if (response.status === 429) return { state: 'too-many' };

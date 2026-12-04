@@ -19,10 +19,11 @@ export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3'
 			<Heading className="about-heading">Privacy</Heading>
 			<p>
 				Your photo stays on this device unless you create an invite link. Then the mission, its
-				place and your photo are saved on Cloudflare so the link can open on your friends' phones.
-				Anyone with the link can see them. (If saving or opening an invite fails, the error is
-				logged and kept for seven days, and Cloudflare may attach details from the request to it.)
-				To have an invite deleted, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+				place, your photo and a picture of the mission on its map are saved on Cloudflare, so the
+				link can open on your friends' phones and show that picture as its preview in chats. Anyone
+				with the link can see them. (If saving or opening an invite fails, the error is logged and
+				kept for seven days, and Cloudflare may attach details from the request to it.) To have an
+				invite deleted, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
 			</p>
 			<p>
 				While you type in the place search, your text goes to{' '}
