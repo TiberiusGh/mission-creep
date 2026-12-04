@@ -365,6 +365,10 @@ button:focus-visible,
 	opacity: 0.85;
 }
 
+.format-button[aria-pressed='true'] small {
+	opacity: 1;
+}
+
 .format-button[aria-pressed='true'],
 .option-button[aria-pressed='true'] {
 	background: var(--accent);

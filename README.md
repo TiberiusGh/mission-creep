@@ -180,6 +180,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 - Vitest for unit tests (layout, text wrapping, slug, contrast)
 - Playwright smoke test later (the export produces a PNG of the right size)
 - ESLint + Prettier
+- Lighthouse, run now and then on the live site (#106); each run's scores and what it flagged are logged in that issue
 - GitHub Actions: lint, test, build and deploy on every push
 - Invites: a Cloudflare Worker (`worker/`) with a D1 database (`migrations/`) and Cloudflare's rate limiting binding. `@cloudflare/vite-plugin` runs both inside `pnpm dev`.
 - Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). A push to `main` goes to production, but only if lint, test and build pass. Pushes to other branches run the same checks without deploying.
