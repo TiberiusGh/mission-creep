@@ -101,7 +101,7 @@ function mapInviteFor(variant: Variant, place: Place, subject: Subject): Invite 
 
 function offTheMapBriefing(subject: Subject): string {
 	if (subject === 'invite') {
-		return "This invite isn't on any map. It was deleted, or the link got cut off on the way. Head back to the editor and make one of your own.";
+		return 'This mission could not be found. It was deleted, or the link got cut off on the way. Head back to the editor and make one of your own.';
 	}
 	return "There's nothing at this address. Not even a side mission. Head back to the editor and make one of your own.";
 }
