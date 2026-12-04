@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { slug } from '../lib/slug';
 import { defaultMission, type Mission } from '../mission/mission';
 import { randomPlaceOtherThan } from '../mission/places';
+import { randomPreset } from '../mission/presets';
 import { portraitThumbnail } from '../render/portraitThumbnail';
 import './App.css';
 import { AboutButton } from './AboutButton';
@@ -103,7 +104,7 @@ export function App() {
 }
 
 function startingMission(): Mission {
-	return { ...defaultMission, place: randomPlaceOtherThan(null) };
+	return { ...defaultMission, ...randomPreset(), place: randomPlaceOtherThan(null) };
 }
 
 const swipeDistance = 24;

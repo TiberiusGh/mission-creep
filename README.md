@@ -77,7 +77,7 @@ Only phase 1 is being built now.
 
 ### Must have
 
-- [x] **Form**, every text field with a character counter
+- [x] **Form**, every text field with a character counter. The editor opens on one of ten preset missions (`src/mission/presets.ts`, written as deadpan game-style jokes about everyday plans), picked at random on each visit
   - title (max 28 characters, rendered uppercase)
   - tag line (max 40, optional) with an icon: heart, info, cash, clock
   - briefing (max 160)
