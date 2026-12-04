@@ -22,6 +22,7 @@ Each file here records one decision that shapes the project: what we chose, what
 | [0016](0016-link-previews-from-the-worker.md) | Link previews from the Worker, with a stored picture | 2026-12-04 |
 | [0017](0017-a-preview-for-every-pull-request.md) | A preview for every pull request | 2026-12-04 |
 | [0018](0018-host-on-a-subdomain-of-tiberiusgh-com.md) | Host on a subdomain of tiberiusgh.com | 2026-12-04 |
+| [0019](0019-count-page-views-with-cloudflare-web-analytics.md) | Count page views with Cloudflare Web Analytics | 2026-12-04 |
 
 ## Adding a record
 
