@@ -245,6 +245,10 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 					link.
 				</p>
 				<p>"How far is it?" uses your location on this device only. It's never sent anywhere.</p>
+				<p>
+					Page views are counted with Cloudflare Web Analytics, without cookies and without
+					identifying you.
+				</p>
 				<h3 className="about-heading">Credits</h3>
 				<p>
 					Maps:{' '}

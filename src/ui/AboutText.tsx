@@ -37,6 +37,11 @@ export function AboutText({ headingLevel: Heading }: { headingLevel: 'h2' | 'h3'
 				location only when you press it, and only to put the pin there. It leaves this device only
 				in an invite link you create.
 			</p>
+			<p>
+				Page views are counted with Cloudflare Web Analytics, without cookies and without
+				identifying you. Its script loads from static.cloudflareinsights.com; ad blockers often
+				block it, and the site works the same.
+			</p>
 			<Heading className="about-heading">Credits</Heading>
 			<p>
 				Maps:{' '}
