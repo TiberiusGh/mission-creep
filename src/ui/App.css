@@ -741,7 +741,6 @@ button:focus-visible,
 }
 
 .about {
-	max-width: 640px;
 	padding: 4px 0 12px;
 	color: var(--muted);
 	font-size: 13px;
