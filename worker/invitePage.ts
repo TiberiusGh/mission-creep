@@ -159,6 +159,8 @@ function imageProperties(image: LinkPreview['image'], origin: string): [string, 
 
 function withLinkPreview(shell: Response, preview: LinkPreview, pageUrl: string): Response {
 	return new HTMLRewriter()
+		.on('meta[property^="og:"]', { element: removeTheSitesTag })
+		.on('meta[name^="twitter:"]', { element: removeTheSitesTag })
 		.on('title', {
 			element(title) {
 				title.setInnerContent(preview.pageTitle);
@@ -185,6 +187,10 @@ function withLinkPreview(shell: Response, preview: LinkPreview, pageUrl: string)
 			}
 		})
 		.transform(shell);
+}
+
+function removeTheSitesTag(meta: Element) {
+	meta.remove();
 }
 
 function withoutIndexing(page: Response, status: number): Response {
