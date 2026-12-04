@@ -1,0 +1,50 @@
+.about-panel {
+	max-width: 520px;
+	margin: 0 auto;
+	overflow: auto;
+	background: rgba(26, 29, 38, 0.95);
+	border-radius: 2px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.about-panel-body {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px 16px 16px;
+}
+
+.about-panel-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.about-panel-title {
+	margin: 0;
+	color: #ffffff;
+	font: 700 26px/1 var(--display-font);
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+}
+
+.about-panel p {
+	margin: 0;
+}
+
+.about-panel a {
+	color: var(--text);
+}
+
+.about-panel a:hover {
+	color: #ffffff;
+}
+
+.about-panel-small-print {
+	margin-top: 6px;
+	font-size: 11px;
+}

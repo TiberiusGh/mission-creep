@@ -1,4 +1,4 @@
-import type { InviteBindings } from './invites';
+import type { InviteBindings } from '../invites';
 
 interface StoredInvite {
 	mission: string;

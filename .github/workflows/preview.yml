@@ -80,7 +80,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Delete the preview
-        run: pnpm exec wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation
+        run: |
+          if ! output="$(pnpm exec wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation 2>&1)"; then
+            printf '%s\n' "$output"
+            grep -q "Preview not found" <<< "$output" || exit 1
+            echo "This pull request had no preview to delete."
+          fi
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

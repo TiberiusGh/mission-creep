@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Invite } from '../mission/invite';
 import { notFoundVariantFor, type NotFoundVariant as Variant } from '../mission/notFound';
 import { randomPlaceOtherThan, type Place } from '../mission/places';
@@ -35,7 +35,6 @@ export function NotFound({ subject }: { subject: Subject }) {
 	const [place] = useState(() => randomPlaceOtherThan(null));
 	const [cardShown, setCardShown] = useState(true);
 	const invite = mapInviteFor(variant, place, subject);
-	useNotFoundPageMeta();
 	const layout = useGamepad((button) => {
 		if (button === 'top') window.location.assign('/');
 	});
@@ -64,17 +63,6 @@ export function NotFound({ subject }: { subject: Subject }) {
 			</div>
 		</main>
 	);
-}
-
-function useNotFoundPageMeta() {
-	useEffect(() => {
-		document.title = 'Not found · Mission Creep';
-		const noIndex = document.createElement('meta');
-		noIndex.name = 'robots';
-		noIndex.content = 'noindex';
-		document.head.append(noIndex);
-		return () => noIndex.remove();
-	}, []);
 }
 
 function mapInviteFor(variant: Variant, place: Place, subject: Subject): Invite {
@@ -139,7 +127,7 @@ function SeizedCard({ subject, shown }: { subject: Subject; shown: boolean }) {
 			className={shown ? 'invite-card seized-card' : 'invite-card seized-card invite-card-hidden'}
 			aria-label="Seized"
 		>
-			<div className="invite-card-bar seized-bar" />
+			<div className="accent-bar seized-bar" />
 			<div className="invite-card-body">
 				<div className="invite-card-head">
 					<div className="invite-portrait seized-portrait">?</div>

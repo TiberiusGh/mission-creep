@@ -4,6 +4,7 @@ import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
 import { directionsUrl, type Invite } from '../mission/invite';
 import type { LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
+import { AboutPanel } from './AboutPanel';
 import './App.css';
 import { isFaceButton, type ControllerLayout, type FaceButton } from '../lib/gamepad';
 import { ButtonGlyph } from './ButtonGlyph';
@@ -46,10 +47,6 @@ function LoadingMessage() {
 
 function InviteContent({ invite }: { invite: Promise<LoadedInvite> }) {
 	const load = use(invite);
-
-	useEffect(() => {
-		if (load.state === 'found') document.title = `${load.invite.title} · Mission Creep`;
-	}, [load]);
 
 	if (load.state === 'found') return <InviteDetails invite={load.invite} />;
 	if (load.state === 'failed') {
@@ -207,18 +204,12 @@ interface InviteAboutProps {
 
 function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 	return (
-		<section id="invite-about" className="invite-about" aria-labelledby="invite-about-title">
-			<div className="invite-card-bar" style={{ background: accent }} />
-			<div className="invite-about-body">
-				<div className="invite-about-head">
-					<h2 id="invite-about-title" className="invite-about-title">
-						About
-					</h2>
-					<button type="button" className="map-prompt" autoFocus onClick={onClose}>
-						Back
-						<ButtonGlyph button="right" layout={layout} />
-					</button>
-				</div>
+		<section
+			id="invite-about"
+			className="invite-about about-panel"
+			aria-labelledby="invite-about-title"
+		>
+			<AboutPanel titleId="invite-about-title" accent={accent} layout={layout} onBack={onClose}>
 				<h3 className="about-heading">What this is</h3>
 				<p>
 					Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a
@@ -264,11 +255,11 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 					</a>{' '}
 					(CC0; they match your controller).
 				</p>
-				<p className="invite-about-small-print">
+				<p className="about-panel-small-print">
 					Not affiliated with Rockstar Games, Take-Two Interactive or Sony Interactive
 					Entertainment.
 				</p>
-			</div>
+			</AboutPanel>
 		</section>
 	);
 }

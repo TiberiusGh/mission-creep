@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { notFoundVariantFor } from '../src/mission/notFound';
 import { escapedAttribute, linkPreviewFor, metaTagsFor, type LinkPreview } from './invitePage';
 import { createInvite } from './invites';
-import { fakeBindings } from './fakeBindings';
+import { fakeBindings } from './testing/fakeBindings';
 
 const mission = {
 	title: 'Non-Fungible Flat White',
