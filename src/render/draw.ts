@@ -38,7 +38,7 @@ const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
 const mapIconShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 3, offsetY: 1 };
 const mapIconEdge = { color: 'rgba(14, 16, 22, 0.45)', width: 1.4 };
-const accentBarEdge = { color: '#0E1016', width: 0.5 };
+const accentBarEdge = { color: '#0E1016', width: 0.8 };
 
 export function drawMission(
 	context: CanvasRenderingContext2D,
