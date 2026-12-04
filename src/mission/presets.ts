@@ -8,24 +8,24 @@ const green = '#B8E0B8';
 
 export const presetMissions: PresetMission[] = [
 	{
-		title: 'Proof of Steak',
+		title: 'Non-Fungible Flat White',
 		tagIcon: 'cash',
 		tagLine: 'Gas fees not included',
 		briefing:
-			"Every burger here is minted on the blockchain. You can't eat it, but you own a receipt saying you could have. Bring a wallet, a seed phrase and a fork.",
+			'Go to the overpriced coffee shop that only takes crypto. Order a flat white. Pay €14 in gas fees. Leave with a receipt proving you once owned a coffee.',
 		pinStyle: 'initials',
 		pinInitials: 'W3',
-		pinIcon: 'star',
-		pinLabel: 'Sat 18:00',
+		pinIcon: 'coffee',
+		pinLabel: 'Opens 08:00',
 		accent: lavender,
-		mapTheme: 'night'
+		mapTheme: 'day'
 	},
 	{
 		title: 'Vibes-Driven Development',
 		tagIcon: 'info',
 		tagLine: 'No tests. Only vibes.',
 		briefing:
-			'Describe the app to the AI. Accept every change. Ship at 16:59 on a Friday. The dashboard has a line going up. Nobody knows what it measures. Investors love it.',
+			'Go to the co-working space with the kombucha tap. Tell the AI what you want, accept every change, ship at 16:59 on a Friday. Investors love the dashboard.',
 		pinStyle: 'icon',
 		pinInitials: 'VD',
 		pinIcon: 'bolt',
@@ -38,7 +38,7 @@ export const presetMissions: PresetMission[] = [
 		tagIcon: 'heart',
 		tagLine: 'Pizza is the only payment',
 		briefing:
-			"Your friend bought a three-seater for a two-seater door. Again. Bring gloves, a strong back and the calm of someone who has said 'pivot' too many times.",
+			"Go to your friend's flat. They bought a three-seater for a two-seater door. Again. Bring gloves, a strong back and the calm of someone who's yelled 'pivot'.",
 		pinStyle: 'initials',
 		pinInitials: 'JD',
 		pinIcon: 'wrench',
@@ -51,7 +51,7 @@ export const presetMissions: PresetMission[] = [
 		tagIcon: 'info',
 		tagLine: 'Seen by 11. Answered by 2.',
 		briefing:
-			"Forty-seven messages, three polls and a voice note later, the plan is still 'around 8-ish'. Show up anyway. Someone has to be first. It's you. It's always you.",
+			"Go to the bar the group chat chose after 47 messages and three polls. The plan is still 'around 8-ish'. Be the first one there. It's you. It's always you.",
 		pinStyle: 'icon',
 		pinInitials: 'GC',
 		pinIcon: 'question',
@@ -60,15 +60,15 @@ export const presetMissions: PresetMission[] = [
 		mapTheme: 'night'
 	},
 	{
-		title: 'Your Call Is Important',
+		title: 'Take a Number',
 		tagIcon: 'clock',
 		tagLine: 'Estimated wait: yes',
 		briefing:
-			'Your call is important to them. It has been important for 52 minutes. Hold the line, hum along to the music and do not, under any circumstances, press zero.',
+			"Go to the passport office. Take a ticket. You're number 214. They're serving number 12. Bring snacks, a charger and the patience of someone who reads the terms.",
 		pinStyle: 'icon',
-		pinInitials: 'YC',
+		pinInitials: 'TN',
 		pinIcon: 'coffee',
-		pinLabel: 'Minute 52',
+		pinLabel: 'Ticket 214',
 		accent: green,
 		mapTheme: 'day'
 	},
@@ -77,7 +77,7 @@ export const presetMissions: PresetMission[] = [
 		tagIcon: 'heart',
 		tagLine: 'Wear the good shirt',
 		briefing:
-			'Phone face down. No talking about the ex. No splitting dessert unevenly. Tonight you are a person who has their life together. Hold the act for two hours.',
+			"Go to the restaurant you booked a month ago. Phone face down. No talking about the ex. Tonight you're someone with their life together. Hold it for two hours.",
 		pinStyle: 'icon',
 		pinInitials: 'T2',
 		pinIcon: 'heart',
@@ -90,7 +90,7 @@ export const presetMissions: PresetMission[] = [
 		tagIcon: 'clock',
 		tagLine: 'Skipped three weeks. The stairs know.',
 		briefing:
-			"Your trainer says it's all mindset. Your knees disagree. Squat until you see the light, then take a mirror selfie so it legally counts.",
+			"Go to the gym you have paid for since January. Your trainer says it's all mindset. Your knees disagree. Squat, then take a mirror selfie so it legally counts.",
 		pinStyle: 'icon',
 		pinInitials: 'LD',
 		pinIcon: 'bolt',
@@ -103,7 +103,7 @@ export const presetMissions: PresetMission[] = [
 		tagIcon: 'info',
 		tagLine: 'Uncle Gary has a new crypto',
 		briefing:
-			'Survive three courses, two cousins and one uncle explaining why this coin is different. Smile, pass the potatoes, and never ask how his last investment went.',
+			"Go to Sunday dinner at your aunt's. Survive three courses, two cousins and one uncle explaining why this coin is different. Never ask about his last investment.",
 		pinStyle: 'initials',
 		pinInitials: 'MA',
 		pinIcon: 'heart',
@@ -116,7 +116,7 @@ export const presetMissions: PresetMission[] = [
 		tagIcon: 'info',
 		tagLine: 'Snacks or stay home',
 		briefing:
-			'Board games, snacks and grudges older than the board. Someone will flip the table. Someone will invent a rule mid-game. Bring dice, a calculator and a lawyer.',
+			"Go to game night at Sam's. Someone will flip the table. Someone will invent a rule mid-game. Bring snacks, dice, a calculator and a lawyer.",
 		pinStyle: 'icon',
 		pinInitials: 'HR',
 		pinIcon: 'question',
@@ -129,7 +129,7 @@ export const presetMissions: PresetMission[] = [
 		tagIcon: 'cash',
 		tagLine: '€900. Phones in the basket. Mostly.',
 		briefing:
-			"Three days in a cabin with no signal and a man called River who sells crystals. Find yourself. Then post about finding yourself the second you're back in range.",
+			"Go to the cabin with no signal and a man called River who sells crystals. Find yourself. Then post about finding yourself the second you're back in range.",
 		pinStyle: 'icon',
 		pinInitials: 'DD',
 		pinIcon: 'heart',
