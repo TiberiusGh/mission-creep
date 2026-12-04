@@ -18,8 +18,9 @@ export function CheatCodesAbout({
 		<>
 			<Heading className="about-heading">Cheat codes</Heading>
 			<p>
-				Cheat codes exist. The Federal Bureau of Invitations denies this. One of them pays well; the
-				other one is a federal case. On a keyboard, type one anywhere.
+				Cheat codes exist. One of them is your <strong>pay day</strong>; the other one calls the{' '}
+				<strong>Federal Bureau of Invitations</strong>, by its initials. On a keyboard, type one
+				anywhere.
 			</p>
 			<p>
 				(Cheats are tricky on a phone without a keyboard, so the Bureau left a box right here. Don't

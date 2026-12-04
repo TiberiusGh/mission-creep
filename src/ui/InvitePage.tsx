@@ -151,7 +151,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 					ref={mapControls}
 					invite={invite}
 					locked={aboutOpen}
-					card={<MissionCard invite={invite} shown={cardShown} />}
+					card={<MissionCard invite={{ ...invite, cheat }} shown={cardShown} />}
 					cardShown={cardShown}
 					setCardShown={setCardShown}
 				/>
@@ -210,7 +210,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 					</>
 				)}
 			</div>
-			<CheatEffects lastEvent={lastEvent} />
+			<CheatEffects activeCheat={cheat} lastEvent={lastEvent} />
 		</main>
 	);
 }

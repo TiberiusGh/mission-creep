@@ -1022,6 +1022,10 @@ button:focus-visible,
 		-1.5px 1.5px 0 #0e1016,
 		1.5px 1.5px 0 #0e1016,
 		0 0 4px rgba(14, 16, 22, 0.9);
+	animation: cheat-appear 0.25s ease;
+}
+
+.cheat-toast-fading {
 	animation: cheat-show-then-fade 2.8s ease forwards;
 }
 
@@ -1036,9 +1040,7 @@ button:focus-visible,
 .fbi-lights {
 	position: absolute;
 	inset: 0;
-	animation:
-		fbi-flash 0.6s step-end infinite,
-		cheat-show-then-fade 4.5s ease forwards;
+	animation: fbi-flash 0.6s step-end infinite;
 }
 
 .fbi-banner {
@@ -1052,7 +1054,7 @@ button:focus-visible,
 	border-bottom: 3px solid #4678ff;
 	color: #ffffff;
 	text-align: center;
-	animation: cheat-show-then-fade 4.5s ease forwards;
+	animation: cheat-appear 0.25s ease;
 }
 
 .fbi-banner b {
@@ -1067,6 +1069,12 @@ button:focus-visible,
 	margin-top: 6px;
 	color: #c9ceda;
 	font: 500 14px var(--body-font);
+}
+
+@keyframes cheat-appear {
+	from {
+		opacity: 0;
+	}
 }
 
 @keyframes cheat-show-then-fade {
@@ -1100,6 +1108,6 @@ button:focus-visible,
 		box-shadow:
 			inset 30px 0 50px -12px rgba(229, 72, 77, 0.8),
 			inset -30px 0 50px -12px rgba(70, 120, 255, 0.8);
-		animation: cheat-show-then-fade 4.5s ease forwards;
+		animation: none;
 	}
 }

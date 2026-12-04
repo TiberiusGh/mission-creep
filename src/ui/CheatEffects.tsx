@@ -1,15 +1,34 @@
+import type { Cheat } from '../mission/cheats';
 import type { CheatEvent } from './useCheats';
 
-export function CheatEffects({ lastEvent }: { lastEvent: CheatEvent | null }) {
-	if (lastEvent === null) return null;
+interface CheatEffectsProps {
+	activeCheat: Cheat | null;
+	lastEvent: CheatEvent | null;
+}
+
+export function CheatEffects({ activeCheat, lastEvent }: CheatEffectsProps) {
 	return (
-		<div key={lastEvent.id} className="cheat-effects">
-			<p className="cheat-toast" role="status">
-				<small>{lastEvent.active ? 'Cheat activated' : 'Cheat deactivated'}</small>
-				{lastEvent.cheat}
-			</p>
-			{lastEvent.active && lastEvent.cheat === 'fbi' && <FbiRaid />}
+		<div className="cheat-effects">
+			{activeCheat !== null && <ActiveCheat cheat={activeCheat} />}
+			{activeCheat === null && lastEvent !== null && (
+				<p key={lastEvent.id} className="cheat-toast cheat-toast-fading" role="status">
+					<small>Cheat deactivated</small>
+					{lastEvent.cheat}
+				</p>
+			)}
 		</div>
+	);
+}
+
+function ActiveCheat({ cheat }: { cheat: Cheat }) {
+	return (
+		<>
+			<p className="cheat-toast" role="status">
+				<small>Cheat activated</small>
+				{cheat}
+			</p>
+			{cheat === 'fbi' && <FbiRaid />}
+		</>
 	);
 }
 

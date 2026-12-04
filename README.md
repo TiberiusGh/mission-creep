@@ -19,7 +19,7 @@ Make a plan, a chore or an inside joke look like a mission from an open-world ga
 - **Save or share the picture:** Story (1080×1920), Post (1080×1080) or Wide (1920×1080), as a PNG.
 - **Send an invite link:** friends see the mission on a live map, with the distance and directions. In chats, the link shows a picture of the mission.
 - **Play it with a controller:** the editor and the invite page both work with a game controller.
-- **Find the cheat codes:** About has a hint. One of them pays well.
+- **Find the cheat codes:** About has a hint. One of them is your pay day.
 
 ## How it works
 

@@ -295,3 +295,53 @@ describe('the cheat HUD', () => {
 		}
 	});
 });
+
+describe('the cheat row on the card', () => {
+	const plain = layoutMission(missionIn('story'), halfEmPerCharacter, everywhereLand).infoBox;
+
+	it('is missing without a cheat', () => {
+		expect(plain.cheatRow).toBeNull();
+	});
+
+	it.each(['payday', 'fbi'] as const)(
+		'makes the card taller and sits inside it, under the briefing (%s)',
+		(cheat) => {
+			const infoBox = layoutMission(
+				missionIn('story', { cheat }),
+				halfEmPerCharacter,
+				everywhereLand
+			).infoBox;
+			const row = infoBox.cheatRow;
+			expect(infoBox.box.height).toBeGreaterThan(plain.box.height);
+			const lastBriefingLine = infoBox.briefing.lines[infoBox.briefing.lines.length - 1];
+			expect(row?.divider.y).toBeGreaterThan(lastBriefingLine.y);
+			for (const icon of row?.content.icons ?? []) {
+				expect(icon.area.x).toBeGreaterThanOrEqual(infoBox.box.x);
+				expect(icon.area.x + icon.area.width).toBeLessThanOrEqual(
+					infoBox.box.x + infoBox.box.width
+				);
+				expect(icon.area.y + icon.area.height).toBeLessThanOrEqual(
+					infoBox.box.y + infoBox.box.height
+				);
+			}
+		}
+	);
+
+	it('lists the two amounts, each before its icon, or five stars', () => {
+		const payday = layoutMission(
+			missionIn('story', { cheat: 'payday' }),
+			halfEmPerCharacter,
+			everywhereLand
+		).infoBox.cheatRow;
+		const [firstAmount] = payday?.content.amounts?.lines ?? [];
+		const [bank] = payday?.content.icons ?? [];
+		expect(firstAmount.text).toBe('$67 000');
+		expect(bank.area.x).toBeGreaterThan(firstAmount.x);
+		const fbi = layoutMission(
+			missionIn('story', { cheat: 'fbi' }),
+			halfEmPerCharacter,
+			everywhereLand
+		).infoBox.cheatRow;
+		expect(fbi?.content.icons).toHaveLength(5);
+	});
+});

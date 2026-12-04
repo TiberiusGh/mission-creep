@@ -122,7 +122,7 @@ export function App() {
 				activeCheat={mission.cheat}
 				onCheat={enterCheat}
 			/>
-			<CheatEffects lastEvent={lastEvent} />
+			<CheatEffects activeCheat={mission.cheat} lastEvent={lastEvent} />
 		</div>
 	);
 }
