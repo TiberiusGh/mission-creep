@@ -176,6 +176,7 @@ function InvitePin({ invite, cardShown, onTap }: InvitePinProps) {
 					/>
 				)}
 			</svg>
+			{/* The space keeps the initials and the label apart in the pin's text, as in its name. */}{' '}
 			{invite.pinLabel !== '' && <span className="invite-pin-label">{invite.pinLabel}</span>}
 		</button>
 	);
