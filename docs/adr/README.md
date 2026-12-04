@@ -20,6 +20,7 @@ Each file here records one decision that shapes the project: what we chose, what
 | [0014](0014-log-only-the-invite-workers-errors.md) | Log only the invite Worker's errors | 2026-12-03 |
 | [0015](0015-open-on-a-real-place-with-spawn-point.md) | Open on a real place, with Spawn point instead of the drawn map | 2026-12-03 |
 | [0016](0016-link-previews-from-the-worker.md) | Link previews from the Worker, with a stored picture | 2026-12-04 |
+| [0017](0017-a-preview-for-every-pull-request.md) | A preview for every pull request | 2026-12-04 |
 
 ## Adding a record
 
