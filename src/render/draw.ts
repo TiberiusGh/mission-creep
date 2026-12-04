@@ -193,7 +193,7 @@ function drawAccentBar(
 	context.fillStyle = accentBarEdge.color;
 	context.fillRect(box.x, box.y, box.width, height);
 	context.fillStyle = accent;
-	context.fillRect(box.x + edge, box.y + edge, box.width - edge * 2, height - edge * 2);
+	context.fillRect(box.x, box.y + edge, box.width, height - edge * 2);
 }
 
 function drawPortrait(

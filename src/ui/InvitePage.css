@@ -148,7 +148,7 @@
 .invite-card-bar {
 	box-sizing: border-box;
 	height: 3px;
-	border: 1px solid #0e1016;
+	border-block: 1px solid #0e1016;
 }
 
 .invite-card-body {
