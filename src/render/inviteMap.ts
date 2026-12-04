@@ -33,10 +33,11 @@ export function showInviteMap(
 	card: HTMLElement,
 	place: Place,
 	theme: MapTheme,
-	onMapTap: () => void
+	onMapTap: () => void,
+	zoomedOutBy: number
 ): InviteMapHandle {
 	const spot: [number, number] = [place.longitude, place.latitude];
-	const startZoom = viewLikeTheStory(container).zoom;
+	const startZoom = viewLikeTheStory(container).zoom - zoomedOutBy;
 	const map = new MapLibreMap({
 		container,
 		style: mapStyleFor(theme),

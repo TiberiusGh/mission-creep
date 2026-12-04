@@ -406,3 +406,105 @@
 		height: 30px;
 	}
 }
+
+.not-found-mission-failed .invite-map {
+	filter: blur(4px) brightness(0.45) saturate(0.6);
+}
+
+.not-found-mission-failed .invite-pin-holder,
+.not-found-mission-failed .invite-card-holder,
+.not-found-mission-failed .maplibregl-ctrl-top-right {
+	visibility: hidden;
+}
+
+.mission-failed {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	padding: 0 28px;
+	text-align: center;
+	pointer-events: none;
+}
+
+.mission-failed-title {
+	margin: 0;
+	color: #f078a8;
+	font: 700 56px/0.95 var(--display-font);
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	text-shadow:
+		0 2px 0 #0e1016,
+		0 0 24px rgba(240, 120, 168, 0.35);
+}
+
+.mission-failed-rule {
+	width: 64px;
+	height: 4.5px;
+	background: #f078a8;
+	box-shadow: inset 0 0 0 0.8px #0e1016;
+}
+
+.mission-failed-reason {
+	max-width: 300px;
+	margin: 0;
+	color: var(--text);
+	font: 600 16px/1.45 var(--body-font);
+}
+
+.mission-failed-hint {
+	max-width: 300px;
+	margin: 0;
+	color: var(--muted);
+	font: 500 13px/1.45 var(--body-font);
+}
+
+.seized-card {
+	position: relative;
+	overflow: visible;
+}
+
+.seized-bar {
+	background: #e5484d;
+}
+
+.seized-portrait {
+	background: #3a3f52;
+	color: var(--text);
+}
+
+.redacted {
+	border-radius: 1px;
+	background: #c9cdd8;
+	color: transparent;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.seized-stamp {
+	position: absolute;
+	right: -8px;
+	bottom: -40px;
+	padding: 3px 9px 4px;
+	transform: rotate(-9deg);
+	border: 3px solid #e5484d;
+	border-radius: 2px;
+	background: rgba(14, 16, 22, 0.82);
+	color: #e5484d;
+	font: 700 26px/1 var(--display-font);
+	letter-spacing: 3px;
+	text-align: center;
+	text-transform: uppercase;
+	pointer-events: none;
+}
+
+.seized-stamp span {
+	display: block;
+	margin-top: 2px;
+	font: 700 8px/1.2 var(--body-font);
+	letter-spacing: 1.2px;
+}
