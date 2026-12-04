@@ -12,12 +12,23 @@ const root = createRoot(rootElement);
 
 const path = window.location.pathname;
 if (isInvitePath(path)) showInvitePage(inviteCodeFromPath(path));
-else showEditor();
+else if (isEditorPath(path)) showEditor();
+else showNotFoundPage();
 logMessageForEmployers();
 
 async function showEditor() {
 	const { App } = await import('./ui/App.tsx');
 	render(<App />);
+}
+
+function isEditorPath(path: string): boolean {
+	return path === '/' || path === '/index.html';
+}
+
+async function showNotFoundPage() {
+	startDownloadingInviteMap();
+	const { NotFoundPage } = await import('./ui/NotFoundPage.tsx');
+	render(<NotFoundPage subject="page" />);
 }
 
 async function showInvitePage(code: string | null) {

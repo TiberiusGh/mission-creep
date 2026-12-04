@@ -1,17 +1,18 @@
 import { Suspense, use, useEffect, useRef, useState } from 'react';
-import { authorProfileUrl, contactEmail, watermarkText } from '../config';
-import { textColorOnAccent } from '../lib/contrast';
+import { authorProfileUrl, contactEmail } from '../config';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
 import { directionsUrl, type Invite } from '../mission/invite';
 import type { LoadedInvite } from '../mission/inviteRequests';
 import type { Place } from '../mission/places';
 import './App.css';
-import { BrandIcon } from './BrandIcon';
 import { isFaceButton, type ControllerLayout, type FaceButton } from '../lib/gamepad';
 import { ButtonGlyph } from './ButtonGlyph';
-import { IconGlyph } from './IconGlyph';
 import './InvitePage.css';
 import { InviteMap, type InviteMapControls } from './InviteMap';
+import { InviteTopBar } from './InviteTopBar';
+import { MapCredit } from './MapCredit';
+import { MissionCard } from './MissionCard';
+import { NotFound } from './NotFoundPage';
 import { useGamepad } from './useGamepad';
 
 type ImageSaving = 'idle' | 'saving' | 'failed';
@@ -25,12 +26,7 @@ type DistanceLookup =
 export function InvitePage({ invite }: { invite: Promise<LoadedInvite> }) {
 	return (
 		<div className="invite-backdrop">
-			<header className="invite-top-bar">
-				<a className="invite-brand" href="/">
-					<BrandIcon size={22} />
-					<span className="invite-brand-name">Mission Creep</span>
-				</a>
-			</header>
+			<InviteTopBar />
 			<Suspense fallback={<LoadingMessage />}>
 				<InviteContent invite={invite} />
 			</Suspense>
@@ -52,8 +48,7 @@ function InviteContent({ invite }: { invite: Promise<LoadedInvite> }) {
 	const load = use(invite);
 
 	useEffect(() => {
-		document.title =
-			load.state === 'found' ? `${load.invite.title} · Mission Creep` : 'Mission Creep';
+		if (load.state === 'found') document.title = `${load.invite.title} · Mission Creep`;
 	}, [load]);
 
 	if (load.state === 'found') return <InviteDetails invite={load.invite} />;
@@ -65,12 +60,7 @@ function InviteContent({ invite }: { invite: Promise<LoadedInvite> }) {
 			/>
 		);
 	}
-	return (
-		<MessagePage
-			title="This invite doesn't exist"
-			text="It may have been deleted, or part of the link was cut off when it was copied. Ask for the link again, or make a mission of your own."
-		/>
-	);
+	return <NotFound subject="invite" />;
 }
 
 function InviteDetails({ invite }: { invite: Invite }) {
@@ -193,18 +183,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 						<ButtonGlyph button="top" layout={layout} />
 					</button>
 				</nav>
-				<p className="invite-map-credit" inert={aboutOpen}>
-					{watermarkText} ·{' '}
-					<a href="https://openfreemap.org" target="_blank" rel="noreferrer">
-						OpenFreeMap
-					</a>{' '}
-					<a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
-						© OpenMapTiles
-					</a>{' '}
-					<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-						© OpenStreetMap contributors
-					</a>
-				</p>
+				<MapCredit inert={aboutOpen} />
 				{aboutOpen && (
 					<>
 						<div className="invite-about-backdrop" onClick={() => setAboutOpen(false)} />
@@ -217,31 +196,6 @@ function InviteDetails({ invite }: { invite: Invite }) {
 				)}
 			</div>
 		</main>
-	);
-}
-
-function MissionCard({ invite, shown }: { invite: Invite; shown: boolean }) {
-	return (
-		<section
-			id="invite-mission-card"
-			className={shown ? 'invite-card' : 'invite-card invite-card-hidden'}
-			aria-label="Mission"
-		>
-			<div className="invite-card-bar" style={{ background: invite.accent }} />
-			<div className="invite-card-body">
-				<div className="invite-card-head">
-					<InvitePortrait invite={invite} />
-					<h1 className="invite-card-title">{invite.title}</h1>
-				</div>
-				{invite.tagLine !== '' && (
-					<p className="invite-card-tag">
-						<IconGlyph name={invite.tagIcon} size={13} />
-						{invite.tagLine}
-					</p>
-				)}
-				{invite.briefing !== '' && <p className="invite-card-briefing">{invite.briefing}</p>}
-			</div>
-		</section>
 	);
 }
 
@@ -316,23 +270,6 @@ function InviteAbout({ accent, layout, onClose }: InviteAboutProps) {
 			</div>
 		</section>
 	);
-}
-
-function InvitePortrait({ invite }: { invite: Invite }) {
-	const color = textColorOnAccent(invite.accent);
-	return (
-		<div className="invite-portrait" style={{ background: invite.accent, color }}>
-			<PortraitContent invite={invite} />
-		</div>
-	);
-}
-
-function PortraitContent({ invite }: { invite: Invite }) {
-	if (invite.photoUrl !== null) {
-		return <img className="invite-portrait-photo" src={invite.photoUrl} alt="" />;
-	}
-	if (invite.pinStyle === 'initials') return invite.pinInitials;
-	return <IconGlyph name={invite.pinIcon} size={20} />;
 }
 
 function MessagePage({ title, text }: { title: string; text: string }) {

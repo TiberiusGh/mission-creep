@@ -27,7 +27,8 @@ export interface InviteMapControls {
 }
 
 interface InviteMapProps {
-	ref: Ref<InviteMapControls>;
+	ref?: Ref<InviteMapControls>;
+	zoomedOutBy?: number;
 	invite: Invite;
 	locked: boolean;
 	card: ReactNode;
@@ -35,7 +36,15 @@ interface InviteMapProps {
 	setCardShown: Dispatch<SetStateAction<boolean>>;
 }
 
-export function InviteMap({ ref, invite, locked, card, cardShown, setCardShown }: InviteMapProps) {
+export function InviteMap({
+	ref,
+	invite,
+	locked,
+	card,
+	cardShown,
+	setCardShown,
+	zoomedOutBy = 0
+}: InviteMapProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [pinElement] = useState(pinHolder);
 	const [cardElement] = useState(cardHolder);
@@ -57,8 +66,14 @@ export function InviteMap({ ref, invite, locked, card, cardShown, setCardShown }
 		import('../render/inviteMap')
 			.then(({ showInviteMap }) => {
 				if (cancelled) return;
-				mapHandle.current = showInviteMap(container, pinElement, cardElement, place, mapTheme, () =>
-					setCardShown(false)
+				mapHandle.current = showInviteMap(
+					container,
+					pinElement,
+					cardElement,
+					place,
+					mapTheme,
+					() => setCardShown(false),
+					zoomedOutBy
 				);
 				mapHandle.current.whenDrawn(startDownloadingEditor);
 			})
@@ -68,7 +83,7 @@ export function InviteMap({ ref, invite, locked, card, cardShown, setCardShown }
 			mapHandle.current?.remove();
 			mapHandle.current = null;
 		};
-	}, [place, mapTheme, pinElement, cardElement, setCardShown]);
+	}, [place, mapTheme, pinElement, cardElement, setCardShown, zoomedOutBy]);
 
 	useEffect(() => {
 		if (cardShown) mapHandle.current?.bringCardIntoView();
