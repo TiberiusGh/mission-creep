@@ -162,6 +162,11 @@ function withLinkPreview(shell: Response, preview: LinkPreview, pageUrl: string)
 				if (preview.description !== '') meta.setAttribute('content', preview.description);
 			}
 		})
+		.on('link[rel="canonical"]', {
+			element(link) {
+				link.setAttribute('href', pageUrl);
+			}
+		})
 		.on('meta[name="theme-color"]', {
 			element(meta) {
 				meta.setAttribute('content', preview.color);

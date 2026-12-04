@@ -2,7 +2,7 @@
 
 > Turn anything into a mission.
 
-**Try it:** https://mission-creep.tiberius-gherac.workers.dev
+**Try it:** https://mission-creep.tiberiusgh.com
 
 Mission Creep is a small web app that turns everyday plans, chores, gift hints and inside jokes into a shareable "mission" image, in the style of an open-world game map: a pin on a stylised map and a mission info box with a portrait, a title, a tag line and a short briefing.
 
@@ -15,7 +15,7 @@ People already edit game screenshots by hand to make joke missions ("BUY AN ESP3
 | <img src="docs/screenshots/editor-phone.png" alt="The editor on a phone: the picture on top, the Card, Map and Style tabs below" width="300"> | <img src="docs/screenshots/invite-phone.png" alt="The invite page on a phone: a night map of Miami Beach with the pin, the mission card and game-style prompts" width="300"> |
 
 - **Working name:** Mission Creep
-- **Domain:** not decided. `missioncreep.com` is taken by an unrelated artists' showcase site. Candidates: `missioncreep.lol`, `missioncreep.app`.
+- **Domain:** `mission-creep.tiberiusgh.com`, a subdomain of the owner's site, like their other projects ([ADR 0018](docs/adr/0018-host-on-a-subdomain-of-tiberiusgh-com.md)). The old `workers.dev` address redirects to it.
 - **Status:** live, with every phase 1 must-have built (see the [roadmap](#roadmap)).
 
 ---
@@ -42,7 +42,7 @@ flowchart LR
 
 - **The image is made in the browser.** The form edits a `Mission`; `layout()` (pure and tested) works out where everything goes, and `draw` paints it on a canvas at full export size. The preview is that canvas scaled down, so Save and Share export exactly what you see.
 - **Real maps** are drawn by MapLibre from OpenFreeMap's data, in our own style, and load only when a real place is chosen.
-- **Invite links** go through the Worker: it checks the mission, the 160-px photo and the link preview picture, limits each IP to 20 invites a minute, and stores them in D1 under a random code. `/i/<code>` loads them back. The Worker also answers `/i/*` itself: it writes the invite's link preview tags into the page with HTMLRewriter, because link-preview bots don't run JavaScript, and sends a real 404 for a broken link. Addresses that match no file get the app's page with a 404 too. The Worker writes a log line only when something fails (Cloudflare Workers Logs, kept seven days). Everything else is served as static files without running the Worker ([ADR 0016](docs/adr/0016-link-previews-from-the-worker.md)).
+- **Invite links** go through the Worker: it checks the mission, the 160-px photo and the link preview picture, limits each IP to 20 invites a minute, and stores them in D1 under a random code. `/i/<code>` loads them back. The Worker also answers `/i/*` itself: it writes the invite's link preview tags into the page with HTMLRewriter, because link-preview bots don't run JavaScript, and sends a real 404 for a broken link. Addresses that match no file get the app's page with a 404 too. The editor at `/` also runs the Worker, so the old `workers.dev` address can redirect every page to `mission-creep.tiberiusgh.com` ([ADR 0018](docs/adr/0018-host-on-a-subdomain-of-tiberiusgh-com.md)). The Worker writes a log line only when something fails (Cloudflare Workers Logs, kept seven days). Everything else is served as static files without running the Worker ([ADR 0016](docs/adr/0016-link-previews-from-the-worker.md)).
 - **Deploys:** every push runs lint, tests and the build in GitHub Actions. A push to `main` also applies database migrations and deploys with Wrangler.
 
 ---
@@ -238,7 +238,7 @@ Every phase 1 must-have is built and live. What's next is in the open [issues](h
 ## Open decisions
 
 - [x] React or Web Components: **React**
-- [ ] Domain: `.lol`, `.app` or something else. Check the renewal price, not just the first year.
+- [x] Domain: `mission-creep.tiberiusgh.com`, with the old `workers.dev` address redirecting to it.
 - [x] Licence: MIT, or none (all rights reserved): **none**
 - [ ] Support link: Buy Me a Coffee or Ko-fi, or none
 
