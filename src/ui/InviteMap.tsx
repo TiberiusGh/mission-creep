@@ -129,13 +129,24 @@ interface InvitePinProps {
 	onTap: () => void;
 }
 
+function pinButtonName(
+	pin: Pick<Invite, 'pinStyle' | 'pinInitials' | 'pinLabel'>,
+	cardShown: boolean
+): string {
+	const action = cardShown ? 'Hide the mission card' : 'Show the mission card';
+	const initials = pin.pinStyle === 'initials' ? pin.pinInitials : '';
+	const visibleText = [initials, pin.pinLabel].filter((text) => text !== '').join(' ');
+	if (visibleText === '') return action;
+	return `${visibleText}: ${action.toLowerCase()}`;
+}
+
 function InvitePin({ invite, cardShown, onTap }: InvitePinProps) {
 	const markColor = textColorOnAccent(invite.accent);
 	return (
 		<button
 			type="button"
 			className="invite-pin"
-			aria-label={cardShown ? 'Hide the mission card' : 'Show the mission card'}
+			aria-label={pinButtonName(invite, cardShown)}
 			aria-expanded={cardShown}
 			aria-controls="invite-mission-card"
 			onClick={onTap}
@@ -165,6 +176,7 @@ function InvitePin({ invite, cardShown, onTap }: InvitePinProps) {
 					/>
 				)}
 			</svg>
+			{/* The space keeps the initials and the label apart in the pin's text, as in its name. */}{' '}
 			{invite.pinLabel !== '' && <span className="invite-pin-label">{invite.pinLabel}</span>}
 		</button>
 	);
