@@ -16,14 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Open an issue when it expires within 30 days
+      # Checked monthly, so the window must be longer than a month to always warn in time.
+      - name: Open an issue when it expires within 60 days
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           expires=$(sed -n 's/^Expires: //p' public/.well-known/security.txt)
           days_left=$(( ($(date -d "$expires" +%s) - $(date +%s)) / 86400 ))
           echo "security.txt expires on $expires, in $days_left days."
-          if [ "$days_left" -gt 30 ]; then exit 0; fi
+          if [ "$days_left" -gt 60 ]; then exit 0; fi
           title="Renew security.txt before it expires on ${expires%%T*}"
           open_reminders=$(gh issue list --state open --search "in:title \"Renew security.txt\"" --json number --jq 'length')
           if [ "$open_reminders" -gt 0 ]; then exit 0; fi
