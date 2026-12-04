@@ -98,7 +98,7 @@ export function App() {
 				/>
 			</main>
 
-			<SiteFooter />
+			<SiteFooter accent={mission.accent} />
 		</div>
 	);
 }
