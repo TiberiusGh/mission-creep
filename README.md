@@ -244,7 +244,7 @@ Every phase 1 must-have is built and live. What's next is in the open [issues](h
 
 ## Security
 
-To report a security problem, see [SECURITY.md](SECURITY.md). The site also serves [`/.well-known/security.txt`](public/.well-known/security.txt); a monthly GitHub Action opens an issue a month before its `Expires` date.
+To report a security problem, see [SECURITY.md](SECURITY.md). The site also serves [`/.well-known/security.txt`](public/.well-known/security.txt); a monthly GitHub Action opens an issue one to two months before its `Expires` date.
 
 ---
 
