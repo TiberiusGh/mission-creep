@@ -635,9 +635,20 @@ button:focus-visible,
 	cursor: pointer;
 }
 
-.status-bar-link:hover,
-.status-bar-link[aria-expanded='true'] {
+.status-bar-link:hover {
 	color: #ffffff;
+}
+
+.about-dialog {
+	width: auto;
+	height: auto;
+	max-height: none;
+	padding: 0;
+	border: 0;
+}
+
+.about-dialog::backdrop {
+	background: rgba(5, 6, 10, 0.62);
 }
 
 .top-bar-about {

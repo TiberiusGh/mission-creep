@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useId, useRef, type MouseEvent, type RefObject } from 'react';
 import { authorProfileUrl } from '../config';
 import { AboutText } from './AboutText';
 import { BrandIcon } from './BrandIcon';
+import { ButtonGlyph } from './ButtonGlyph';
+import './InvitePage.css';
+import { useGamepad } from './useGamepad';
 
-export function SiteFooter() {
-	const [aboutOpen, setAboutOpen] = useState(false);
-	const aboutRef = useRef<HTMLElement>(null);
-
-	useEffect(() => {
-		if (aboutOpen) aboutRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-	}, [aboutOpen]);
+export function SiteFooter({ accent }: { accent: string }) {
+	const aboutDialog = useRef<HTMLDialogElement>(null);
 
 	return (
 		<footer className="status-bar">
@@ -22,9 +20,7 @@ export function SiteFooter() {
 					<button
 						type="button"
 						className="status-bar-link"
-						aria-expanded={aboutOpen}
-						aria-controls="about"
-						onClick={() => setAboutOpen((open) => !open)}
+						onClick={() => aboutDialog.current?.showModal()}
 					>
 						About
 					</button>
@@ -46,9 +42,46 @@ export function SiteFooter() {
 					</a>
 				</nav>
 			</div>
-			<section id="about" className="about" ref={aboutRef} hidden={!aboutOpen}>
-				<AboutText headingLevel="h2" />
-			</section>
+			<AboutDialog dialogRef={aboutDialog} accent={accent} />
 		</footer>
 	);
+}
+
+interface AboutDialogProps {
+	dialogRef: RefObject<HTMLDialogElement | null>;
+	accent: string;
+}
+
+function AboutDialog({ dialogRef, accent }: AboutDialogProps) {
+	const layout = useGamepad(ignoreButton);
+	const titleId = useId();
+
+	return (
+		<dialog
+			ref={dialogRef}
+			className="invite-about about-dialog"
+			aria-labelledby={titleId}
+			onClick={closeOnBackdropClick}
+		>
+			<div className="invite-card-bar" style={{ background: accent }} />
+			<div className="invite-about-body">
+				<div className="invite-about-head">
+					<h2 id={titleId} className="invite-about-title">
+						About
+					</h2>
+					<button type="button" className="map-prompt" onClick={() => dialogRef.current?.close()}>
+						Back
+						<ButtonGlyph button="right" layout={layout} />
+					</button>
+				</div>
+				<AboutText headingLevel="h3" />
+			</div>
+		</dialog>
+	);
+}
+
+function ignoreButton() {}
+
+function closeOnBackdropClick(event: MouseEvent<HTMLDialogElement>) {
+	if (event.target === event.currentTarget) event.currentTarget.close();
 }
