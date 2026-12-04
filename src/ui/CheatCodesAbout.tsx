@@ -19,8 +19,8 @@ export function CheatCodesAbout({
 			<Heading className="about-heading">Cheat codes</Heading>
 			<p>
 				Cheat codes exist. One of them is your <strong>pay day</strong>; the other one calls the{' '}
-				<strong>Federal Bureau of Invitations</strong>, by its initials. On a keyboard, type one
-				anywhere.
+				<strong>F</strong>ederal <strong>B</strong>ureau of <strong>I</strong>nvitations, by its
+				initials. On a keyboard, type one anywhere.
 			</p>
 			<p>
 				(Cheats are tricky on a phone without a keyboard, so the Bureau left a box right here. Don't

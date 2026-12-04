@@ -1,6 +1,5 @@
 import { textColorOnAccent } from '../lib/contrast';
 import type { Invite } from '../mission/invite';
-import { CardCheatRow } from './CheatHud';
 import { IconGlyph } from './IconGlyph';
 
 export function MissionCard({ invite, shown }: { invite: Invite; shown: boolean }) {
@@ -23,7 +22,6 @@ export function MissionCard({ invite, shown }: { invite: Invite; shown: boolean 
 					</p>
 				)}
 				{invite.briefing !== '' && <p className="invite-card-briefing">{invite.briefing}</p>}
-				<CardCheatRow cheat={invite.cheat} />
 			</div>
 		</section>
 	);

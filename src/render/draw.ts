@@ -1,6 +1,5 @@
 import { iconGridSize, iconPaths, markerBadgePath, type IconName } from './icons';
 import type {
-	CardCheatRow,
 	HudIconName,
 	HudLayout,
 	InfoBoxLayout,
@@ -42,7 +41,7 @@ const pinOuterRing = {
 };
 const pinLabelOutline = { color: 'rgba(14, 16, 22, 0.85)', width: 3 };
 const hudAmountOutline = { color: 'rgba(14, 16, 22, 0.9)', width: 3.5 };
-const cardCheatDividerColor = 'rgba(255, 255, 255, 0.14)';
+const policeLights = { red: 'rgba(229, 72, 77, 0.8)', blue: 'rgba(70, 120, 255, 0.8)', reach: 44 };
 const infoBoxShadow: Shadow = { color: 'rgba(0, 0, 0, 0.35)', blur: 30, offsetY: 10 };
 const mapIconShadow: Shadow = { color: 'rgba(0, 0, 0, 0.3)', blur: 3, offsetY: 1 };
 const mapIconEdge = { color: 'rgba(14, 16, 22, 0.45)', width: 1.4 };
@@ -59,32 +58,34 @@ export function drawMission(
 	drawMap(context, layout, images.map);
 	drawPin(context, layout.pin, accent, layout.scale);
 	drawInfoBox(context, layout.infoBox, accent, images.portrait, layout.scale);
-	if (layout.infoBox.cheatRow !== null && images.hudIcons !== null) {
-		drawCardCheatRow(context, layout.infoBox.cheatRow, images.hudIcons);
-	}
 	drawWatermark(context, layout.watermark);
-	if (layout.hud !== null && images.hudIcons !== null)
+	if (layout.policeLights) drawPoliceLights(context, layout.width, layout.height);
+	if (layout.hud !== null && images.hudIcons !== null) {
 		drawHud(context, layout.hud, images.hudIcons);
+	}
 	context.restore();
 }
 
+function drawPoliceLights(context: CanvasRenderingContext2D, width: number, height: number) {
+	const reach = policeLights.reach;
+	const red = context.createLinearGradient(0, 0, reach, 0);
+	red.addColorStop(0, policeLights.red);
+	red.addColorStop(1, 'rgba(229, 72, 77, 0)');
+	context.fillStyle = red;
+	context.fillRect(0, 0, reach, height);
+	const blue = context.createLinearGradient(width, 0, width - reach, 0);
+	blue.addColorStop(0, policeLights.blue);
+	blue.addColorStop(1, 'rgba(70, 120, 255, 0)');
+	context.fillStyle = blue;
+	context.fillRect(width - reach, 0, reach, height);
+}
+
 function drawHud(context: CanvasRenderingContext2D, hud: HudLayout, icons: HudIcons) {
-	drawHudIcons(context, hud, icons);
-	if (hud.amounts !== null) drawTextBlockWithOutline(context, hud.amounts, hudAmountOutline);
-}
-
-function drawCardCheatRow(context: CanvasRenderingContext2D, row: CardCheatRow, icons: HudIcons) {
-	context.fillStyle = cardCheatDividerColor;
-	context.fillRect(row.divider.x, row.divider.y, row.divider.width, row.divider.height);
-	drawHudIcons(context, row.content, icons);
-	if (row.content.amounts !== null) drawTextBlock(context, row.content.amounts);
-}
-
-function drawHudIcons(context: CanvasRenderingContext2D, hud: HudLayout, icons: HudIcons) {
 	for (const icon of hud.icons) {
 		const { x, y, width, height } = icon.area;
 		context.drawImage(icons[icon.name], x, y, width, height);
 	}
+	if (hud.amounts !== null) drawTextBlockWithOutline(context, hud.amounts, hudAmountOutline);
 }
 
 function drawMap(context: CanvasRenderingContext2D, layout: MissionLayout, map: CanvasImageSource) {

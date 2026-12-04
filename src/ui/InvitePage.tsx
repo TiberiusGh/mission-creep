@@ -151,7 +151,7 @@ function InviteDetails({ invite }: { invite: Invite }) {
 					ref={mapControls}
 					invite={invite}
 					locked={aboutOpen}
-					card={<MissionCard invite={{ ...invite, cheat }} shown={cardShown} />}
+					card={<MissionCard invite={invite} shown={cardShown} />}
 					cardShown={cardShown}
 					setCardShown={setCardShown}
 				/>

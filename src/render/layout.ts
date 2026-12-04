@@ -78,12 +78,6 @@ export interface InfoBoxLayout {
 	title: TextBlock;
 	tagLine: { icon: Rectangle; iconName: IconName; text: TextBlock } | null;
 	briefing: TextBlock;
-	cheatRow: CardCheatRow | null;
-}
-
-export interface CardCheatRow {
-	divider: Rectangle;
-	content: HudLayout;
 }
 
 export interface MapIcon {
@@ -112,6 +106,7 @@ export interface MissionLayout {
 	infoBox: InfoBoxLayout;
 	watermark: { box: Rectangle; radius: number; text: TextBlock };
 	hud: HudLayout | null;
+	policeLights: boolean;
 }
 
 export interface DrawingFrame {
@@ -148,14 +143,6 @@ const hudIconGap = 5;
 const hudStarSize = 26;
 const hudStarGap = 2;
 export const wantedStars = 5;
-const cardCheatGap = 7;
-const cardCheatRowHeight = 17;
-const cardCheatAmountGap = 12;
-const cardCheatAmountStyle: TextStyle = {
-	font: '700 15px "Barlow Condensed", sans-serif',
-	letterSpacing: 0.4,
-	color: '#FFFFFF'
-};
 const hudAmountStyle: TextStyle = {
 	font: '700 26px "Barlow Condensed", sans-serif',
 	letterSpacing: 0.5,
@@ -259,7 +246,8 @@ function layoutOnFrame(
 		pin,
 		infoBox,
 		watermark,
-		hud
+		hud,
+		policeLights: mission.cheat === 'fbi'
 	};
 }
 
@@ -281,7 +269,8 @@ export function layoutView(
 		pin: pinLayout(mission, frame),
 		infoBox: infoBoxLayout(mission, frame, measure),
 		watermark: watermarkLayout(frame, measure, credit),
-		hud: hudLayout(mission.cheat, frame)
+		hud: hudLayout(mission.cheat, frame),
+		policeLights: mission.cheat === 'fbi'
 	};
 }
 
@@ -516,13 +505,7 @@ function infoBoxAt(
 	);
 	const briefingTop = (tagLine?.bottom ?? head.bottom) + infoBoxRowGap;
 	const briefing = briefingRow(mission.briefing, contentX, contentWidth, briefingTop, measure);
-	const cheatRowTop = briefing.bottom + infoBoxRowGap;
-	const cheatRow =
-		mission.cheat === null
-			? null
-			: cardCheatRow(mission.cheat, contentX, contentWidth, cheatRowTop, measure);
-	const contentBottom = cheatRow === null ? briefing.bottom : cheatRowBottom(cheatRowTop);
-	const boxBottom = contentBottom + infoBoxPadding.bottom;
+	const boxBottom = briefing.bottom + infoBoxPadding.bottom;
 
 	return {
 		box: { x: boxX, y: boxTop, width: boxWidth, height: boxBottom - boxTop },
@@ -534,58 +517,8 @@ function infoBoxAt(
 			tagLine === null
 				? null
 				: { icon: tagLine.icon, iconName: tagLine.iconName, text: tagLine.text },
-		briefing: briefing.text,
-		cheatRow
+		briefing: briefing.text
 	};
-}
-
-function cardCheatRow(
-	cheat: Cheat,
-	contentX: number,
-	contentWidth: number,
-	top: number,
-	measure: MeasureText
-): CardCheatRow {
-	const centreY = top + cardCheatGap + cardCheatRowHeight / 2;
-	return {
-		divider: { x: contentX, y: top, width: contentWidth, height: 0.8 },
-		content:
-			cheat === 'payday'
-				? paydayCardRow(contentX, centreY, measure)
-				: wantedCardRow(contentX, centreY)
-	};
-}
-
-function cheatRowBottom(top: number): number {
-	return top + cardCheatGap + cardCheatRowHeight;
-}
-
-function paydayCardRow(left: number, centreY: number, measure: MeasureText): HudLayout {
-	const icons: HudLayout['icons'] = [];
-	const lines: TextLine[] = [];
-	let x = left;
-	for (const row of paydayRows) {
-		lines.push({ text: row.amount, x, y: centreY });
-		x += measure(row.amount, cardCheatAmountStyle) + 3;
-		icons.push({
-			name: row.icon,
-			area: squareAround(x + cardCheatRowHeight / 2, centreY, cardCheatRowHeight)
-		});
-		x += cardCheatRowHeight + cardCheatAmountGap;
-	}
-	return { icons, amounts: textBlock(cardCheatAmountStyle, 'left', lines) };
-}
-
-function wantedCardRow(left: number, centreY: number): HudLayout {
-	const icons = Array.from({ length: wantedStars }, (_, index) => ({
-		name: 'star' as const,
-		area: squareAround(
-			left + cardCheatRowHeight / 2 + index * (cardCheatRowHeight + 1),
-			centreY,
-			cardCheatRowHeight
-		)
-	}));
-	return { icons, amounts: null };
 }
 
 function headRow(
