@@ -9,7 +9,7 @@ export interface PlacedIcon {
 	color: string;
 }
 
-export interface WorldIcon {
+interface WorldIcon {
 	latitude: number;
 	longitude: number;
 	name: IconName;
@@ -27,7 +27,7 @@ export interface MarkArea {
 
 export const inviteMapIconSize = 26;
 
-export const mapIconColors = {
+const mapIconColors = {
 	yellow: '#F6D278',
 	teal: '#5CC8B8',
 	lavender: '#C6A2F0',
@@ -59,7 +59,7 @@ const furthestKilometres = 12000;
 const earthRadiusKilometres = 6371;
 const furthestLatitude = 85;
 
-export function seededRandom(seed: number): () => number {
+function seededRandom(seed: number): () => number {
 	let state = seed;
 	return () => {
 		state = (state + 0x6d2b79f5) | 0;

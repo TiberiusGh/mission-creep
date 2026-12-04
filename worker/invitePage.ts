@@ -67,7 +67,14 @@ export async function invitePage(request: Request, env: InviteBindings): Promise
 
 export async function missingPage(request: Request, env: InviteBindings): Promise<Response> {
 	const shell = await env.ASSETS.fetch(new URL('/', request.url));
-	return withoutIndexing(shell, 404);
+	const page = new HTMLRewriter()
+		.on('title', {
+			element(title) {
+				title.setInnerContent(notFoundPageTitle);
+			}
+		})
+		.transform(shell);
+	return withoutIndexing(page, 404);
 }
 
 export async function linkPreviewFor(path: string, env: InviteBindings): Promise<LinkPreview> {

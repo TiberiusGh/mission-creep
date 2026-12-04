@@ -9,7 +9,7 @@ export function MissionCard({ invite, shown }: { invite: Invite; shown: boolean 
 			className={shown ? 'invite-card' : 'invite-card invite-card-hidden'}
 			aria-label="Mission"
 		>
-			<div className="invite-card-bar" style={{ background: invite.accent }} />
+			<div className="accent-bar" style={{ background: invite.accent }} />
 			<div className="invite-card-body">
 				<div className="invite-card-head">
 					<InvitePortrait invite={invite} />

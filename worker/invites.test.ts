@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fakeBindings } from './fakeBindings';
+import { fakeBindings } from './testing/fakeBindings';
 import { handleRequest, routeFor } from './index';
 import {
 	createInvite,

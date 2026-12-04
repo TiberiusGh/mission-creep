@@ -1,9 +1,8 @@
 import { useId, useRef, type MouseEvent, type RefObject } from 'react';
 import { authorProfileUrl } from '../config';
+import { AboutPanel } from './AboutPanel';
 import { AboutText } from './AboutText';
 import { BrandIcon } from './BrandIcon';
-import { ButtonGlyph } from './ButtonGlyph';
-import './InvitePage.css';
 import { useGamepad } from './useGamepad';
 
 export function SiteFooter({ accent }: { accent: string }) {
@@ -59,23 +58,18 @@ function AboutDialog({ dialogRef, accent }: AboutDialogProps) {
 	return (
 		<dialog
 			ref={dialogRef}
-			className="invite-about about-dialog"
+			className="about-panel about-dialog"
 			aria-labelledby={titleId}
 			onClick={closeOnBackdropClick}
 		>
-			<div className="invite-card-bar" style={{ background: accent }} />
-			<div className="invite-about-body">
-				<div className="invite-about-head">
-					<h2 id={titleId} className="invite-about-title">
-						About
-					</h2>
-					<button type="button" className="map-prompt" onClick={() => dialogRef.current?.close()}>
-						Back
-						<ButtonGlyph button="right" layout={layout} />
-					</button>
-				</div>
+			<AboutPanel
+				titleId={titleId}
+				accent={accent}
+				layout={layout}
+				onBack={() => dialogRef.current?.close()}
+			>
 				<AboutText headingLevel="h3" />
-			</div>
+			</AboutPanel>
 		</dialog>
 	);
 }

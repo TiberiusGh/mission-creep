@@ -145,11 +145,6 @@
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
-.invite-card-bar {
-	height: 4.5px;
-	box-shadow: inset 0 0 0 0.8px #0e1016;
-}
-
 .invite-card-body {
 	display: flex;
 	flex-direction: column;
@@ -216,31 +211,6 @@
 	align-items: flex-end;
 }
 
-.map-prompt {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	min-height: 36px;
-	padding: 0;
-	background: none;
-	border: 0;
-	color: #ffffff;
-	font: 700 19px var(--display-font);
-	letter-spacing: 0.4px;
-	text-transform: uppercase;
-	text-decoration: none;
-	text-shadow:
-		-1px -1px 0 #0e1016,
-		1px -1px 0 #0e1016,
-		-1px 1px 0 #0e1016,
-		1px 1px 0 #0e1016,
-		0 0 3px rgba(14, 16, 22, 0.8);
-	cursor: pointer;
-	transition:
-		opacity 0.18s ease,
-		visibility 0.18s;
-}
-
 .invite-card-hidden,
 .map-prompt-hidden {
 	opacity: 0;
@@ -252,23 +222,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.invite-card,
-	.map-prompt {
+	.invite-card {
 		transition: none;
 	}
-}
-
-.map-prompt:hover {
-	color: #f27a3a;
-}
-
-.map-prompt:disabled {
-	cursor: progress;
-}
-
-.button-glyph {
-	width: 26px;
-	height: 26px;
 }
 
 .invite-about-backdrop {
@@ -280,55 +236,7 @@
 .invite-about {
 	position: absolute;
 	inset: 8px;
-	max-width: 520px;
-	margin: 0 auto;
 	z-index: 5;
-	overflow: auto;
-	background: rgba(26, 29, 38, 0.95);
-	border-radius: 2px;
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-	color: var(--muted);
-	font-size: 13px;
-	line-height: 1.5;
-}
-
-.invite-about-body {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-	padding: 8px 16px 16px;
-}
-
-.invite-about-head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-}
-
-.invite-about-title {
-	margin: 0;
-	color: #ffffff;
-	font: 700 26px/1 var(--display-font);
-	letter-spacing: 0.5px;
-	text-transform: uppercase;
-}
-
-.invite-about p {
-	margin: 0;
-}
-
-.invite-about a {
-	color: var(--text);
-}
-
-.invite-about a:hover {
-	color: #ffffff;
-}
-
-.invite-about-small-print {
-	margin-top: 6px;
-	font-size: 11px;
 }
 
 .invite-title {
@@ -394,16 +302,6 @@
 	.map-prompts {
 		right: 28px;
 		bottom: 34px;
-	}
-
-	.map-prompt {
-		min-height: 40px;
-		font-size: 22px;
-	}
-
-	.button-glyph {
-		width: 30px;
-		height: 30px;
 	}
 }
 
