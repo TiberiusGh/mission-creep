@@ -136,6 +136,58 @@ export const presetMissions: PresetMission[] = [
 		pinLabel: 'No signal',
 		accent: green,
 		mapTheme: 'day'
+	},
+	{
+		title: 'Is It Plugged In?',
+		tagIcon: 'info',
+		tagLine: 'Unpaid IT department since 2009',
+		briefing:
+			"Go to your parents' house. The internet is 'completely broken'. It's unplugged. Fix it in four seconds, then stay three hours to set up the printer. Again.",
+		pinStyle: 'icon',
+		pinInitials: 'IT',
+		pinIcon: 'wrench',
+		pinLabel: 'Sun 14:00',
+		accent: green,
+		mapTheme: 'day'
+	},
+	{
+		title: 'Range Anxiety',
+		tagIcon: 'clock',
+		tagLine: 'Estimated range: vibes',
+		briefing:
+			"Go to the only fast charger in town. A car that finished charging an hour ago is still on it. Its owner is at brunch. You're on 3%. Make a friend.",
+		pinStyle: 'icon',
+		pinInitials: 'EV',
+		pinIcon: 'bolt',
+		pinLabel: '3%',
+		accent: lavender,
+		mapTheme: 'night'
+	},
+	{
+		title: 'Just a Trim',
+		tagIcon: 'info',
+		tagLine: 'Say it looks great',
+		briefing:
+			"Go to the hairdresser. Ask for 'just a trim'. They nod and reach for the clippers. Watch the pile on the floor grow. Keep smiling. Say it looks great. Tip.",
+		pinStyle: 'initials',
+		pinInitials: 'JT',
+		pinIcon: 'star',
+		pinLabel: 'Sat 10:30',
+		accent: pink,
+		mapTheme: 'day'
+	},
+	{
+		title: 'Humbled and Honoured',
+		tagIcon: 'info',
+		tagLine: 'Agree? Thoughts below.',
+		briefing:
+			"Go to the networking breakfast. Collect eleven business cards. Say 'synergy' twice. Learn nothing. Post that you're humbled and honoured to have been there.",
+		pinStyle: 'initials',
+		pinInitials: 'HH',
+		pinIcon: 'star',
+		pinLabel: 'Breakfast 07:30',
+		accent: lavender,
+		mapTheme: 'day'
 	}
 ];
 
