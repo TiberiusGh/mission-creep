@@ -1,947 +1,1215 @@
 {
 	"v": 3,
 	"createdOnFiles": {
-		"v": 1,
-		"at": "2026-11-29T17:20:00Z"
+		"at": "2026-11-29T17:20:00Z",
+		"v": 1
 	},
 	"title": "Mission Creep – what's next",
 	"launch": {
 		"view": "canvas"
 	},
-	"pages": [],
+	"pages": [
+		{
+			"id": "map-and-card",
+			"name": "Map and card"
+		},
+		{
+			"id": "editor",
+			"name": "Editor"
+		},
+		{
+			"id": "invite-and-sharing",
+			"name": "Invite page and sharing"
+		},
+		{
+			"id": "cheat-codes",
+			"name": "Cheat codes"
+		},
+		{
+			"id": "presets",
+			"name": "Preset missions"
+		}
+	],
+	"designSystems": [],
 	"boards": {
-		"Main.dc.html": {
-			"x": 0,
-			"y": 0,
-			"w": 360,
-			"h": 640,
-			"title": "Story · 1080×1920 · live now",
-			"radius": 12
-		},
-		"Post.dc.html": {
-			"x": 440,
-			"y": 0,
-			"w": 560,
+		"CardAllEyebrow.dc.html": {
 			"h": 560,
-			"title": "Post · 1080×1080 · live now",
-			"radius": 12
-		},
-		"Wide.dc.html": {
-			"x": 1080,
-			"y": 0,
-			"w": 640,
-			"h": 360,
-			"title": "Wide · 1920×1080 · live now",
-			"radius": 12
-		},
-		"MapStory.dc.html": {
-			"x": 0,
-			"y": 1700,
-			"w": 360,
-			"h": 640,
-			"title": "Draft: Story with the GTA VI-style map",
-			"radius": 12
-		},
-		"MapPost.dc.html": {
-			"x": 440,
-			"y": 1700,
-			"w": 560,
-			"h": 560,
-			"title": "Draft: Post with the GTA VI-style map",
-			"radius": 12
-		},
-		"MapWide.dc.html": {
-			"x": 1080,
-			"y": 1700,
-			"w": 640,
-			"h": 360,
-			"title": "Draft: Wide with the GTA VI-style map",
-			"radius": 12
-		},
-		"FormSections.dc.html": {
-			"x": 0,
-			"y": 2900,
-			"w": 420,
-			"h": 1420,
-			"title": "Option A: Card / Pin / Image sections",
-			"radius": 14
-		},
-		"FormFlat.dc.html": {
-			"x": 500,
-			"y": 2900,
-			"w": 420,
-			"h": 1420,
-			"title": "Option B: flat, sub-fields attached",
-			"radius": 14
-		},
-		"FooterAEditor.dc.html": {
-			"x": 0,
-			"y": 4920,
-			"w": 390,
-			"h": 420,
-			"title": "A · Editor: one quiet line",
-			"radius": 12
-		},
-		"FooterBEditor.dc.html": {
-			"x": 470,
-			"y": 4920,
-			"w": 390,
-			"h": 420,
-			"title": "B · Editor: a real footer",
-			"radius": 12
-		},
-		"FooterCEditor.dc.html": {
-			"x": 940,
-			"y": 4920,
-			"w": 390,
-			"h": 420,
-			"title": "C · Editor: game status bar",
-			"radius": 12
-		},
-		"FooterAInvite.dc.html": {
-			"x": 0,
-			"y": 5460,
-			"w": 390,
-			"h": 420,
-			"title": "A · Invite page: one quiet line",
-			"radius": 12
-		},
-		"FooterBInvite.dc.html": {
-			"x": 470,
-			"y": 5460,
-			"w": 390,
-			"h": 420,
-			"title": "B · Invite page: a real footer",
-			"radius": 12
-		},
-		"FooterCInvite.dc.html": {
-			"x": 940,
-			"y": 5460,
-			"w": 390,
-			"h": 420,
-			"title": "C · Invite page: game status bar",
-			"radius": 12
-		},
-		"InviteCardA.dc.html": {
-			"x": 0,
-			"y": 6480,
-			"w": 390,
-			"h": 844,
-			"title": "Card A: where it is, restyled",
-			"radius": 12
-		},
-		"InviteCardB.dc.html": {
-			"x": 470,
-			"y": 6480,
-			"w": 390,
-			"h": 844,
-			"title": "Card B: slides up over the map",
-			"radius": 12
-		},
-		"InviteCardC.dc.html": {
-			"x": 940,
-			"y": 6480,
-			"w": 390,
-			"h": 844,
-			"title": "Card C: sits on the map, like the image",
-			"radius": 12
-		},
-		"InviteCardD.dc.html": {
-			"x": 1850,
-			"y": 6480,
-			"w": 390,
-			"h": 844,
-			"title": "Card D: square 1:1, like the Post picture",
-			"radius": 12
-		},
-		"InviteCardDAbout.dc.html": {
-			"x": 1850,
-			"y": 7444,
-			"w": 390,
-			"h": 844,
-			"title": "Card D: About open",
-			"radius": 12
-		},
-		"InviteE.dc.html": {
-			"x": 0,
-			"y": 8888,
-			"w": 390,
-			"h": 844,
-			"title": "E: full-screen map (phone)",
-			"radius": 12
-		},
-		"InviteEDesktop.dc.html": {
-			"x": 470,
-			"y": 8888,
-			"w": 1280,
-			"h": 800,
-			"title": "E: full-screen map (big screen)",
-			"radius": 12
-		},
-		"InviteF.dc.html": {
-			"x": 1830,
-			"y": 8888,
-			"w": 390,
-			"h": 844,
-			"title": "F: the shared image and a game menu",
-			"radius": 12
-		},
-		"InviteG.dc.html": {
-			"x": 2300,
-			"y": 8888,
-			"w": 390,
-			"h": 844,
-			"title": "G: square map and a readable briefing",
-			"radius": 12
-		},
-		"EditorStickyTop.dc.html": {
-			"x": 0,
-			"y": 10332,
-			"w": 390,
-			"h": 844,
-			"title": "1 · Picture stays in view (top of the page)",
-			"radius": 12
-		},
-		"EditorStickyMap.dc.html": {
-			"x": 470,
-			"y": 10332,
-			"w": 390,
-			"h": 844,
-			"title": "1 · Picture stays in view (scrolled to Map)",
-			"radius": 12
-		},
-		"EditorDrawerClosed.dc.html": {
-			"x": 940,
-			"y": 10332,
-			"w": 390,
-			"h": 844,
-			"title": "2 · Picture first, drawer closed",
-			"radius": 12
-		},
-		"EditorDrawerMap.dc.html": {
-			"x": 1410,
-			"y": 10332,
-			"w": 390,
-			"h": 844,
-			"title": "2 · Picture first, drawer open on Map",
-			"radius": 12
-		},
-		"EditorRevisedTop.dc.html": {
-			"x": 0,
-			"y": 11500,
-			"w": 390,
-			"h": 844,
-			"title": "1 revised · Top of the page: the whole picture",
-			"radius": 12
-		},
-		"EditorRevisedCard.dc.html": {
-			"x": 470,
-			"y": 11500,
-			"w": 390,
-			"h": 844,
-			"title": "1 revised · Scrolled: full-width strip, Card tab",
-			"radius": 12
-		},
-		"EditorRevisedMap.dc.html": {
-			"x": 940,
-			"y": 11500,
-			"w": 390,
-			"h": 844,
-			"title": "1 revised · Scrolled: full-width strip, Map tab",
-			"radius": 12
-		},
-		"EditorTabCard.dc.html": {
-			"x": 0,
-			"y": 12944,
-			"w": 390,
-			"h": 844,
-			"title": "Opens on Card",
-			"radius": 12
-		},
-		"EditorTabPin.dc.html": {
-			"x": 470,
-			"y": 12944,
-			"w": 390,
-			"h": 844,
-			"title": "Pin tab",
-			"radius": 12
-		},
-		"EditorTabMap.dc.html": {
-			"x": 940,
-			"y": 12944,
-			"w": 390,
-			"h": 844,
-			"title": "Map tab",
-			"radius": 12
-		},
-		"EditorTabStyle.dc.html": {
-			"x": 1410,
-			"y": 12944,
-			"w": 390,
-			"h": 844,
-			"title": "Style tab",
-			"radius": 12
-		},
-		"EditorPulledDown.dc.html": {
-			"x": 1880,
-			"y": 12944,
-			"w": 390,
-			"h": 844,
-			"title": "Menu pulled down: the whole picture",
-			"radius": 12
-		},
-		"EditorInviteSheet.dc.html": {
-			"x": 2350,
-			"y": 12944,
-			"w": 390,
-			"h": 844,
-			"title": "After pressing Invite link",
-			"radius": 12
-		},
-		"EditorThreeCard.dc.html": {
-			"x": 0,
-			"y": 14352,
-			"w": 390,
-			"h": 844,
-			"title": "Three tabs · Card",
-			"radius": 12
-		},
-		"EditorThreeMapInitials.dc.html": {
-			"x": 470,
-			"y": 14352,
-			"w": 390,
-			"h": 844,
-			"title": "Three tabs · Map, pin as initials",
-			"radius": 12
-		},
-		"EditorThreeMapIcon.dc.html": {
-			"x": 940,
-			"y": 14352,
-			"w": 390,
-			"h": 844,
-			"title": "Three tabs · Map, pin as an icon",
-			"radius": 12
-		},
-		"EditorThreeStyle.dc.html": {
-			"x": 1410,
-			"y": 14352,
-			"w": 390,
-			"h": 844,
-			"title": "Three tabs · Style",
-			"radius": 12
-		},
-		"EditorThreeInvite.dc.html": {
-			"x": 1880,
-			"y": 14352,
-			"w": 390,
-			"h": 844,
-			"title": "Invite link panel, clearer note",
-			"radius": 12
-		},
-		"SizeTodayStrip.dc.html": {
-			"x": 0,
-			"y": 15760,
-			"w": 390,
-			"h": 844,
-			"title": "Today · strip at half the screen",
-			"radius": 12
-		},
-		"SizeSmallerStrip.dc.html": {
-			"x": 470,
-			"y": 15760,
-			"w": 390,
-			"h": 844,
-			"title": "Smaller card and pin, map zoomed out · strip",
-			"radius": 12
-		},
-		"SizeTodayWhole.dc.html": {
-			"x": 940,
-			"y": 15760,
-			"w": 390,
-			"h": 844,
-			"title": "Today · whole picture",
-			"radius": 12
-		},
-		"SizeSmallerWhole.dc.html": {
-			"x": 1410,
-			"y": 15760,
-			"w": 390,
-			"h": 844,
-			"title": "Smaller · whole picture",
-			"radius": 12
-		},
-		"FooterPhoneToday.dc.html": {
-			"x": 0,
-			"y": 17168,
-			"w": 390,
-			"h": 844,
-			"title": "Today · footer floats above Share (Style tab)",
-			"radius": 12
-		},
-		"FooterPhoneAStyle.dc.html": {
-			"x": 470,
-			"y": 17168,
-			"w": 390,
-			"h": 844,
-			"title": "A · Footer always under the bar (Style)",
-			"radius": 12
-		},
-		"FooterPhoneACard.dc.html": {
-			"x": 940,
-			"y": 17168,
-			"w": 390,
-			"h": 844,
-			"title": "A · Footer always under the bar (Card)",
-			"radius": 12
-		},
-		"FooterPhoneBStyle.dc.html": {
-			"x": 1410,
-			"y": 17168,
-			"w": 390,
-			"h": 844,
-			"title": "B · No footer: About in the logo bar",
-			"radius": 12
-		},
-		"FooterPhoneBAbout.dc.html": {
-			"x": 1880,
-			"y": 17168,
-			"w": 390,
-			"h": 844,
-			"title": "B · About opened",
-			"radius": 12
-		},
-		"FooterPhoneCStyle.dc.html": {
-			"x": 2350,
-			"y": 17168,
-			"w": 390,
-			"h": 844,
-			"title": "C · Quiet footer at the end of each tab",
-			"radius": 12
-		},
-		"ZoomStoryToday.dc.html": {
-			"x": 0,
-			"y": 18600,
-			"w": 360,
-			"h": 640,
-			"title": "Today · card 72 % of the width"
-		},
-		"ZoomStoryA.dc.html": {
-			"x": 440,
-			"y": 18600,
-			"w": 360,
-			"h": 640,
-			"title": "A · card 65 % (frame 11 % bigger)"
-		},
-		"ZoomStoryB.dc.html": {
-			"x": 880,
-			"y": 18600,
-			"w": 360,
-			"h": 640,
-			"title": "B · card 60 % (frame 21 % bigger)"
-		},
-		"ZoomStoryC.dc.html": {
-			"x": 1320,
-			"y": 18600,
-			"w": 360,
-			"h": 640,
-			"title": "C · card 54 % (frame 33 % bigger)"
-		},
-		"ZoomInviteToday.dc.html": {
-			"x": 0,
-			"y": 19820,
-			"w": 390,
-			"h": 844,
-			"title": "Today · zoom 15, card full size"
-		},
-		"ZoomInviteA.dc.html": {
-			"x": 470,
-			"y": 19820,
-			"w": 390,
-			"h": 844,
-			"title": "A · zoom 14.5, card 90 %"
-		},
-		"ZoomInviteB.dc.html": {
-			"x": 940,
-			"y": 19820,
-			"w": 390,
-			"h": 844,
-			"title": "B · zoom 14, card 80 %"
-		},
-		"DistanceToday.dc.html": {
-			"x": 0,
-			"y": 21244,
-			"w": 390,
-			"h": 844,
-			"title": "Today · under the pin, under the card"
-		},
-		"DistanceCard.dc.html": {
-			"x": 470,
-			"y": 21244,
-			"w": 390,
-			"h": 844,
-			"title": "A · a line in the card"
-		},
-		"DistancePrompt.dc.html": {
-			"x": 940,
-			"y": 21244,
-			"w": 390,
-			"h": 844,
-			"title": "B · the prompt shows it"
-		},
-		"DistanceChip.dc.html": {
-			"x": 1410,
-			"y": 21244,
-			"w": 390,
-			"h": 844,
-			"title": "C · under the pin, on a chip, growing left"
-		},
-		"SearchToday.dc.html": {
-			"x": 0,
-			"y": 22668,
-			"w": 390,
-			"h": 844,
-			"title": "Today · suggestions under the keyboard"
-		},
-		"SearchHide.dc.html": {
-			"x": 470,
-			"y": 22668,
-			"w": 390,
-			"h": 844,
-			"title": "A · the picture slides away while searching"
-		},
-		"SearchSheet.dc.html": {
-			"x": 940,
-			"y": 22668,
-			"w": 390,
-			"h": 844,
-			"title": "B · a search sheet above the keyboard"
-		},
-		"CreditToday.dc.html": {
-			"x": 0,
-			"y": 24092,
-			"w": 881,
-			"h": 844,
-			"title": "Today · chip bottom right (image), map credit top left (page)"
-		},
-		"CreditLeft.dc.html": {
-			"x": 961,
-			"y": 24092,
-			"w": 881,
-			"h": 844,
-			"title": "A · a chip in the bottom-left corner"
-		},
-		"CreditCard.dc.html": {
-			"x": 1922,
-			"y": 24092,
-			"w": 881,
-			"h": 844,
-			"title": "B · under the card, moving with it"
-		},
-		"CreditBar.dc.html": {
-			"x": 2883,
-			"y": 24092,
-			"w": 881,
-			"h": 844,
-			"title": "C · a thin bar along the bottom edge"
-		},
-		"DownloadPrompt.dc.html": {
-			"x": 0,
-			"y": 25516,
-			"w": 390,
-			"h": 844,
-			"title": "A · a fifth prompt: SAVE IMAGE (R1)"
-		},
-		"DownloadAbout.dc.html": {
-			"x": 470,
-			"y": 25516,
-			"w": 390,
-			"h": 844,
-			"title": "B · a button at the top of About"
-		},
-		"DownloadTopBar.dc.html": {
-			"x": 940,
-			"y": 25516,
-			"w": 390,
-			"h": 844,
-			"title": "C · Save image in the logo bar"
-		},
-		"DownloadResult.dc.html": {
-			"x": 1410,
-			"y": 25516,
-			"w": 360,
-			"h": 640,
-			"title": "What you get: the Story image, made on the friend's phone"
-		},
-		"PlaceOpens.dc.html": {
-			"x": 0,
-			"y": 26940,
-			"w": 390,
-			"h": 844,
-			"title": "Opens on a random real place (Card tab)"
-		},
-		"PlaceNearMe.dc.html": {
-			"x": 470,
-			"y": 26940,
-			"w": 390,
-			"h": 844,
-			"title": "Map tab: Near me replaces Drawn map"
-		},
-		"PlaceInviteWarning.dc.html": {
-			"x": 940,
-			"y": 26940,
-			"w": 390,
-			"h": 844,
-			"title": "Invite link made from your location: a warning"
-		},
-		"PreviewSiteMission.dc.html": {
-			"x": 0,
-			"y": 28364,
-			"w": 600,
-			"h": 315,
-			"title": "Site A · a Wide mission image: TURN ANYTHING INTO A MISSION"
-		},
-		"PreviewSiteBrand.dc.html": {
-			"x": 680,
-			"y": 28364,
-			"w": 600,
-			"h": 315,
-			"title": "Site B · logo, line and a Story image"
-		},
-		"PreviewSiteEditor.dc.html": {
-			"x": 1360,
-			"y": 28364,
-			"w": 600,
-			"h": 315,
-			"title": "Site C · the editor itself"
-		},
-		"PreviewInvites.dc.html": {
-			"x": 2040,
-			"y": 28364,
-			"w": 881,
-			"h": 844,
-			"title": "Invite links: text only, the photo, or a picture of the mission"
-		},
-		"CreditLineA.dc.html": {
-			"x": 0,
-			"y": 29788,
-			"w": 881,
-			"h": 844,
-			"title": "A · one line: made with Mission Creep · credits (too wide for a phone screen)"
-		},
-		"CreditLineB.dc.html": {
-			"x": 961,
-			"y": 29788,
-			"w": 881,
-			"h": 844,
-			"title": "B · one line, without \"made with\""
-		},
-		"CreditLineC.dc.html": {
-			"x": 1922,
-			"y": 29788,
-			"w": 881,
-			"h": 844,
-			"title": "C · B with no background, outlined like the pin label"
-		},
-		"SpawnIconCrosshair.dc.html": {
-			"x": 0,
-			"y": 31212,
-			"w": 374,
-			"h": 120,
-			"title": "Crosshair (today)"
-		},
-		"SpawnIconArrow.dc.html": {
-			"x": 454,
-			"y": 31212,
-			"w": 374,
-			"h": 120,
-			"title": "Location arrow"
-		},
-		"SpawnIconPlayer.dc.html": {
-			"x": 908,
-			"y": 31212,
-			"w": 374,
-			"h": 120,
-			"title": "Player marker"
-		},
-		"SpawnIconPin.dc.html": {
-			"x": 1362,
-			"y": 31212,
-			"w": 374,
-			"h": 120,
-			"title": "Map pin"
-		},
-		"SpawnIconRespawn.dc.html": {
-			"x": 1816,
-			"y": 31212,
-			"w": 374,
-			"h": 120,
-			"title": "Respawn"
-		},
-		"SpawnIconRadar.dc.html": {
-			"x": 2270,
-			"y": 31212,
-			"w": 374,
-			"h": 120,
-			"title": "Radar ping"
-		},
-		"NightToday.dc.html": {
-			"x": 0,
-			"y": 31912,
-			"w": 1279,
-			"h": 844,
-			"title": "Night map today: Story, invite page, zoomed out"
-		},
-		"NightProposal.dc.html": {
-			"x": 1359,
-			"y": 31912,
-			"w": 1279,
-			"h": 844,
-			"title": "The proposal as written: near-white roads, violet water, HUD labels at 60 %"
-		},
-		"NightTuned.dc.html": {
-			"x": 2718,
-			"y": 31912,
-			"w": 1279,
-			"h": 844,
-			"title": "Toned down: light grey-violet roads, violet motorway kept, HUD labels at 75 %"
-		},
-		"NightCloseups.dc.html": {
-			"x": 4077,
-			"y": 31912,
-			"w": 942,
-			"h": 858,
-			"title": "Close-ups: under the card, and labels zoomed out (today, proposal, toned down)"
-		},
-		"CardToday.dc.html": {
-			"x": 0,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "Today"
-		},
-		"CardLeftRule.dc.html": {
-			"x": 575,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "1a · No top bar: a 2 px accent rule on the left"
-		},
-		"CardEyebrow.dc.html": {
-			"x": 1150,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "1b · No top bar: a small MISSION label above the title"
-		},
-		"CardFade78.dc.html": {
-			"x": 1725,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "2a · Fade kept, far side 78 % instead of 62 %"
-		},
-		"CardFlat.dc.html": {
-			"x": 2300,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "2b · No fade: flat 86 % with a 6 px blur behind"
-		},
-		"CardShadow.dc.html": {
-			"x": 2875,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "3 · A flat shadow instead of a floating one"
-		},
-		"CardMeta.dc.html": {
-			"x": 3450,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "4 · A meta row: PLACE / MIAMI BEACH"
-		},
-		"CardBreathe.dc.html": {
-			"x": 4025,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "5 · More padding, 13 px briefing at 1.5"
-		},
-		"CardPortrait.dc.html": {
-			"x": 4600,
-			"y": 33350,
-			"w": 495,
-			"h": 420,
-			"title": "6 · 40 px portrait, light border; dark placeholder with an accent edge"
-		},
-		"CardTogetherToday.dc.html": {
-			"x": 0,
-			"y": 34350,
+			"title": "All together, with the MISSION label (1b + 2b + 3 + 4 + 5 + 6)",
 			"w": 660,
-			"h": 560,
-			"title": "Today"
+			"x": 1480,
+			"y": 11366,
+			"page": "map-and-card"
 		},
 		"CardAllLeftRule.dc.html": {
+			"h": 560,
+			"title": "All together, with the left rule (1a + 2b + 3 + 4 + 5 + 6)",
+			"w": 660,
 			"x": 740,
-			"y": 34350,
-			"w": 660,
-			"h": 560,
-			"title": "All together, with the left rule (1a + 2b + 3 + 4 + 5 + 6)"
+			"y": 11366,
+			"page": "map-and-card"
 		},
-		"CardAllEyebrow.dc.html": {
-			"x": 1480,
-			"y": 34350,
-			"w": 660,
-			"h": 560,
-			"title": "All together, with the MISSION label (1b + 2b + 3 + 4 + 5 + 6)"
-		},
-		"CornerToday.dc.html": {
-			"x": 0,
-			"y": 35490,
-			"w": 1191,
+		"CardBreathe.dc.html": {
 			"h": 420,
-			"title": "A · Today: 2 px rounded card and portrait"
+			"title": "5 · More padding, 13 px briefing at 1.5",
+			"w": 495,
+			"x": 4025,
+			"y": 10266,
+			"page": "map-and-card"
 		},
-		"CornerCard.dc.html": {
-			"x": 0,
-			"y": 35990,
-			"w": 1191,
+		"CardEyebrow.dc.html": {
 			"h": 420,
-			"title": "B · Square card, portrait still rounded"
+			"title": "1b · No top bar: a small MISSION label above the title",
+			"w": 495,
+			"x": 1150,
+			"y": 10266,
+			"page": "map-and-card"
+		},
+		"CardFade78.dc.html": {
+			"h": 420,
+			"title": "2a · Fade kept, far side 78 % instead of 62 %",
+			"w": 495,
+			"x": 1725,
+			"y": 10266,
+			"page": "map-and-card"
+		},
+		"CardFlat.dc.html": {
+			"h": 420,
+			"title": "2b · No fade: flat 86 % with a 6 px blur behind",
+			"w": 495,
+			"x": 2300,
+			"y": 10266,
+			"page": "map-and-card"
+		},
+		"CardLeftRule.dc.html": {
+			"h": 420,
+			"title": "1a · No top bar: a 2 px accent rule on the left",
+			"w": 495,
+			"x": 575,
+			"y": 10266,
+			"page": "map-and-card"
+		},
+		"CardMeta.dc.html": {
+			"h": 420,
+			"title": "4 · A meta row: PLACE / MIAMI BEACH",
+			"w": 495,
+			"x": 3450,
+			"y": 10266,
+			"page": "map-and-card"
+		},
+		"CardPortrait.dc.html": {
+			"h": 420,
+			"title": "6 · 40 px portrait, light border; dark placeholder with an accent edge",
+			"w": 495,
+			"x": 4600,
+			"y": 10266,
+			"page": "map-and-card"
+		},
+		"CardShadow.dc.html": {
+			"h": 420,
+			"title": "3 · A flat shadow instead of a floating one",
+			"w": 495,
+			"x": 2875,
+			"y": 10266,
+			"page": "map-and-card"
+		},
+		"CardToday.dc.html": {
+			"h": 420,
+			"title": "Today",
+			"w": 495,
+			"x": 0,
+			"y": 10266,
+			"page": "map-and-card"
+		},
+		"CardTogetherToday.dc.html": {
+			"h": 560,
+			"title": "Today",
+			"w": 660,
+			"x": 0,
+			"y": 11366,
+			"page": "map-and-card"
+		},
+		"CheatAboutBox.dc.html": {
+			"h": 844,
+			"title": "The cheat box in About, as built (for review)",
+			"w": 390,
+			"x": 1410,
+			"y": 3328,
+			"page": "cheat-codes"
+		},
+		"CheatCardCornerFbi.dc.html": {
+			"h": 844,
+			"title": "B · On the card: sitting on its top-right corner (FBI)",
+			"w": 390,
+			"x": 1410,
+			"y": 4332,
+			"page": "cheat-codes"
+		},
+		"CheatCardCornerPayday.dc.html": {
+			"h": 844,
+			"title": "B · On the card: sitting on its top-right corner (PAYDAY)",
+			"w": 390,
+			"x": 940,
+			"y": 4332,
+			"page": "cheat-codes"
+		},
+		"CheatCardInsideFbi.dc.html": {
+			"h": 844,
+			"title": "A · On the card: a row inside, under the briefing (FBI)",
+			"w": 390,
+			"x": 470,
+			"y": 4332,
+			"page": "cheat-codes"
+		},
+		"CheatCardInsidePayday.dc.html": {
+			"h": 844,
+			"title": "A · On the card: a row inside, under the briefing (PAYDAY)",
+			"w": 390,
+			"x": 0,
+			"y": 4332,
+			"page": "cheat-codes"
+		},
+		"CheatCinema.dc.html": {
+			"h": 844,
+			"title": "CINEMA · a cinematic camera around the pin",
+			"w": 390,
+			"x": 940,
+			"y": 280,
+			"page": "cheat-codes"
+		},
+		"CheatFbi.dc.html": {
+			"h": 844,
+			"title": "FBI · the Federal Bureau of Invitations is on its way",
+			"w": 390,
+			"x": 470,
+			"y": 280,
+			"page": "cheat-codes"
+		},
+		"CheatFbiStars.dc.html": {
+			"h": 844,
+			"title": "FBI · five hollow stars",
+			"w": 390,
+			"x": 470,
+			"y": 1804,
+			"page": "cheat-codes"
+		},
+		"CheatParty.dc.html": {
+			"h": 844,
+			"title": "PARTY · confetti in the mission’s colour",
+			"w": 390,
+			"x": 1410,
+			"y": 280,
+			"page": "cheat-codes"
+		},
+		"CheatPayday.dc.html": {
+			"h": 844,
+			"title": "PAYDAY · money in the top right",
+			"w": 390,
+			"x": 0,
+			"y": 280,
+			"page": "cheat-codes"
+		},
+		"CheatPaydayIcons.dc.html": {
+			"h": 844,
+			"title": "PAYDAY · two money rows with our own coin and wallet",
+			"w": 390,
+			"x": 0,
+			"y": 1804,
+			"page": "cheat-codes"
+		},
+		"CheatSavedStory.dc.html": {
+			"h": 816,
+			"title": "A saved Story image with both cheats on",
+			"w": 459,
+			"x": 940,
+			"y": 1804,
+			"page": "cheat-codes"
+		},
+		"CheatStaysFbiMiddle.dc.html": {
+			"h": 844,
+			"title": "2 · Stays on: FBI, the banner stays in the middle",
+			"w": 390,
+			"x": 470,
+			"y": 3328,
+			"page": "cheat-codes"
+		},
+		"CheatStaysFbiStrip.dc.html": {
+			"h": 844,
+			"title": "3 · Stays on: FBI, the banner as a strip under the logo bar",
+			"w": 390,
+			"x": 940,
+			"y": 3328,
+			"page": "cheat-codes"
+		},
+		"CheatStaysPayday.dc.html": {
+			"h": 844,
+			"title": "1 · Stays on: PAYDAY, and \"CHEAT ACTIVATED\" stays top left",
+			"w": 390,
+			"x": 0,
+			"y": 3328,
+			"page": "cheat-codes"
 		},
 		"CornerAll.dc.html": {
-			"x": 0,
-			"y": 36490,
-			"w": 1191,
 			"h": 420,
-			"title": "C · Square card and square portrait"
+			"title": "C · Square card and square portrait",
+			"w": 1191,
+			"x": 0,
+			"y": 13606,
+			"page": "map-and-card"
+		},
+		"CornerCard.dc.html": {
+			"h": 420,
+			"title": "B · Square card, portrait still rounded",
+			"w": 1191,
+			"x": 0,
+			"y": 13106,
+			"page": "map-and-card"
 		},
 		"CornerChosen.dc.html": {
-			"x": 0,
-			"y": 36990,
-			"w": 1191,
 			"h": 420,
-			"title": "Chosen · square card and portrait, a 4.5-unit bar with a 0.8 black border inside"
-		},
-		"NotFoundToday.dc.html": {
+			"title": "Chosen · square card and portrait, a 4.5-unit bar with a 0.8 black border inside",
+			"w": 1191,
 			"x": 0,
-			"y": 39810,
-			"w": 390,
+			"y": 14106,
+			"page": "map-and-card"
+		},
+		"CornerToday.dc.html": {
+			"h": 420,
+			"title": "A · Today: 2 px rounded card and portrait",
+			"w": 1191,
+			"x": 0,
+			"y": 12606,
+			"page": "map-and-card"
+		},
+		"CreditBar.dc.html": {
 			"h": 844,
-			"title": "Today · a plain message and a button"
+			"title": "C · a thin bar along the bottom edge",
+			"w": 881,
+			"x": 2883,
+			"y": 4880,
+			"page": "map-and-card"
+		},
+		"CreditCard.dc.html": {
+			"h": 844,
+			"title": "B · under the card, moving with it",
+			"w": 881,
+			"x": 1922,
+			"y": 4880,
+			"page": "map-and-card"
+		},
+		"CreditLeft.dc.html": {
+			"h": 844,
+			"title": "A · a chip in the bottom-left corner",
+			"w": 881,
+			"x": 961,
+			"y": 4880,
+			"page": "map-and-card"
+		},
+		"CreditLineA.dc.html": {
+			"h": 844,
+			"title": "A · one line: made with Mission Creep · credits (too wide for a phone screen)",
+			"w": 881,
+			"x": 0,
+			"y": 6404,
+			"page": "map-and-card"
+		},
+		"CreditLineB.dc.html": {
+			"h": 844,
+			"title": "B · one line, without \"made with\"",
+			"w": 881,
+			"x": 961,
+			"y": 6404,
+			"page": "map-and-card"
+		},
+		"CreditLineC.dc.html": {
+			"h": 844,
+			"title": "C · B with no background, outlined like the pin label",
+			"w": 881,
+			"x": 1922,
+			"y": 6404,
+			"page": "map-and-card"
+		},
+		"CreditToday.dc.html": {
+			"h": 844,
+			"title": "Today · chip bottom right (image), map credit top left (page)",
+			"w": 881,
+			"x": 0,
+			"y": 4880,
+			"page": "map-and-card"
+		},
+		"DistanceCard.dc.html": {
+			"h": 844,
+			"title": "A · a line in the card",
+			"w": 390,
+			"x": 470,
+			"y": 5856,
+			"page": "invite-and-sharing"
+		},
+		"DistanceChip.dc.html": {
+			"h": 844,
+			"title": "C · under the pin, on a chip, growing left",
+			"w": 390,
+			"x": 1410,
+			"y": 5856,
+			"page": "invite-and-sharing"
+		},
+		"DistancePrompt.dc.html": {
+			"h": 844,
+			"title": "B · the prompt shows it",
+			"w": 390,
+			"x": 940,
+			"y": 5856,
+			"page": "invite-and-sharing"
+		},
+		"DistanceToday.dc.html": {
+			"h": 844,
+			"title": "Today · under the pin, under the card",
+			"w": 390,
+			"x": 0,
+			"y": 5856,
+			"page": "invite-and-sharing"
+		},
+		"DownloadAbout.dc.html": {
+			"h": 844,
+			"title": "B · a button at the top of About",
+			"w": 390,
+			"x": 470,
+			"y": 7380,
+			"page": "invite-and-sharing"
+		},
+		"DownloadPrompt.dc.html": {
+			"h": 844,
+			"title": "A · a fifth prompt: SAVE IMAGE (R1)",
+			"w": 390,
+			"x": 0,
+			"y": 7380,
+			"page": "invite-and-sharing"
+		},
+		"DownloadResult.dc.html": {
+			"h": 640,
+			"title": "What you get: the Story image, made on the friend's phone",
+			"w": 360,
+			"x": 1410,
+			"y": 7380,
+			"page": "invite-and-sharing"
+		},
+		"DownloadTopBar.dc.html": {
+			"h": 844,
+			"title": "C · Save image in the logo bar",
+			"w": 390,
+			"x": 940,
+			"y": 7380,
+			"page": "invite-and-sharing"
+		},
+		"EditorDrawerClosed.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "2 · Picture first, drawer closed",
+			"w": 390,
+			"x": 940,
+			"y": 3980,
+			"page": "editor"
+		},
+		"EditorDrawerMap.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "2 · Picture first, drawer open on Map",
+			"w": 390,
+			"x": 1410,
+			"y": 3980,
+			"page": "editor"
+		},
+		"EditorInviteSheet.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "After pressing Invite link",
+			"w": 390,
+			"x": 2350,
+			"y": 7032,
+			"page": "editor"
+		},
+		"EditorPulledDown.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Menu pulled down: the whole picture",
+			"w": 390,
+			"x": 1880,
+			"y": 7032,
+			"page": "editor"
+		},
+		"EditorRevisedCard.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "1 revised · Scrolled: full-width strip, Card tab",
+			"w": 390,
+			"x": 470,
+			"y": 5488,
+			"page": "editor"
+		},
+		"EditorRevisedMap.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "1 revised · Scrolled: full-width strip, Map tab",
+			"w": 390,
+			"x": 940,
+			"y": 5488,
+			"page": "editor"
+		},
+		"EditorRevisedTop.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "1 revised · Top of the page: the whole picture",
+			"w": 390,
+			"x": 0,
+			"y": 5488,
+			"page": "editor"
+		},
+		"EditorStickyMap.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "1 · Picture stays in view (scrolled to Map)",
+			"w": 390,
+			"x": 470,
+			"y": 3980,
+			"page": "editor"
+		},
+		"EditorStickyTop.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "1 · Picture stays in view (top of the page)",
+			"w": 390,
+			"x": 0,
+			"y": 3980,
+			"page": "editor"
+		},
+		"EditorTabCard.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Opens on Card",
+			"w": 390,
+			"x": 0,
+			"y": 7032,
+			"page": "editor"
+		},
+		"EditorTabMap.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Map tab",
+			"w": 390,
+			"x": 940,
+			"y": 7032,
+			"page": "editor"
+		},
+		"EditorTabPin.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Pin tab",
+			"w": 390,
+			"x": 470,
+			"y": 7032,
+			"page": "editor"
+		},
+		"EditorTabStyle.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Style tab",
+			"w": 390,
+			"x": 1410,
+			"y": 7032,
+			"page": "editor"
+		},
+		"EditorThreeCard.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Three tabs · Card",
+			"w": 390,
+			"x": 0,
+			"y": 8540,
+			"page": "editor"
+		},
+		"EditorThreeInvite.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Invite link panel, clearer note",
+			"w": 390,
+			"x": 1880,
+			"y": 8540,
+			"page": "editor"
+		},
+		"EditorThreeMapIcon.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Three tabs · Map, pin as an icon",
+			"w": 390,
+			"x": 940,
+			"y": 8540,
+			"page": "editor"
+		},
+		"EditorThreeMapInitials.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Three tabs · Map, pin as initials",
+			"w": 390,
+			"x": 470,
+			"y": 8540,
+			"page": "editor"
+		},
+		"EditorThreeStyle.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Three tabs · Style",
+			"w": 390,
+			"x": 1410,
+			"y": 8540,
+			"page": "editor"
+		},
+		"FooterAEditor.dc.html": {
+			"h": 420,
+			"radius": 12,
+			"title": "A · Editor: one quiet line",
+			"w": 390,
+			"x": 0,
+			"y": 2320,
+			"page": "editor"
+		},
+		"FooterAInvite.dc.html": {
+			"h": 420,
+			"radius": 12,
+			"title": "A · Invite page: one quiet line",
+			"w": 390,
+			"x": 0,
+			"y": 2860,
+			"page": "editor"
+		},
+		"FooterBEditor.dc.html": {
+			"h": 420,
+			"radius": 12,
+			"title": "B · Editor: a real footer",
+			"w": 390,
+			"x": 470,
+			"y": 2320,
+			"page": "editor"
+		},
+		"FooterBInvite.dc.html": {
+			"h": 420,
+			"radius": 12,
+			"title": "B · Invite page: a real footer",
+			"w": 390,
+			"x": 470,
+			"y": 2860,
+			"page": "editor"
+		},
+		"FooterCEditor.dc.html": {
+			"h": 420,
+			"radius": 12,
+			"title": "C · Editor: game status bar",
+			"w": 390,
+			"x": 940,
+			"y": 2320,
+			"page": "editor"
+		},
+		"FooterCInvite.dc.html": {
+			"h": 420,
+			"radius": 12,
+			"title": "C · Invite page: game status bar",
+			"w": 390,
+			"x": 940,
+			"y": 2860,
+			"page": "editor"
+		},
+		"FooterPhoneACard.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "A · Footer always under the bar (Card)",
+			"w": 390,
+			"x": 940,
+			"y": 11556,
+			"page": "editor"
+		},
+		"FooterPhoneAStyle.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "A · Footer always under the bar (Style)",
+			"w": 390,
+			"x": 470,
+			"y": 11556,
+			"page": "editor"
+		},
+		"FooterPhoneBAbout.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "B · About opened",
+			"w": 390,
+			"x": 1880,
+			"y": 11556,
+			"page": "editor"
+		},
+		"FooterPhoneBStyle.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "B · No footer: About in the logo bar",
+			"w": 390,
+			"x": 1410,
+			"y": 11556,
+			"page": "editor"
+		},
+		"FooterPhoneCStyle.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "C · Quiet footer at the end of each tab",
+			"w": 390,
+			"x": 2350,
+			"y": 11556,
+			"page": "editor"
+		},
+		"FooterPhoneToday.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Today · footer floats above Share (Style tab)",
+			"w": 390,
+			"x": 0,
+			"y": 11556,
+			"page": "editor"
+		},
+		"FormFlat.dc.html": {
+			"h": 1420,
+			"radius": 14,
+			"title": "Option B: flat, sub-fields attached",
+			"w": 420,
+			"x": 500,
+			"y": 300,
+			"page": "editor"
+		},
+		"FormSections.dc.html": {
+			"h": 1420,
+			"radius": 14,
+			"title": "Option A: Card / Pin / Image sections",
+			"w": 420,
+			"x": 0,
+			"y": 300,
+			"page": "editor"
+		},
+		"InviteCardA.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Card A: where it is, restyled",
+			"w": 390,
+			"x": 0,
+			"y": 300,
+			"page": "invite-and-sharing"
+		},
+		"InviteCardB.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Card B: slides up over the map",
+			"w": 390,
+			"x": 470,
+			"y": 300,
+			"page": "invite-and-sharing"
+		},
+		"InviteCardC.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Card C: sits on the map, like the image",
+			"w": 390,
+			"x": 940,
+			"y": 300,
+			"page": "invite-and-sharing"
+		},
+		"InviteCardD.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Card D: square 1:1, like the Post picture",
+			"w": 390,
+			"x": 1850,
+			"y": 300,
+			"page": "invite-and-sharing"
+		},
+		"InviteCardDAbout.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Card D: About open",
+			"w": 390,
+			"x": 1850,
+			"y": 1264,
+			"page": "invite-and-sharing"
+		},
+		"InviteE.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "E: full-screen map (phone)",
+			"w": 390,
+			"x": 0,
+			"y": 2808,
+			"page": "invite-and-sharing"
+		},
+		"InviteEDesktop.dc.html": {
+			"h": 800,
+			"radius": 12,
+			"title": "E: full-screen map (big screen)",
+			"w": 1280,
+			"x": 470,
+			"y": 2808,
+			"page": "invite-and-sharing"
+		},
+		"InviteF.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "F: the shared image and a game menu",
+			"w": 390,
+			"x": 1830,
+			"y": 2808,
+			"page": "invite-and-sharing"
+		},
+		"InviteG.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "G: square map and a readable briefing",
+			"w": 390,
+			"x": 2300,
+			"y": 2808,
+			"page": "invite-and-sharing"
+		},
+		"Main.dc.html": {
+			"h": 640,
+			"radius": 12,
+			"title": "Story · 1080×1920 · live now",
+			"w": 360,
+			"x": 0,
+			"y": 300,
+			"page": "map-and-card"
+		},
+		"MapPost.dc.html": {
+			"h": 560,
+			"radius": 12,
+			"title": "Draft: Post with the GTA VI-style map",
+			"w": 560,
+			"x": 440,
+			"y": 2240,
+			"page": "map-and-card"
+		},
+		"MapStory.dc.html": {
+			"h": 640,
+			"radius": 12,
+			"title": "Draft: Story with the GTA VI-style map",
+			"w": 360,
+			"x": 0,
+			"y": 2240,
+			"page": "map-and-card"
+		},
+		"MapWide.dc.html": {
+			"h": 360,
+			"radius": 12,
+			"title": "Draft: Wide with the GTA VI-style map",
+			"w": 640,
+			"x": 1080,
+			"y": 2240,
+			"page": "map-and-card"
+		},
+		"NightCloseups.dc.html": {
+			"h": 858,
+			"title": "Close-ups: under the card, and labels zoomed out (today, proposal, toned down)",
+			"w": 942,
+			"x": 4077,
+			"y": 8728,
+			"page": "map-and-card"
+		},
+		"NightProposal.dc.html": {
+			"h": 844,
+			"title": "The proposal as written: near-white roads, violet water, HUD labels at 60 %",
+			"w": 1279,
+			"x": 1359,
+			"y": 8728,
+			"page": "map-and-card"
+		},
+		"NightToday.dc.html": {
+			"h": 844,
+			"title": "Night map today: Story, invite page, zoomed out",
+			"w": 1279,
+			"x": 0,
+			"y": 8728,
+			"page": "map-and-card"
+		},
+		"NightTuned.dc.html": {
+			"h": 844,
+			"title": "Toned down: light grey-violet roads, violet motorway kept, HUD labels at 75 %",
+			"w": 1279,
+			"x": 2718,
+			"y": 8728,
+			"page": "map-and-card"
 		},
 		"NotFoundFailed.dc.html": {
+			"h": 844,
+			"title": "1 · MISSION FAILED over the blurred map",
+			"w": 390,
 			"x": 470,
-			"y": 39810,
-			"w": 390,
-			"h": 844,
-			"title": "1 · MISSION FAILED over the blurred map"
-		},
-		"NotFoundSeized.dc.html": {
-			"x": 940,
-			"y": 39810,
-			"w": 390,
-			"h": 844,
-			"title": "2 · Seized by the Federal Bureau of Invitations"
-		},
-		"NotFoundPreset.dc.html": {
-			"x": 1410,
-			"y": 39810,
-			"w": 390,
-			"h": 844,
-			"title": "3 · A preset mission instead, with a banner"
+			"y": 10428,
+			"page": "invite-and-sharing"
 		},
 		"NotFoundOffMap.dc.html": {
+			"h": 844,
+			"title": "4 · Off the map (for unknown pages like /asdf)",
+			"w": 390,
 			"x": 1880,
-			"y": 39810,
-			"w": 390,
+			"y": 10428,
+			"page": "invite-and-sharing"
+		},
+		"NotFoundPreset.dc.html": {
 			"h": 844,
-			"title": "4 · Off the map (for unknown pages like /asdf)"
-		},
-		"PreviewChat.dc.html": {
-			"x": 0,
-			"y": 41234,
-			"w": 860,
-			"h": 987,
-			"title": "A · An invite link in a chat app: text only, with the initials, with a picture"
-		},
-		"PreviewPhone.dc.html": {
-			"x": 940,
-			"y": 41234,
+			"title": "3 · A preset mission instead, with a banner",
 			"w": 390,
-			"h": 844,
-			"title": "B · The same invite link in a phone messenger"
-		},
-		"PreviewFeed.dc.html": {
 			"x": 1410,
-			"y": 41234,
-			"w": 600,
-			"h": 515,
-			"title": "C · The site link in a social feed post"
+			"y": 10428,
+			"page": "invite-and-sharing"
+		},
+		"NotFoundSeized.dc.html": {
+			"h": 844,
+			"title": "2 · Seized by the Federal Bureau of Invitations",
+			"w": 390,
+			"x": 940,
+			"y": 10428,
+			"page": "invite-and-sharing"
+		},
+		"NotFoundToday.dc.html": {
+			"h": 844,
+			"title": "Today · a plain message and a button",
+			"w": 390,
+			"x": 0,
+			"y": 10428,
+			"page": "invite-and-sharing"
+		},
+		"PlaceInviteWarning.dc.html": {
+			"h": 844,
+			"title": "Invite link made from your location: a warning",
+			"w": 390,
+			"x": 940,
+			"y": 14604,
+			"page": "editor"
+		},
+		"PlaceNearMe.dc.html": {
+			"h": 844,
+			"title": "Map tab: Near me replaces Drawn map",
+			"w": 390,
+			"x": 470,
+			"y": 14604,
+			"page": "editor"
+		},
+		"PlaceOpens.dc.html": {
+			"h": 844,
+			"title": "Opens on a random real place (Card tab)",
+			"w": 390,
+			"x": 0,
+			"y": 14604,
+			"page": "editor"
+		},
+		"Post.dc.html": {
+			"h": 560,
+			"radius": 12,
+			"title": "Post · 1080×1080 · live now",
+			"w": 560,
+			"x": 440,
+			"y": 300,
+			"page": "map-and-card"
 		},
 		"PreviewBroken.dc.html": {
-			"x": 2090,
-			"y": 41234,
-			"w": 860,
 			"h": 1221,
-			"title": "D · A broken invite link: the link decides which 404 version"
+			"title": "D · A broken invite link: the link decides which 404 version",
+			"w": 860,
+			"x": 2090,
+			"y": 11952,
+			"page": "invite-and-sharing"
 		},
-		"SitePreviewTitle.dc.html": {
+		"PreviewChat.dc.html": {
+			"h": 987,
+			"title": "A · An invite link in a chat app: text only, with the initials, with a picture",
+			"w": 860,
 			"x": 0,
-			"y": 43035,
-			"w": 1240,
-			"h": 1251,
-			"title": "A · Title card: the name over the night map"
+			"y": 11952,
+			"page": "invite-and-sharing"
 		},
-		"SitePreviewShowcase.dc.html": {
-			"x": 1320,
-			"y": 43035,
-			"w": 1240,
-			"h": 1251,
-			"title": "B · Showcase: three real Story images"
+		"PreviewFeed.dc.html": {
+			"h": 515,
+			"title": "C · The site link in a social feed post",
+			"w": 600,
+			"x": 1410,
+			"y": 11952,
+			"page": "invite-and-sharing"
 		},
-		"SitePreviewPhone.dc.html": {
-			"x": 2640,
-			"y": 43035,
-			"w": 1240,
-			"h": 1251,
-			"title": "C · On the phone: an invite page with the game prompts"
+		"PreviewInvites.dc.html": {
+			"h": 844,
+			"title": "Invite links: text only, the photo, or a picture of the mission",
+			"w": 881,
+			"x": 2040,
+			"y": 8904,
+			"page": "invite-and-sharing"
+		},
+		"PreviewPhone.dc.html": {
+			"h": 844,
+			"title": "B · The same invite link in a phone messenger",
+			"w": 390,
+			"x": 940,
+			"y": 11952,
+			"page": "invite-and-sharing"
+		},
+		"PreviewSiteBrand.dc.html": {
+			"h": 315,
+			"title": "Site B · logo, line and a Story image",
+			"w": 600,
+			"x": 680,
+			"y": 8904,
+			"page": "invite-and-sharing"
+		},
+		"PreviewSiteEditor.dc.html": {
+			"h": 315,
+			"title": "Site C · the editor itself",
+			"w": 600,
+			"x": 1360,
+			"y": 8904,
+			"page": "invite-and-sharing"
+		},
+		"PreviewSiteMission.dc.html": {
+			"h": 315,
+			"title": "Site A · a Wide mission image: TURN ANYTHING INTO A MISSION",
+			"w": 600,
+			"x": 0,
+			"y": 8904,
+			"page": "invite-and-sharing"
+		},
+		"SearchHide.dc.html": {
+			"h": 844,
+			"title": "A · the picture slides away while searching",
+			"w": 390,
+			"x": 470,
+			"y": 13080,
+			"page": "editor"
+		},
+		"SearchSheet.dc.html": {
+			"h": 844,
+			"title": "B · a search sheet above the keyboard",
+			"w": 390,
+			"x": 940,
+			"y": 13080,
+			"page": "editor"
+		},
+		"SearchToday.dc.html": {
+			"h": 844,
+			"title": "Today · suggestions under the keyboard",
+			"w": 390,
+			"x": 0,
+			"y": 13080,
+			"page": "editor"
 		},
 		"SitePreviewBriefing.dc.html": {
-			"x": 3960,
-			"y": 43035,
-			"w": 1240,
 			"h": 1251,
-			"title": "D · Mission briefing, cleared by the Federal Bureau of Invitations"
+			"title": "D · Mission briefing, cleared by the Federal Bureau of Invitations",
+			"w": 1240,
+			"x": 3960,
+			"y": 13853,
+			"page": "invite-and-sharing"
+		},
+		"SitePreviewPhone.dc.html": {
+			"h": 1251,
+			"title": "C · On the phone: an invite page with the game prompts",
+			"w": 1240,
+			"x": 2640,
+			"y": 13853,
+			"page": "invite-and-sharing"
 		},
 		"SitePreviewPhoneMissions.dc.html": {
+			"h": 630,
+			"title": "C1 · Missions available: three presets with their tag lines",
+			"w": 1200,
 			"x": 0,
-			"y": 44866,
-			"w": 1200,
-			"h": 630,
-			"title": "C1 · Missions available: three presets with their tag lines"
-		},
-		"SitePreviewPhoneTip.dc.html": {
-			"x": 1280,
-			"y": 44866,
-			"w": 1200,
-			"h": 630,
-			"title": "C2 · A loading-screen tip"
-		},
-		"SitePreviewPhoneSteps.dc.html": {
-			"x": 2560,
-			"y": 44866,
-			"w": 1200,
-			"h": 630,
-			"title": "C3 · Three steps"
+			"y": 15784,
+			"page": "invite-and-sharing"
 		},
 		"SitePreviewPhoneStamp.dc.html": {
-			"x": 3840,
-			"y": 44866,
-			"w": 1200,
 			"h": 630,
-			"title": "C4 · One line, and the FBI stamp"
+			"title": "C4 · One line, and the FBI stamp",
+			"w": 1200,
+			"x": 3840,
+			"y": 15784,
+			"page": "invite-and-sharing"
+		},
+		"SitePreviewPhoneSteps.dc.html": {
+			"h": 630,
+			"title": "C3 · Three steps",
+			"w": 1200,
+			"x": 2560,
+			"y": 15784,
+			"page": "invite-and-sharing"
+		},
+		"SitePreviewPhoneTip.dc.html": {
+			"h": 630,
+			"title": "C2 · A loading-screen tip",
+			"w": 1200,
+			"x": 1280,
+			"y": 15784,
+			"page": "invite-and-sharing"
+		},
+		"SitePreviewShowcase.dc.html": {
+			"h": 1251,
+			"title": "B · Showcase: three real Story images",
+			"w": 1240,
+			"x": 1320,
+			"y": 13853,
+			"page": "invite-and-sharing"
+		},
+		"SitePreviewTitle.dc.html": {
+			"h": 1251,
+			"title": "A · Title card: the name over the night map",
+			"w": 1240,
+			"x": 0,
+			"y": 13853,
+			"page": "invite-and-sharing"
+		},
+		"SizeSmallerStrip.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Smaller card and pin, map zoomed out · strip",
+			"w": 390,
+			"x": 470,
+			"y": 10048,
+			"page": "editor"
+		},
+		"SizeSmallerWhole.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Smaller · whole picture",
+			"w": 390,
+			"x": 1410,
+			"y": 10048,
+			"page": "editor"
+		},
+		"SizeTodayStrip.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Today · strip at half the screen",
+			"w": 390,
+			"x": 0,
+			"y": 10048,
+			"page": "editor"
+		},
+		"SizeTodayWhole.dc.html": {
+			"h": 844,
+			"radius": 12,
+			"title": "Today · whole picture",
+			"w": 390,
+			"x": 940,
+			"y": 10048,
+			"page": "editor"
+		},
+		"SpawnIconArrow.dc.html": {
+			"h": 120,
+			"title": "Location arrow",
+			"w": 374,
+			"x": 454,
+			"y": 7928,
+			"page": "map-and-card"
+		},
+		"SpawnIconCrosshair.dc.html": {
+			"h": 120,
+			"title": "Crosshair (today)",
+			"w": 374,
+			"x": 0,
+			"y": 7928,
+			"page": "map-and-card"
+		},
+		"SpawnIconPin.dc.html": {
+			"h": 120,
+			"title": "Map pin",
+			"w": 374,
+			"x": 1362,
+			"y": 7928,
+			"page": "map-and-card"
+		},
+		"SpawnIconPlayer.dc.html": {
+			"h": 120,
+			"title": "Player marker",
+			"w": 374,
+			"x": 908,
+			"y": 7928,
+			"page": "map-and-card"
+		},
+		"SpawnIconRadar.dc.html": {
+			"h": 120,
+			"title": "Radar ping",
+			"w": 374,
+			"x": 2270,
+			"y": 7928,
+			"page": "map-and-card"
+		},
+		"SpawnIconRespawn.dc.html": {
+			"h": 120,
+			"title": "Respawn",
+			"w": 374,
+			"x": 1816,
+			"y": 7928,
+			"page": "map-and-card"
+		},
+		"Wide.dc.html": {
+			"h": 360,
+			"radius": 12,
+			"title": "Wide · 1920×1080 · live now",
+			"w": 640,
+			"x": 1080,
+			"y": 300,
+			"page": "map-and-card"
+		},
+		"ZoomInviteA.dc.html": {
+			"h": 844,
+			"title": "A · zoom 14.5, card 90 %",
+			"w": 390,
+			"x": 470,
+			"y": 4332,
+			"page": "invite-and-sharing"
+		},
+		"ZoomInviteB.dc.html": {
+			"h": 844,
+			"title": "B · zoom 14, card 80 %",
+			"w": 390,
+			"x": 940,
+			"y": 4332,
+			"page": "invite-and-sharing"
+		},
+		"ZoomInviteToday.dc.html": {
+			"h": 844,
+			"title": "Today · zoom 15, card full size",
+			"w": 390,
+			"x": 0,
+			"y": 4332,
+			"page": "invite-and-sharing"
+		},
+		"ZoomStoryA.dc.html": {
+			"h": 640,
+			"title": "A · card 65 % (frame 11 % bigger)",
+			"w": 360,
+			"x": 440,
+			"y": 3560,
+			"page": "map-and-card"
+		},
+		"ZoomStoryB.dc.html": {
+			"h": 640,
+			"title": "B · card 60 % (frame 21 % bigger)",
+			"w": 360,
+			"x": 880,
+			"y": 3560,
+			"page": "map-and-card"
+		},
+		"ZoomStoryC.dc.html": {
+			"h": 640,
+			"title": "C · card 54 % (frame 33 % bigger)",
+			"w": 360,
+			"x": 1320,
+			"y": 3560,
+			"page": "map-and-card"
+		},
+		"ZoomStoryToday.dc.html": {
+			"h": 640,
+			"title": "Today · card 72 % of the width",
+			"w": 360,
+			"x": 0,
+			"y": 3560,
+			"page": "map-and-card"
 		}
 	},
 	"order": [
@@ -1070,212 +1338,667 @@
 		"SitePreviewPhoneMissions.dc.html",
 		"SitePreviewPhoneTip.dc.html",
 		"SitePreviewPhoneSteps.dc.html",
-		"SitePreviewPhoneStamp.dc.html"
+		"SitePreviewPhoneStamp.dc.html",
+		"CheatPayday.dc.html",
+		"CheatFbi.dc.html",
+		"CheatCinema.dc.html",
+		"CheatParty.dc.html",
+		"CheatPaydayIcons.dc.html",
+		"CheatFbiStars.dc.html",
+		"CheatSavedStory.dc.html",
+		"CheatStaysPayday.dc.html",
+		"CheatStaysFbiMiddle.dc.html",
+		"CheatStaysFbiStrip.dc.html",
+		"CheatAboutBox.dc.html",
+		"CheatCardInsidePayday.dc.html",
+		"CheatCardInsideFbi.dc.html",
+		"CheatCardCornerPayday.dc.html",
+		"CheatCardCornerFbi.dc.html"
 	],
 	"notes": {
-		"title": {
-			"x": 0,
-			"y": -300,
-			"text": "Mission Creep: what the app makes today",
+		"cardEachTitle": {
 			"kind": "title1",
-			"maxW": 1720
-		},
-		"draftTitle": {
+			"maxW": 5575,
+			"text": "The card: each suggested change on its own",
+			"w": 240,
 			"x": 0,
-			"y": 1400,
-			"text": "Draft: the map in the GTA VI style (issue #12)",
-			"kind": "title1",
-			"maxW": 1720
-		},
-		"formTitle": {
-			"x": 0,
-			"y": 2600,
-			"text": "The form: how should it be grouped?",
-			"kind": "title1",
-			"maxW": 1360
-		},
-		"footerTitle": {
-			"x": 0,
-			"y": 16904,
-			"text": "The footer on phones",
-			"kind": "title1",
-			"maxW": 2740
+			"y": 9986,
+			"page": "map-and-card"
 		},
 		"cardTitle": {
-			"x": 0,
-			"y": 6180,
+			"kind": "title1",
+			"maxW": 1330,
 			"text": "The invite card: which one did you mean?",
-			"kind": "title1",
-			"maxW": 1330
-		},
-		"exploreTitle": {
+			"w": 240,
 			"x": 0,
-			"y": 8588,
-			"text": "The invite page: other directions",
-			"kind": "title1",
-			"maxW": 2690
-		},
-		"editorTitle": {
-			"x": 0,
-			"y": 10032,
-			"text": "The editor on a phone: see the picture while you edit",
-			"kind": "title1",
-			"maxW": 1800
-		},
-		"revisedTitle": {
-			"x": 0,
-			"y": 11236,
-			"text": "Option 1, revised",
-			"kind": "title1",
-			"maxW": 1330
-		},
-		"tabsTitle": {
-			"x": 0,
-			"y": 12644,
-			"text": "Editing on a phone: the tabs, the pull-down and the invite link",
-			"kind": "title1",
-			"maxW": 2740
-		},
-		"threeTitle": {
-			"x": 0,
-			"y": 14088,
-			"text": "Three tabs: Card · Map · Style",
-			"kind": "title1",
-			"maxW": 2270
-		},
-		"sizeTitle": {
-			"x": 0,
-			"y": 15496,
-			"text": "Picture size on phones",
-			"kind": "title1",
-			"maxW": 1800
-		},
-		"zoomStoryTitle": {
-			"x": 0,
-			"y": 18320,
-			"text": "Story image: zoom out, smaller card (#111)",
-			"kind": "title1",
-			"maxW": 2160
-		},
-		"zoomInviteTitle": {
-			"x": 0,
-			"y": 19540,
-			"text": "Invite page: zoom out, smaller card (#111)",
-			"kind": "title1",
-			"maxW": 1810
-		},
-		"distanceTitle": {
-			"x": 0,
-			"y": 20964,
-			"text": "Invite page: where \"km away\" goes (#93)",
-			"kind": "title1",
-			"maxW": 2280
-		},
-		"searchTitle": {
-			"x": 0,
-			"y": 22388,
-			"text": "Editor on phones: place search and the keyboard (#110)",
-			"kind": "title1",
-			"maxW": 1810
-		},
-		"creditsTitle": {
-			"x": 0,
-			"y": 23812,
-			"text": "Credits: one place on the image and the invite page (#89)",
-			"kind": "title1",
-			"maxW": 4244
-		},
-		"downloadTitle": {
-			"x": 0,
-			"y": 25236,
-			"text": "Invite page: download the invite (#102)",
-			"kind": "title1",
-			"maxW": 2250
-		},
-		"nearMeTitle": {
-			"x": 0,
-			"y": 26660,
-			"text": "Editor: open on a real place, with a \"near me\" button (#99)",
-			"kind": "title1",
-			"maxW": 1810
-		},
-		"linkPreviewTitle": {
-			"x": 0,
-			"y": 28084,
-			"text": "Link previews: the site and invite links (#95)",
-			"kind": "title1",
-			"maxW": 3401
-		},
-		"creditsLineTitle": {
-			"x": 0,
-			"y": 29508,
-			"text": "Credits, round 2: one line, lower and more see-through (#89)",
-			"kind": "title1",
-			"maxW": 3283
-		},
-		"spawnIconTitle": {
-			"x": 0,
-			"y": 30932,
-			"text": "Spawn point: which icon? (#134)",
-			"kind": "title1",
-			"maxW": 3124
-		},
-		"nightValuesTitle": {
-			"x": 0,
-			"y": 31632,
-			"text": "Night map: roads as the lightest thing?",
-			"kind": "title1",
-			"maxW": 5499
-		},
-		"cardEachTitle": {
-			"x": 0,
-			"y": 33070,
-			"text": "The card: each suggested change on its own",
-			"kind": "title1",
-			"maxW": 5575
+			"y": 0,
+			"page": "invite-and-sharing"
 		},
 		"cardTogetherTitle": {
-			"x": 0,
-			"y": 34070,
-			"text": "The card: all changes together",
 			"kind": "title1",
-			"maxW": 2620
+			"maxW": 2620,
+			"text": "The card: all changes together",
+			"w": 240,
+			"x": 0,
+			"y": 11086,
+			"page": "map-and-card"
+		},
+		"cheatsRound2Title": {
+			"kind": "title1",
+			"maxW": 2079,
+			"text": "Cheat codes, round 2: PAYDAY and FBI with new icons",
+			"w": 240,
+			"x": 0,
+			"y": 1524,
+			"page": "cheat-codes"
+		},
+		"cheatsRound3Title": {
+			"kind": "title1",
+			"maxW": 2480,
+			"text": "Cheat codes, round 3: staying on screen, and on the mission card",
+			"w": 240,
+			"x": 0,
+			"y": 3048,
+			"page": "cheat-codes"
+		},
+		"cheatsTitle": {
+			"kind": "title1",
+			"maxW": 2480,
+			"text": "Cheat codes (#90): which ones?",
+			"w": 240,
+			"x": 0,
+			"y": 0,
+			"page": "cheat-codes"
 		},
 		"cornersTitle": {
-			"x": 0,
-			"y": 35210,
-			"text": "The card: square corners instead of rounded",
 			"kind": "title1",
-			"maxW": 1591
+			"maxW": 1591,
+			"text": "The card: square corners instead of rounded",
+			"w": 240,
+			"x": 0,
+			"y": 12326,
+			"page": "map-and-card"
+		},
+		"creditsLineTitle": {
+			"kind": "title1",
+			"maxW": 3283,
+			"text": "Credits, round 2: one line, lower and more see-through (#89)",
+			"w": 240,
+			"x": 0,
+			"y": 6124,
+			"page": "map-and-card"
+		},
+		"creditsTitle": {
+			"kind": "title1",
+			"maxW": 4244,
+			"text": "Credits: one place on the image and the invite page (#89)",
+			"w": 240,
+			"x": 0,
+			"y": 4600,
+			"page": "map-and-card"
+		},
+		"distanceTitle": {
+			"kind": "title1",
+			"maxW": 2280,
+			"text": "Invite page: where \"km away\" goes (#93)",
+			"w": 240,
+			"x": 0,
+			"y": 5576,
+			"page": "invite-and-sharing"
+		},
+		"downloadTitle": {
+			"kind": "title1",
+			"maxW": 2250,
+			"text": "Invite page: download the invite (#102)",
+			"w": 240,
+			"x": 0,
+			"y": 7100,
+			"page": "invite-and-sharing"
+		},
+		"draftTitle": {
+			"kind": "title1",
+			"maxW": 1720,
+			"text": "Draft: the map in the GTA VI style (issue #12)",
+			"w": 240,
+			"x": 0,
+			"y": 1940,
+			"page": "map-and-card"
+		},
+		"editorTitle": {
+			"kind": "title1",
+			"maxW": 1800,
+			"text": "The editor on a phone: see the picture while you edit",
+			"w": 240,
+			"x": 0,
+			"y": 3680,
+			"page": "editor"
+		},
+		"exploreTitle": {
+			"kind": "title1",
+			"maxW": 2690,
+			"text": "The invite page: other directions",
+			"w": 240,
+			"x": 0,
+			"y": 2508,
+			"page": "invite-and-sharing"
+		},
+		"footerTitle": {
+			"kind": "title1",
+			"maxW": 2740,
+			"text": "The footer on phones",
+			"w": 240,
+			"x": 0,
+			"y": 11292,
+			"page": "editor"
+		},
+		"formTitle": {
+			"kind": "title1",
+			"maxW": 1360,
+			"text": "The form: how should it be grouped?",
+			"w": 240,
+			"x": 0,
+			"y": 0,
+			"page": "editor"
+		},
+		"linkPreviewTitle": {
+			"kind": "title1",
+			"maxW": 3401,
+			"text": "Link previews: the site and invite links (#95)",
+			"w": 240,
+			"x": 0,
+			"y": 8624,
+			"page": "invite-and-sharing"
+		},
+		"nearMeTitle": {
+			"kind": "title1",
+			"maxW": 1810,
+			"text": "Editor: open on a real place, with a \"near me\" button (#99)",
+			"w": 240,
+			"x": 0,
+			"y": 14324,
+			"page": "editor"
+		},
+		"nightValuesTitle": {
+			"kind": "title1",
+			"maxW": 5499,
+			"text": "Night map: roads as the lightest thing?",
+			"w": 240,
+			"x": 0,
+			"y": 8448,
+			"page": "map-and-card"
 		},
 		"notFoundTitle": {
-			"x": 0,
-			"y": 39530,
-			"text": "404 pages (#92): which one?",
 			"kind": "title1",
-			"maxW": 2750
+			"maxW": 2750,
+			"text": "404 pages (#92): which one?",
+			"w": 240,
+			"x": 0,
+			"y": 10148,
+			"page": "invite-and-sharing"
+		},
+		"preset1": {
+			"fill": "green",
+			"page": "presets",
+			"text": "1 · PROOF OF PURCHASE\nTag line (cash icon): Gas fees not included\n\nGo to the coffee shop that only takes crypto. Order a flat white. Pay €14 in gas fees. Wait for it to confirm. Drink it cold. It's on the blockchain forever.\n\nPin: initials W3 · under it: Opens 08:00\nLavender · day map",
+			"w": 420,
+			"x": 0,
+			"y": 280
+		},
+		"preset10": {
+			"fill": "green",
+			"page": "presets",
+			"text": "10 · DIGITAL DETOX\nTag line (cash icon): €900. Phones in the basket. Mostly.\n\nGo to the cabin with no signal and a man called River who sells crystals. Find yourself. Then post about finding yourself the second you're back in range.\n\nPin: heart icon · under it: No signal\nGreen · day map",
+			"w": 420,
+			"x": 1440,
+			"y": 940
+		},
+		"preset2": {
+			"fill": "green",
+			"page": "presets",
+			"text": "2 · VIBES-DRIVEN DEVELOPMENT\nTag line (info icon): No tests. Only vibes.\n\nGo to the co-working space with the kombucha tap. Tell the AI what you want. Accept every change. Ship at 16:59 on a Friday. Production goes down at 17:01.\n\nPin: bolt icon · under it: Fri 16:59\nGreen · night map",
+			"w": 420,
+			"x": 480,
+			"y": 280
+		},
+		"preset3": {
+			"fill": "green",
+			"page": "presets",
+			"text": "3 · GET THE SOFA INSIDE\nTag line (heart icon): Pizza is the only payment\n\nGo to your friend's flat. The new sofa is wider than the door. Tilt it. Shout 'pivot'. Take the door off. Take the legs off. It's a hallway sofa now.\n\nPin: initials JD · under it: Sat 09:00\nLavender · day map",
+			"w": 420,
+			"x": 960,
+			"y": 280
+		},
+		"preset4": {
+			"fill": "green",
+			"page": "presets",
+			"text": "4 · ON MY WAY\nTag line (info icon): Seen by 11. Answered by 2.\n\nGo to the bar the group chat chose after 214 messages and three polls. Get there at 8. At 8:40 someone writes 'omw'. They haven't left the house. Nobody has.\n\nPin: question icon · under it: 8-ish\nPink · night map",
+			"w": 420,
+			"x": 1440,
+			"y": 280
+		},
+		"preset5": {
+			"page": "presets",
+			"text": "5 · TAKE A NUMBER\nTag line (clock icon): Estimated wait: yes\n\nGo to the passport office. Take a ticket. You're number 214. They're serving number 12. Bring snacks, a charger and the patience of someone who reads the terms.\n\nPin: coffee icon · under it: Ticket 214\nGreen · day map",
+			"w": 420,
+			"x": 480,
+			"y": 2780
+		},
+		"preset6": {
+			"fill": "green",
+			"page": "presets",
+			"text": "6 · TABLE FOR TWO\nTag line (heart icon): Wear the good shirt\n\nGo to the restaurant you booked a month ago. You rehearsed this in the mirror and with your best mate. Ask for a second date.\n\nPin: heart icon · under it: Fri 19:30\nPink · night map",
+			"w": 420,
+			"x": 1920,
+			"y": 280
+		},
+		"preset7": {
+			"fill": "green",
+			"page": "presets",
+			"text": "7 · LEG DAY\nTag line (clock icon): Skipped three weeks. The stairs know.\n\nGo to the gym you've paid for since January. Someone is doing curls in the squat rack. Wait 20 minutes. Do one squat. Your knees file a formal complaint.\n\nPin: bolt icon · under it: Mon 06:30\nGreen · day map",
+			"w": 420,
+			"x": 0,
+			"y": 940
+		},
+		"preset8": {
+			"fill": "green",
+			"page": "presets",
+			"text": "8 · PASS THE POTATOES\nTag line (info icon): Uncle Gary has a new crypto\n\nGo to Sunday dinner at your aunt's. Survive three courses, two cousins and one uncle explaining why this coin is different. Never ask about his last investment.\n\nPin: initials MA · under it: Sun 17:00\nLavender · night map",
+			"w": 420,
+			"x": 480,
+			"y": 940
+		},
+		"preset9": {
+			"fill": "green",
+			"page": "presets",
+			"text": "9 · HOUSE RULES\nTag line (info icon): Snacks or stay home\n\nGo to game night at Sam's. Someone will flip the table. Someone will invent a rule mid-game. Bring snacks, dice, a calculator and a lawyer.\n\nPin: question icon · under it: Thu 20:00\nPink · night map",
+			"w": 420,
+			"x": 960,
+			"y": 940
+		},
+		"presetNew11": {
+			"fill": "green",
+			"page": "presets",
+			"text": "11 · FIX YOUR PARENTS' INTERNET\nTag line (info icon): Unpaid IT department since 2009\n\nGo to your parents' house. The internet is 'completely broken'. It's unplugged. Fix it in four seconds, then stay three hours to set up the printer. Again.\n\nPin: wrench icon · under it: Sun 14:00\nGreen · day map",
+			"w": 420,
+			"x": 1920,
+			"y": 940
+		},
+		"presetNew12": {
+			"page": "presets",
+			"text": "12 · JUST THE LAMP\nTag line (cash icon): Follow the arrows. Don't fight it.\n\nGo to the giant blue furniture store for one lamp. Follow the arrows. Leave five hours later with candles, a plant and a wardrobe that won't fit in the car.\n\nPin: cart icon · under it: Exit: 4 km\nLavender · day map",
+			"w": 420,
+			"x": 480,
+			"y": 4220
+		},
+		"presetNew13": {
+			"fill": "green",
+			"page": "presets",
+			"text": "13 · RANGE ANXIETY\nTag line (clock icon): Estimated range: vibes\n\nGo to the only fast charger in town. A car that finished charging an hour ago is still on it. Its owner is at brunch. You're on 3%. Make a friend.\n\nPin: bolt icon · under it: 3%\nLavender · night map",
+			"w": 420,
+			"x": 0,
+			"y": 1600
+		},
+		"presetNew14": {
+			"page": "presets",
+			"text": "14 · PLUS ZERO\nTag line (heart icon): Table 14, next to the speakers\n\nGo to the wedding of a friend you last saw in 2016. Find your name card. Singles table, next to the DJ's mum. She has requests. Dance anyway.\n\nPin: heart icon · under it: Ceremony 14:00\nPink · day map",
+			"w": 420,
+			"x": 960,
+			"y": 4220
+		},
+		"presetNew15": {
+			"page": "presets",
+			"text": "15 · OUT FOR DELIVERY\nTag line (info icon): Attempted delivery at 14:02\n\nGo to the pickup point hidden inside a vape shop. Show the QR code. They need photo ID. Your ID is in the parcel. The parcel is right there. So close.\n\nPin: initials QR · under it: Until 18:00\nLavender · night map",
+			"w": 420,
+			"x": 1440,
+			"y": 4220
+		},
+		"presetNew16": {
+			"page": "presets",
+			"text": "16 · JUST A TRIM (new)\nTag line (info icon): Say it looks great\n\nGo to the hairdresser. Ask for 'just a trim'. Watch them reach for the clippers. Say it looks great. Tip. Wear a hat for the next six weeks.\n\nPin: initials JT · under it: Sat 10:30\nPink · day map",
+			"w": 420,
+			"x": 0,
+			"y": 2820
+		},
+		"presetNew17": {
+			"fill": "green",
+			"page": "presets",
+			"text": "17 · NETWORKING\nTag line (info icon): Agree? Thoughts below.\n\nGo to the networking breakfast. Collect eleven business cards. Say 'synergy' twice. Learn nothing. Post that you're humbled and honoured to have been there.\n\nPin: initials HH · under it: Breakfast 07:30\nLavender · day map",
+			"w": 420,
+			"x": 480,
+			"y": 1600
+		},
+		"presetNew18": {
+			"page": "presets",
+			"text": "18 · PARALLEL UNIVERSE\nTag line (clock icon): Twelve spectators. No pressure.\n\nGo to the only free parking space on the street. It's two centimetres longer than your car. A full café is watching. Commit. Do not reverse a third time.\n\nPin: initials P · under it: Space: 4.31 m\nGreen · night map",
+			"w": 420,
+			"x": 1920,
+			"y": 4220
+		},
+		"presetNew19": {
+			"page": "presets",
+			"text": "19 · EXIT STRATEGY\nTag line (heart icon): Emergency call booked for 20:15\n\nGo to the café from their profile. They're exactly like the photos, but in 2015. Order quickly. Your friend will 'call with an emergency' at 20:15. Sharp.\n\nPin: heart icon · under it: Fri 19:30\nPink · night map",
+			"w": 420,
+			"x": 0,
+			"y": 4880
+		},
+		"presetNew20": {
+			"page": "presets",
+			"text": "20 · THE DEPOSIT JOB\nTag line (cash icon): Normal wear and tear (allegedly)\n\nGo to your old flat for the final inspection. Bring move-in photos, a torch, a lawyer's tone. The landlord found a nail hole from 2019. This is the big score.\n\nPin: initials DJ · under it: Keys by 12:00\nLavender · day map",
+			"w": 420,
+			"x": 480,
+			"y": 4880
+		},
+		"presetNew21": {
+			"page": "presets",
+			"text": "21 · DO YOU FLOSS?\nTag line (clock icon): Be honest. They can tell.\n\nGo to the dentist. Lie about flossing. They know. They always know. Make small talk with three tools in your mouth. Book again. Floss for exactly two days.\n\nPin: question icon · under it: Mon 08:15\nGreen · day map",
+			"w": 420,
+			"x": 960,
+			"y": 4880
+		},
+		"presetNew22": {
+			"page": "presets",
+			"text": "22 · SOFT PLAY, HARD MODE\nTag line (heart icon): Socks are mandatory\n\nGo to the soft play birthday party. Fourteen kids, one bouncy castle, no volume below 90 dB. Find the cake. Guard the cake. Leave before the piñata.\n\nPin: star icon · under it: Sat 11:00\nPink · day map",
+			"w": 420,
+			"x": 1440,
+			"y": 4880
+		},
+		"presetNew23": {
+			"page": "presets",
+			"text": "23 · THREE HOURS EARLY\nTag line (clock icon): Liquids under 100 ml. Patience too.\n\nGo to the airport three hours early, like the email said. Security takes four minutes. Spend the rest on a €9 water and the long walk to gate B97.\n\nPin: initials B9 · under it: Boarding 06:10\nGreen · night map",
+			"w": 420,
+			"x": 1920,
+			"y": 4880
+		},
+		"presetNew24": {
+			"page": "presets",
+			"text": "24 · TEAM BUILDING\nTag line (info icon): Fun is mandatory\n\nGo to the escape room for team building. Your manager reads every clue out loud. The intern solves it by accident. Escape with four seconds left. No raise.\n\nPin: question icon · under it: Fri 15:00\nLavender · night map",
+			"w": 420,
+			"x": 0,
+			"y": 5540
+		},
+		"presetNew25": {
+			"page": "presets",
+			"text": "25 · WHILE STOCKS LAST\nTag line (cash icon): They won't\n\nGo to the electronics store at 5 am for the TV that's 70% off. They have three. You're number 340 in the queue. Buy a phone charger out of spite.\n\nPin: cart icon · under it: Doors 05:00\nGreen · night map",
+			"w": 420,
+			"x": 480,
+			"y": 5540
+		},
+		"presetRound4_16": {
+			"page": "presets",
+			"text": "16 · JUST A TRIM\nTag line (info icon): Say it looks great\n\nGo to the hairdresser. Ask for 'just a trim'. They nod and reach for the clippers. Watch the pile on the floor grow. Say it looks great. Wear a cap for a month.\n\nPin: initials JT · under it: Sat 10:30\nPink · day map\n\n(Version C with the cap ending back.)",
+			"w": 420,
+			"x": 1440,
+			"y": 6980
+		},
+		"presetRound4_1B": {
+			"page": "presets",
+			"text": "1B · BUY THE DIP\nTag line (cash icon): Not financial advice\n\nGo to the coffee shop that only takes crypto. Order a flat white. As the milk steams, your coin drops 30%. The coffee now costs €19. Hold the cup. Never sell.\n\nPin: initials W3 · under it: Opens 08:00\nLavender · day map\n\n(New title, new joke.)",
+			"w": 420,
+			"x": 480,
+			"y": 6320
+		},
+		"presetRound4_2B": {
+			"page": "presets",
+			"text": "2B · VIBES-DRIVEN DEVELOPMENT\nTag line (info icon): No tests. Only vibes.\n\nGo to the co-working space with the kombucha tap. Tell the AI what you want. Accept every change. Ship at 16:59 on a Friday. The AI apologises. You don't.\n\nPin: bolt icon · under it: Fri 16:59\nGreen · night map\n\n(Same, with a different last line.)",
+			"w": 420,
+			"x": 960,
+			"y": 6320
+		},
+		"presetRound4_3B": {
+			"page": "presets",
+			"text": "3B · SOFA, SO GOOD\nTag line (heart icon): Pizza is the only payment\n\nGo to your friend's flat. They bought a three-seater for a two-seater door. Again. Try the door, the window, the balcony. Leave it on the street. It's art now.\n\nPin: initials JD · under it: Sat 09:00\nLavender · day map\n\n(A pun title, a sillier ending.)",
+			"w": 420,
+			"x": 1440,
+			"y": 6320
+		},
+		"presetRound4_4B": {
+			"page": "presets",
+			"text": "4B · THE GROUP CHAT\nTag line (info icon): Seen by 11. Answered by 2.\n\nGo to the bar the group chat finally picked. Be there at 8. By 9 you have three 'running late' and one 'wait, is it today?'. Order a drink. Order another.\n\nPin: question icon · under it: 8-ish\nPink · night map\n\n(Same title, the messages as the joke.)",
+			"w": 420,
+			"x": 1920,
+			"y": 6320
+		},
+		"presetRound4_5A": {
+			"page": "presets",
+			"text": "5A · TAKE A NUMBER\nTag line (clock icon): Estimated wait: yes\n\nGo to the passport office. Take ticket 214. They're serving number 12. Six hours later it's your turn. Your photo is rejected: you smiled. Take a new number.\n\nPin: coffee icon · under it: Ticket 214\nGreen · day map\n\n(A twist at the counter.)",
+			"w": 420,
+			"x": 0,
+			"y": 6980
+		},
+		"presetRound4_6A": {
+			"page": "presets",
+			"text": "6A · THE BIG QUESTION\nTag line (heart icon): Ring in the left pocket\n\nGo to the restaurant you booked a month ago. You rehearsed this in the mirror and with your best mate. The ring is in your left pocket. Check again. And again.\n\nPin: heart icon · under it: Fri 19:30\nPink · night map\n\n(Your rehearsal idea, as a proposal.)",
+			"w": 420,
+			"x": 480,
+			"y": 6980
+		},
+		"presetRound4_6B": {
+			"page": "presets",
+			"text": "6B · TABLE FOR TWO\nTag line (heart icon): Wear the good shirt\n\nGo to the restaurant you booked a month ago. Use the jokes you rehearsed in the mirror and on your best mate. He laughed. He's your best mate. That's not data.\n\nPin: heart icon · under it: Fri 19:30\nPink · night map\n\n(Your rehearsal idea, as a first date.)",
+			"w": 420,
+			"x": 960,
+			"y": 6980
+		},
+		"presetTrim0": {
+			"page": "presets",
+			"text": "16A · JUST A TRIM (trust me)\nTag line (info icon): Say it looks great\n\nGo to the hairdresser. Ask for 'just a trim'. They say 'trust me' and reach for the clippers. Close your eyes. Open them to a stranger. Say it looks great.\n\nPin: initials JT · under it: Sat 10:30\nPink · day map",
+			"w": 420,
+			"x": 960,
+			"y": 5540
+		},
+		"presetTrim1": {
+			"page": "presets",
+			"text": "16B · JUST A TRIM (the mirror turns)\nTag line (info icon): Say it looks great\n\nGo to the hairdresser. Ask for 'just a trim'. Hear the clippers start behind you. Twenty minutes of holiday small talk. The mirror turns. Say it looks great.\n\nPin: initials JT · under it: Sat 10:30\nPink · day map",
+			"w": 420,
+			"x": 1440,
+			"y": 5540
+		},
+		"presetTrim2": {
+			"page": "presets",
+			"text": "16 · JUST A TRIM (version C)\nTag line (info icon): Say it looks great\n\nGo to the hairdresser. Ask for 'just a trim'. They nod and reach for the clippers. Watch the pile on the floor grow. Keep smiling. Say it looks great. Tip.\n\nPin: initials JT · under it: Sat 10:30\nPink · day map",
+			"w": 420,
+			"x": 960,
+			"y": 2780
+		},
+		"presetsHowItWorks": {
+			"fill": "blue",
+			"page": "presets",
+			"text": "How this page works\n\n• In the app (green): exactly the presets in src/mission/presets.ts, in that order. Live since PR #175 (5 December 2026).\n• Suggestions and tries: every idea that isn't in the app. Each new round starts on a new row, newest at the bottom.\n• A picked suggestion moves up into In the app. A preset dropped from the app moves down into the suggestions, in a row of its own: 'Removed from the app'.\n• An idea keeps its number for good, so you can answer with numbers.",
+			"w": 460,
+			"x": 2440,
+			"y": 280
+		},
+		"presetsLiveTitle": {
+			"kind": "title1",
+			"maxW": 2400,
+			"page": "presets",
+			"text": "In the app: 12 presets",
+			"w": 240,
+			"x": 0,
+			"y": 0
+		},
+		"presetsRound3Header": {
+			"fill": "blue",
+			"page": "presets",
+			"text": "Round 3 · 5 December 2026\n\nYour request: \"we need to come up with even better ones … I do not mean to replace all of them but i want to make them really really good.\"\n\nFifteen new ones (11–25), then three versions of 16. Picked and moved up: 11, 13, 16 (version C) and 17.\n\nRules for every idea: starts at a place (\"Go to …\"), works anywhere, no brands, one true detail and a twist at the end, a tag line that's its own joke, fits the form's limits, no GTA mission names.",
+			"w": 420,
+			"x": 0,
+			"y": 4220
+		},
+		"presetsRound4Header": {
+			"fill": "blue",
+			"page": "presets",
+			"text": "Round 4 · 5 December 2026\n\nYour notes on today's presets: 1's title and opening, 2's random dashboard, 3 'Help a friend take the sofa inside' and funnier, 4 and 5 better, 6 'the time you rehearsed in a mirror and with your male friend', 7's ending, 11 'fix parents internet', 16 'the last part with wearing a cap', 17 'Networking'.\n\nPicked and moved up: 1A, 2A, 3A, 4A, 7A, 11 and 17, and your own version of 6 (\"Ask for a second date\"). 5 and 16 were removed from the app. Left here: the versions not picked.",
+			"w": 420,
+			"x": 0,
+			"y": 6320
+		},
+		"presetsTriesTitle": {
+			"kind": "title1",
+			"maxW": 2400,
+			"page": "presets",
+			"text": "Suggestions and tries",
+			"w": 240,
+			"x": 0,
+			"y": 2500
 		},
 		"previewMocksTitle": {
-			"x": 0,
-			"y": 40954,
+			"kind": "title1",
+			"maxW": 3430,
 			"text": "Link previews (#95): how they would look",
-			"kind": "title1",
-			"maxW": 3430
-		},
-		"sitePreviewTitle": {
+			"w": 240,
 			"x": 0,
-			"y": 42755,
-			"text": "The site's own link preview (#95): which picture?",
+			"y": 11672,
+			"page": "invite-and-sharing"
+		},
+		"revisedTitle": {
 			"kind": "title1",
-			"maxW": 5680
+			"maxW": 1330,
+			"text": "Option 1, revised",
+			"w": 240,
+			"x": 0,
+			"y": 5224,
+			"page": "editor"
+		},
+		"searchTitle": {
+			"kind": "title1",
+			"maxW": 1810,
+			"text": "Editor on phones: place search and the keyboard (#110)",
+			"w": 240,
+			"x": 0,
+			"y": 12800,
+			"page": "editor"
 		},
 		"sitePreviewCTitle": {
-			"x": 0,
-			"y": 44586,
-			"text": "Option C, with something else under the name",
 			"kind": "title1",
-			"maxW": 5520
+			"maxW": 5520,
+			"text": "Option C, with something else under the name",
+			"w": 240,
+			"x": 0,
+			"y": 15504,
+			"page": "invite-and-sharing"
+		},
+		"sitePreviewTitle": {
+			"kind": "title1",
+			"maxW": 5680,
+			"text": "The site's own link preview (#95): which picture?",
+			"w": 240,
+			"x": 0,
+			"y": 13573,
+			"page": "invite-and-sharing"
+		},
+		"sizeTitle": {
+			"kind": "title1",
+			"maxW": 1800,
+			"text": "Picture size on phones",
+			"w": 240,
+			"x": 0,
+			"y": 9784,
+			"page": "editor"
+		},
+		"spawnIconTitle": {
+			"kind": "title1",
+			"maxW": 3124,
+			"text": "Spawn point: which icon? (#134)",
+			"w": 240,
+			"x": 0,
+			"y": 7648,
+			"page": "map-and-card"
+		},
+		"tabsTitle": {
+			"kind": "title1",
+			"maxW": 2740,
+			"text": "Editing on a phone: the tabs, the pull-down and the invite link",
+			"w": 240,
+			"x": 0,
+			"y": 6732,
+			"page": "editor"
+		},
+		"threeTitle": {
+			"kind": "title1",
+			"maxW": 2270,
+			"text": "Three tabs: Card · Map · Style",
+			"w": 240,
+			"x": 0,
+			"y": 8276,
+			"page": "editor"
+		},
+		"title": {
+			"kind": "title1",
+			"maxW": 1720,
+			"text": "Mission Creep: what the app makes today",
+			"w": 240,
+			"x": 0,
+			"y": 0,
+			"page": "map-and-card"
+		},
+		"zoomInviteTitle": {
+			"kind": "title1",
+			"maxW": 1810,
+			"text": "Invite page: zoom out, smaller card (#111)",
+			"w": 240,
+			"x": 0,
+			"y": 4052,
+			"page": "invite-and-sharing"
+		},
+		"zoomStoryTitle": {
+			"kind": "title1",
+			"maxW": 2160,
+			"text": "Story image: zoom out, smaller card (#111)",
+			"w": 240,
+			"x": 0,
+			"y": 3280,
+			"page": "map-and-card"
+		},
+		"presetOld1": {
+			"text": "1 · NON-FUNGIBLE FLAT WHITE (old version)\nTag line (cash icon): Gas fees not included\n\nGo to the overpriced coffee shop that only takes crypto. Order a flat white. Pay €14 in gas fees. Leave with a receipt proving you once owned a coffee.\n\nPin: initials W3 · under it: Opens 08:00\nLavender · day map",
+			"page": "presets",
+			"w": 420,
+			"x": 1440,
+			"y": 2780
+		},
+		"presetOld2": {
+			"text": "2 · VIBES-DRIVEN DEVELOPMENT (old version)\nTag line (info icon): No tests. Only vibes.\n\nGo to the co-working space with the kombucha tap. Tell the AI what you want, accept every change, ship at 16:59 on a Friday. Investors love the dashboard.\n\nPin: bolt icon · under it: Fri 16:59\nGreen · night map",
+			"page": "presets",
+			"w": 420,
+			"x": 1920,
+			"y": 2780
+		},
+		"presetOld3": {
+			"text": "3 · THE SOFA DOESN'T FIT (old version)\nTag line (heart icon): Pizza is the only payment\n\nGo to your friend's flat. They bought a three-seater for a two-seater door. Again. Bring gloves, a strong back and the calm of someone who's yelled 'pivot'.\n\nPin: initials JD · under it: Sat 09:00\nLavender · day map",
+			"page": "presets",
+			"w": 420,
+			"x": 0,
+			"y": 3440
+		},
+		"presetOld4": {
+			"text": "4 · THE GROUP CHAT (old version)\nTag line (info icon): Seen by 11. Answered by 2.\n\nGo to the bar the group chat chose after 47 messages and three polls. The plan is still 'around 8-ish'. Be the first one there. It's you. It's always you.\n\nPin: question icon · under it: 8-ish\nPink · night map",
+			"page": "presets",
+			"w": 420,
+			"x": 480,
+			"y": 3440
+		},
+		"presetOld7": {
+			"text": "7 · LEG DAY (old version)\nTag line (clock icon): Skipped three weeks. The stairs know.\n\nGo to the gym you have paid for since January. Your trainer says it's all mindset. Your knees disagree. Squat, then take a mirror selfie so it legally counts.\n\nPin: bolt icon · under it: Mon 06:30\nGreen · day map",
+			"page": "presets",
+			"w": 420,
+			"x": 960,
+			"y": 3440
+		},
+		"presetOld6": {
+			"text": "6 · TABLE FOR TWO (old version)\nTag line (heart icon): Wear the good shirt\n\nGo to the restaurant you booked a month ago. Phone face down. No talking about the ex. Tonight you're someone with their life together. Hold it for two hours.\n\nPin: heart icon · under it: Fri 19:30\nPink · night map",
+			"page": "presets",
+			"w": 420,
+			"x": 1440,
+			"y": 3440
+		},
+		"presetsRemovedHeader": {
+			"w": 420,
+			"fill": "blue",
+			"page": "presets",
+			"text": "Removed from the app\n\nRound 4 (5 December 2026): Take a Number and Just a Trim were dropped, and the old versions of 1, 2, 3, 4, 6 and 7 were replaced by the picks.\n\nAnything here can come back: say its number.",
+			"x": 0,
+			"y": 2780
 		}
-	},
-	"designSystems": []
+	}
 }
