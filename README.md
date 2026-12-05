@@ -12,7 +12,7 @@ Make a plan, a chore or an inside joke look like a mission from an open-world ga
 
 ## What you can do
 
-- **Write the mission:** a title, a tag line, a short briefing, and a photo or initials for the portrait. The editor opens on one of fourteen preset missions.
+- **Write the mission:** a title, a tag line, a short briefing, and a photo or initials for the portrait. The editor opens on one of twelve preset missions.
 - **Put it on a real map:** search an address, pick a random place, or press Spawn point to drop the pin where you are. Day or night.
 - **Save or share the picture:** Story (1080×1920), Post (1080×1080) or Wide (1920×1080), as a PNG.
 - **Send an invite link:** friends see the mission on a live map, with the distance and directions. In chats, the link shows a picture of the mission.

@@ -3,9 +3,9 @@ import { accentPresets, missionLimits } from './mission';
 import { presetMissions, randomPreset } from './presets';
 
 describe('presetMissions', () => {
-	it('has fourteen presets with different titles', () => {
-		expect(presetMissions).toHaveLength(14);
-		expect(new Set(presetMissions.map((preset) => preset.title)).size).toBe(14);
+	it('has twelve presets with different titles', () => {
+		expect(presetMissions).toHaveLength(12);
+		expect(new Set(presetMissions.map((preset) => preset.title)).size).toBe(12);
 	});
 
 	it('sends every mission somewhere, because the map shows a place', () => {
