@@ -2,8 +2,6 @@
 
 > Turn anything into a mission.
 
-**Try it:** https://mission-creep.tiberiusgh.com
-
 Make a plan, a chore or an inside joke look like a mission from an open-world game: a pin on a real map and a mission card with a title, a tag line and a briefing. Save it as a picture, or send it as an invite link that friends open on their phones.
 
 ![The editor on a big screen: the form on the left, the live preview of a Story image on the right](docs/screenshots/editor.png)
@@ -70,4 +68,4 @@ Also: `pnpm test`, `pnpm lint`, `pnpm format`, `pnpm build` and `pnpm preview`.
 
 ## Legal
 
-Not legal advice. Mission Creep is an independent, fan-inspired project. It is not affiliated with, endorsed by or connected to Rockstar Games or Take-Two Interactive.
+Mission Creep is an independent, fan-inspired project. It is not affiliated with, endorsed by or connected to Rockstar Games or Take-Two Interactive.
