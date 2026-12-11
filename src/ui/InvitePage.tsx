@@ -1,5 +1,5 @@
 import { Suspense, use, useEffect, useRef, useState } from 'react';
-import { authorProfileUrl, contactEmail } from '../config';
+import { contactEmail, linkedInProfileUrl } from '../config';
 import { distanceAwayLabel, kilometresBetween } from '../mission/distance';
 import type { Cheat } from '../mission/cheats';
 import { directionsUrl, type Invite } from '../mission/invite';
@@ -18,6 +18,7 @@ import { InviteTopBar } from './InviteTopBar';
 import { MapCredit } from './MapCredit';
 import { MissionCard } from './MissionCard';
 import { NotFound } from './NotFoundPage';
+import { ProfileLinks } from './ProfileLinks';
 import { useCheats } from './useCheats';
 import { useGamepad } from './useGamepad';
 
@@ -250,11 +251,12 @@ function InviteAbout({
 					Mission Creep turns anything into a mission: a plan, a chore or a party, shown as a
 					mission card on a map. Share it as an image, or as an invite link with directions. Crafted
 					by{' '}
-					<a href={authorProfileUrl} target="_blank" rel="noreferrer">
+					<a href={linkedInProfileUrl} target="_blank" rel="noreferrer">
 						Tiberius
 					</a>
 					.
 				</p>
+				<ProfileLinks />
 				<p>
 					<a href="/">Make your own mission</a>: it takes ten seconds.
 				</p>

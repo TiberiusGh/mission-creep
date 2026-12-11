@@ -1,9 +1,10 @@
 import { useId, type MouseEvent, type RefObject } from 'react';
-import { authorProfileUrl } from '../config';
+import { linkedInProfileUrl, repositoryUrl } from '../config';
 import type { Cheat } from '../mission/cheats';
 import { AboutPanel } from './AboutPanel';
 import { AboutText } from './AboutText';
 import { BrandIcon } from './BrandIcon';
+import { GitHubIcon, LinkedInIcon } from './ProfileIcons';
 import { useGamepad } from './useGamepad';
 
 interface SiteFooterProps {
@@ -29,22 +30,29 @@ export function SiteFooter({ accent, aboutDialogRef, activeCheat, onCheat }: Sit
 					>
 						About
 					</button>
-					<a className="status-bar-link" href={authorProfileUrl} target="_blank" rel="noreferrer">
+					<span className="status-bar-credit">
 						Crafted by Tiberius
-						<svg
-							width="12"
-							height="12"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2.4"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							aria-hidden="true"
+						<a
+							className="status-bar-icon-link"
+							href={repositoryUrl}
+							target="_blank"
+							rel="noreferrer"
+							aria-label="Source code on GitHub"
+							title="Source code on GitHub"
 						>
-							<path d="M7 17L17 7M9 7h8v8" />
-						</svg>
-					</a>
+							<GitHubIcon size={18} />
+						</a>
+						<a
+							className="status-bar-icon-link"
+							href={linkedInProfileUrl}
+							target="_blank"
+							rel="noreferrer"
+							aria-label="Tiberius on LinkedIn"
+							title="Tiberius on LinkedIn"
+						>
+							<LinkedInIcon size={18} />
+						</a>
+					</span>
 				</nav>
 			</div>
 			<AboutDialog

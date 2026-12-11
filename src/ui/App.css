@@ -643,6 +643,51 @@ button:focus-visible,
 	color: #ffffff;
 }
 
+.status-bar-credit {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-right: -11px;
+	color: #c9ceda;
+	font: 700 15px var(--display-font);
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+}
+
+.status-bar-icon-link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	min-height: 44px;
+	color: #c9ceda;
+}
+
+.status-bar-icon-link:hover {
+	color: #ffffff;
+}
+
+.profile-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 4px 0 12px;
+}
+
+.profile-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 4px;
+	font: 700 15px var(--display-font);
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
 .about-dialog {
 	inset: 8px;
 	width: auto;
