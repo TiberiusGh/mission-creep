@@ -769,6 +769,102 @@
 			"y": 2808,
 			"page": "invite-and-sharing"
 		},
+		"LinksAboutInvite.dc.html": {
+			"h": 844,
+			"title": "B · Invite page About: the same buttons",
+			"w": 390,
+			"x": 2770,
+			"y": 18056,
+			"page": "editor"
+		},
+		"LinksAboutPhone.dc.html": {
+			"h": 844,
+			"title": "B · About on a phone: GitHub and LinkedIn buttons",
+			"w": 390,
+			"x": 1830,
+			"y": 18056,
+			"page": "editor"
+		},
+		"LinksBuiltDesktopAbout.dc.html": {
+			"h": 800,
+			"title": "Built · About on a big screen (opened from the footer) gets the same buttons",
+			"w": 1280,
+			"x": 0,
+			"y": 19020,
+			"page": "editor"
+		},
+		"LinksFooterDesktop.dc.html": {
+			"h": 624,
+			"title": "B · Footer: CRAFTED BY TIBERIUS, then the icons (big screen)",
+			"w": 1280,
+			"x": 0,
+			"y": 18056,
+			"page": "editor"
+		},
+		"LinksTodayDesktop.dc.html": {
+			"h": 624,
+			"title": "Today · editor on a big screen (top and bottom of the page)",
+			"w": 1280,
+			"x": 0,
+			"y": 16128,
+			"page": "editor"
+		},
+		"LinksTodayInvite.dc.html": {
+			"h": 844,
+			"title": "Today · invite page",
+			"w": 390,
+			"x": 2300,
+			"y": 16128,
+			"page": "editor"
+		},
+		"LinksTodayInviteAbout.dc.html": {
+			"h": 844,
+			"title": "Today · invite page, About open",
+			"w": 390,
+			"x": 2770,
+			"y": 16128,
+			"page": "editor"
+		},
+		"LinksTodayPhone.dc.html": {
+			"h": 844,
+			"title": "Today · editor on a phone",
+			"w": 390,
+			"x": 1360,
+			"y": 16128,
+			"page": "editor"
+		},
+		"LinksTodayPhoneAbout.dc.html": {
+			"h": 844,
+			"title": "Today · About on a phone",
+			"w": 390,
+			"x": 1830,
+			"y": 16128,
+			"page": "editor"
+		},
+		"LinksTopBarDesktop.dc.html": {
+			"h": 624,
+			"title": "A · Top bar: both icons on the right (big screen)",
+			"w": 1280,
+			"x": 0,
+			"y": 17092,
+			"page": "editor"
+		},
+		"LinksTopBarInvite.dc.html": {
+			"h": 844,
+			"title": "A · Top bar on the invite page",
+			"w": 390,
+			"x": 2300,
+			"y": 17092,
+			"page": "editor"
+		},
+		"LinksTopBarPhone.dc.html": {
+			"h": 844,
+			"title": "A · Top bar: icons beside ABOUT (phone)",
+			"w": 390,
+			"x": 1360,
+			"y": 17092,
+			"page": "editor"
+		},
 		"Main.dc.html": {
 			"h": 640,
 			"radius": 12,
@@ -1353,7 +1449,19 @@
 		"CheatCardInsidePayday.dc.html",
 		"CheatCardInsideFbi.dc.html",
 		"CheatCardCornerPayday.dc.html",
-		"CheatCardCornerFbi.dc.html"
+		"CheatCardCornerFbi.dc.html",
+		"LinksTodayDesktop.dc.html",
+		"LinksTodayPhone.dc.html",
+		"LinksTodayPhoneAbout.dc.html",
+		"LinksTodayInvite.dc.html",
+		"LinksTodayInviteAbout.dc.html",
+		"LinksTopBarDesktop.dc.html",
+		"LinksTopBarPhone.dc.html",
+		"LinksTopBarInvite.dc.html",
+		"LinksFooterDesktop.dc.html",
+		"LinksAboutPhone.dc.html",
+		"LinksAboutInvite.dc.html",
+		"LinksBuiltDesktopAbout.dc.html"
 	],
 	"notes": {
 		"cardEachTitle": {
@@ -1999,6 +2107,15 @@
 			"text": "Removed from the app\n\nRound 4 (5 December 2026): Take a Number and Just a Trim were dropped, and the old versions of 1, 2, 3, 4, 6 and 7 were replaced by the picks.\n\nAnything here can come back: say its number.",
 			"x": 0,
 			"y": 2780
+		},
+		"linksTitle": {
+			"kind": "title1",
+			"maxW": 3160,
+			"text": "GitHub and LinkedIn links: footer and About (#182)",
+			"w": 240,
+			"x": 0,
+			"y": 15848,
+			"page": "editor"
 		}
 	}
 }
