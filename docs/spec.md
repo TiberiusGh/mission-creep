@@ -165,6 +165,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 ## Tech stack
 
 - Vite + TypeScript (strict)
+- Node 26, pinned in `.nvmrc`; GitHub Actions reads it too
 - UI: React
 - Canvas 2D for rendering and export
 - MapLibre GL for real maps, loaded only when a real place is chosen; map data from OpenFreeMap (OpenStreetMap)
@@ -172,7 +173,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 - Playwright smoke test later (the export produces a PNG of the right size)
 - ESLint + Prettier
 - Lighthouse, run now and then on the live site (#106); each run's scores and what it flagged are logged in that issue
-- GitHub Actions: lint, test, build and deploy on every push
+- GitHub Actions: check the Worker's types are current, lint, test, build and deploy on every push
 - Invites: a Cloudflare Worker (`worker/`) with a D1 database (`migrations/`) and Cloudflare's rate limiting binding. `@cloudflare/vite-plugin` runs both inside `pnpm dev`.
 - Hosting: Cloudflare Workers static assets, deployed with Wrangler (Cloudflare's CLI). A push to `main` goes to production, but only if lint, test and build pass. Pushes to other branches run the same checks without deploying.
 - Previews: every pull request gets its own Cloudflare Worker Preview at `pr-<number>-mission-creep.<subdomain>.workers.dev`, posted as a comment on the pull request and deleted when it closes. Previews use their own D1 database (`mission-creep-previews`, migrated through `wrangler.preview-migrations.jsonc`) and their own rate limit, so test invites never reach the real database ([ADR 0017](adr/0017-a-preview-for-every-pull-request.md)).
@@ -194,7 +195,7 @@ pnpm lint               # ESLint
 pnpm format             # Prettier
 pnpm build              # type-check and build into dist/
 pnpm preview           # serve the build the way Cloudflare will
-pnpm types:worker       # regenerate the Worker's types after changing wrangler.jsonc
+pnpm types:worker       # regenerate the Worker's types after changing wrangler.jsonc (CI fails if you forget)
 ```
 
 ### Suggested structure
