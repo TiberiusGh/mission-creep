@@ -1,4 +1,4 @@
-import { authorProfileUrl } from './config';
+import { linkedInProfileUrl } from './config';
 
 const cardStyle = 'background: #171A23; padding: 4px 12px; font-family: sans-serif;';
 
@@ -21,5 +21,5 @@ export function logMessageForEmployers() {
 	const text = missionCard.map((line) => `%c${line.text}`).join('\n');
 	const styles = missionCard.map((line) => line.style);
 	console.log(text, ...styles);
-	console.log(`Accept the mission and connect on LinkedIn: ${authorProfileUrl}`);
+	console.log(`Accept the mission and connect on LinkedIn: ${linkedInProfileUrl}`);
 }
