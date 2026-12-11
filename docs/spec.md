@@ -165,6 +165,7 @@ The target is the look of GTA VI's map and mission screens, the thing people alr
 ## Tech stack
 
 - Vite + TypeScript (strict)
+- Node 26, pinned in `.nvmrc`; GitHub Actions reads it too
 - UI: React
 - Canvas 2D for rendering and export
 - MapLibre GL for real maps, loaded only when a real place is chosen; map data from OpenFreeMap (OpenStreetMap)
